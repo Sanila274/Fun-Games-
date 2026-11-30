@@ -40,4 +40,16 @@ export const fixes = {
   悄悄地: 'qiāo qiāo de',
   当苹果: 'dàng píng guǒ',
   干的: 'gàn de',
+  // The Last Witness and Double Agent
+  夜行: 'yè xíng',
+  拿着手机: 'ná zhe shǒu jī',
+  笑得: 'xiào de',
+  重得: 'zhòng de',
+  静得: 'jìng de',
+  说得: 'shuō de',
+  看得见: 'kàn de jiàn',
+  切开: 'qiē kāi',
+  快乐歌: 'kuài lè gē',
+  发夹: 'fà jiā',
+  调包: 'diào bāo',
 };

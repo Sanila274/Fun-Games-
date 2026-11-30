@@ -1,0 +1,96 @@
+// Double Agent: missions. Each mission has 6 options; the app picks the secret answer.
+const b = (en, zh) => ({ en, zh });
+
+export const missions = [
+  { e: '🌍', q: b('Which city is the secret meeting in?', '秘密会面在哪个城市？'), o: [b('Paris', '巴黎'), b('Tokyo', '东京'), b('Cairo', '开罗'), b('New York', '纽约'), b('Rio', '里约'), b('Sydney', '悉尼')] },
+  { e: '🍸', q: b('Which drink is poisoned?', '哪杯饮料有毒？'), o: [b('Orange juice', '橙汁'), b('Bubble tea', '珍珠奶茶'), b('Cola', '可乐'), b('Green tea', '绿茶'), b('Hot chocolate', '热巧克力'), b('Lemonade', '柠檬水')] },
+  { e: '💣', q: b('Which wire do we cut?', '剪哪根线？'), o: [b('Red', '红线'), b('Blue', '蓝线'), b('Green', '绿线'), b('Yellow', '黄线'), b('Black', '黑线'), b('White', '白线')] },
+  { e: '🔢', q: b('Which locker has the files?', '文件在哪个储物柜里？'), o: [b('Locker 7', '7号柜'), b('Locker 12', '12号柜'), b('Locker 23', '23号柜'), b('Locker 31', '31号柜'), b('Locker 48', '48号柜'), b('Locker 50', '50号柜')] },
+  { e: '🦊', q: b("What is the enemy boss's code name?", '敌方老大的代号是什么？'), o: [b('Fox', '狐狸'), b('Panda', '熊猫'), b('Owl', '猫头鹰'), b('Shark', '鲨鱼'), b('Tiger', '老虎'), b('Penguin', '企鹅')] },
+  { e: '🚗', q: b('Which getaway car is ours?', '哪辆逃跑用的车是我们的？'), o: [b('Red sports car', '红色跑车'), b('Ice cream van', '冰淇淋车'), b('Taxi', '出租车'), b('Old bus', '旧公交车'), b('Pink scooter', '粉色小摩托'), b('Tractor', '拖拉机')] },
+  { e: '⏰', q: b('What time is the handover?', '交接是几点？'), o: [b('6 AM', '早上6点'), b('9 AM', '上午9点'), b('Noon', '中午12点'), b('3 PM', '下午3点'), b('8 PM', '晚上8点'), b('Midnight', '半夜12点')] },
+  { e: '💼', q: b("What is inside the briefcase?", '公文包里装的是什么？'), o: [b('Gold bars', '金条'), b('A tiny robot', '一个小机器人'), b('Secret map', '秘密地图'), b('Rubber duck', '小黄鸭'), b('Diamonds', '钻石'), b('A sandwich', '一个三明治')] },
+  { e: '🔑', q: b('What is the password?', '暗号是什么？'), o: [b('Banana', '香蕉'), b('Thunder', '雷电'), b('Moonlight', '月光'), b('Pancake', '煎饼'), b('Dragon', '龙'), b('Sunflower', '向日葵')] },
+  { e: '🏨', q: b('Which hotel floor is the target on?', '目标在酒店几楼？'), o: [b('2nd floor', '2楼'), b('5th floor', '5楼'), b('8th floor', '8楼'), b('13th floor', '13楼'), b('20th floor', '20楼'), b('Rooftop', '楼顶')] },
+  { e: '🥸', q: b('What is our agent disguised as?', '我们的特工伪装成了什么？'), o: [b('Chef', '厨师'), b('Pilot', '飞行员'), b('Clown', '小丑'), b('Doctor', '医生'), b('Tourist', '游客'), b('Waiter', '服务员')] },
+  { e: '🐦', q: b('Which animal carries the message?', '哪只动物负责送信？'), o: [b('Pigeon', '鸽子'), b('Cat', '猫'), b('Parrot', '鹦鹉'), b('Dog', '狗'), b('Hamster', '仓鼠'), b('Turtle', '乌龟')] },
+  { e: '🛫', q: b('Which country do we escape to?', '我们逃到哪个国家？'), o: [b('Brazil', '巴西'), b('Canada', '加拿大'), b('Egypt', '埃及'), b('Iceland', '冰岛'), b('Japan', '日本'), b('Kenya', '肯尼亚')] },
+  { e: '📻', q: b('Which radio channel is safe?', '哪个无线电频道是安全的？'), o: [b('Channel 1', '1频道'), b('Channel 4', '4频道'), b('Channel 9', '9频道'), b('Channel 16', '16频道'), b('Channel 22', '22频道'), b('Channel 99', '99频道')] },
+  { e: '🎂', q: b('Which cake hides the microchip?', '芯片藏在哪个蛋糕里？'), o: [b('Chocolate cake', '巧克力蛋糕'), b('Cheesecake', '芝士蛋糕'), b('Carrot cake', '胡萝卜蛋糕'), b('Strawberry cake', '草莓蛋糕'), b('Matcha cake', '抹茶蛋糕'), b('Mango cake', '芒果蛋糕')] },
+  { e: '🚪', q: b('Which door leads to the vault?', '哪扇门通往金库？'), o: [b('Door A', 'A门'), b('Door B', 'B门'), b('Door C', 'C门'), b('Door D', 'D门'), b('Door E', 'E门'), b('Door F', 'F门')] },
+  { e: '🎵', q: b('Which song is the secret signal?', '哪首歌是秘密信号？'), o: [b('Happy Birthday', '生日快乐歌'), b('Jingle Bells', '铃儿响叮当'), b('Twinkle Twinkle', '小星星'), b('The national anthem', '国歌'), b('A cat food advert', '猫粮广告歌'), b('The wedding march', '婚礼进行曲')] },
+  { e: '✈️', q: b('Which airport gate do we meet at?', '我们在机场哪个登机口碰头？'), o: [b('Gate 3', '3号登机口'), b('Gate 8', '8号登机口'), b('Gate 11', '11号登机口'), b('Gate 17', '17号登机口'), b('Gate 25', '25号登机口'), b('Gate 40', '40号登机口')] },
+  { e: '🖼️', q: b('Which painting has the clue behind it?', '哪幅画后面藏着线索？'), o: [b('The sunflowers', '向日葵'), b('The lady smiling', '微笑的女士'), b('The stormy sea', '暴风雨中的海'), b('The fat cat', '胖猫'), b('The mountain', '大山'), b('The fruit bowl', '一盘水果')] },
+  { e: '🍕', q: b('Which restaurant is the secret base?', '哪家餐厅是秘密基地？'), o: [b('Pizza place', '披萨店'), b('Noodle bar', '面馆'), b('Burger shack', '汉堡店'), b('Sushi train', '回转寿司'), b('Hotpot house', '火锅店'), b('Taco truck', '墨西哥卷饼车')] },
+  { e: '🧥', q: b('What is our contact wearing?', '接头人穿着什么？'), o: [b('Yellow raincoat', '黄色雨衣'), b('Panda hoodie', '熊猫卫衣'), b('Tuxedo', '燕尾服'), b('Pyjamas', '睡衣'), b('Football shirt', '足球衣'), b('Cowboy hat', '牛仔帽')] },
+  { e: '🗝️', q: b('Where is the spare key hidden?', '备用钥匙藏在哪里？'), o: [b('Under the mat', '门垫下面'), b('In a flower pot', '花盆里'), b('In the fish tank', '鱼缸里'), b('Inside a shoe', '一只鞋里'), b('On top of the door', '门框上面'), b('In the freezer', '冰柜里')] },
+];
+
+// Secret role cards (shown in both languages). Index 0 = Red team, 1 = Blue team.
+export const lines = {
+  moleTitle: b('You are the MOLE', '你是内鬼'),
+  mole: [
+    b("You sit with 🔴 Red, but you secretly work for 🔵 Blue. Steer Red to wrong answers. Don't get unmasked!", '你坐在🔴红队，但其实偷偷为🔵蓝队工作。把红队引向错误答案，别被揪出来！'),
+    b("You sit with 🔵 Blue, but you secretly work for 🔴 Red. Steer Blue to wrong answers. Don't get unmasked!", '你坐在🔵蓝队，但其实偷偷为🔴红队工作。把蓝队引向错误答案，别被揪出来！'),
+  ],
+  agentTitle: [b('Loyal agent of 🔴 Red', '🔴红队的忠诚特工'), b('Loyal agent of 🔵 Blue', '🔵蓝队的忠诚特工')],
+  agentHelp: b('One of your teammates is a mole working for the other team. Share your intel, but watch who leads you astray.', '你的队友里有一个内鬼，在为对方工作。分享你的情报，但要留意谁在把大家带偏。'),
+  truth: b('The real answer (steer them away!)', '真正的答案（把他们引开！）'),
+};
+
+export const ui = {
+  d_red: b('Red', '红队'),
+  d_blue: b('Blue', '蓝队'),
+  d_peek: b('Tap to peek at your secret', '点一下偷看你的秘密'),
+  d_ready: b('Got it', '知道了'),
+  d_waitRead: b('Waiting for everyone…', '等所有人…'),
+  d_startNow: b('Start now (host)', '现在开始（房主）'),
+  d_mission: b('Mission {n} of {m}', '任务 {n}/{m}'),
+  d_onMission: b('{team} is on this mission', '这次轮到{team}执行任务'),
+  d_listen: b('Listen in! Their mole is secretly on your side.', '仔细听！他们队里的内鬼其实是你们的人。'),
+  d_intel: b('Your intel: these are NOT the answer', '你的情报：这些不是答案'),
+  d_fakeIntel: b('Your cover story: say these are NOT the answer', '你的假情报：说这些不是答案'),
+  d_shareIntel: b('Share your intel out loud. Then the captain taps the answer.', '大声分享你的情报，然后由队长点选答案。'),
+  d_captain: b('Captain', '队长'),
+  d_youCaptain: b('You are the captain. Tap the team\'s answer.', '你是队长，点出你们队的答案。'),
+  d_notes: b('Tap options to cross them out for yourself.', '点选项可以自己划掉做笔记。'),
+  d_lockIn: b('Lock in answer', '确认答案'),
+  d_right: b('Mission success!', '任务成功！'),
+  d_wrong: b('Mission failed!', '任务失败！'),
+  d_answerWas: b('The answer was', '正确答案是'),
+  d_theyPicked: b('They picked', '他们选了'),
+  d_ptsTo: b('+{n} to {team}', '{team} +{n}'),
+  d_nextMission: b('Next mission', '下一个任务'),
+  d_toUnmask: b('Unmask the moles', '揪出内鬼'),
+  d_unmask: b('Who is the mole on your team? Tap them.', '你们队的内鬼是谁？点他。'),
+  d_unmaskTalk: b('Talk it over with your team first. Then everyone votes.', '先和队友讨论，然后每个人投票。'),
+  d_voted: b('Voted. Waiting for the others…', '已投票。等其他人…'),
+  d_reveal: b('Show the moles (host)', '公布内鬼（房主）'),
+  d_moleWas: b("{team}'s mole was", '{team}的内鬼是'),
+  d_caught: b('Caught! +3 to {team}', '抓到了！{team} +3'),
+  d_missed: b('Missed! +3 to {team}', '没抓到！{team} +3'),
+  d_draw: b("It's a draw!", '平局！'),
+  d_teamWins: b('{team} wins!', '{team}获胜！'),
+  d_timeUp: b("Time's up! Captain, decide now.", '时间到！队长，快做决定。'),
+  d_needThree: b('Each team needs at least 3 players.', '每队至少需要3个人。'),
+  s_missionTime: b('Mission timer', '任务计时'),
+  s_missions: b('Missions per team', '每队任务数'),
+  n_agent: b('Harder = fewer clues, so more options stay open and the mole has more room to lie.', '越难线索越少，剩下的选项越多，内鬼越好撒谎。'),
+};
+
+export const game = {
+  name: b('Double Agent', '双面间谍'),
+  short: b('Red vs Blue. Each team has a hidden mole who secretly works for the other side. Crack missions together, then unmask the traitor.', '红队对蓝队。每队都藏着一个其实为对方卖命的内鬼。一起破解任务，最后揪出叛徒。'),
+  rules: [
+    b('Split into Red and Blue. One player on each team is secretly a mole for the other team.', '分成红队和蓝队。每队都有一个人其实是对方派来的内鬼。'),
+    b('Each mission has 6 possible answers. Every agent gets intel that crosses some of them out.', '每个任务有6个可能的答案。每个特工都会拿到情报，划掉其中几个。'),
+    b('The mole knows the real answer, and has fake intel that crosses it out.', '内鬼知道真正的答案，他的假情报会把正确答案划掉。'),
+    b('Share your intel out loud with your team. The captain taps your final answer.', '跟队友大声分享情报，由队长点出最终答案。'),
+    b('After all missions, each team votes on who their mole is.', '所有任务结束后，每队投票选出自己队里的内鬼。'),
+  ],
+  win: b('Right answer: +2 for the team. Wrong: +1 for the other team. Catch your mole: +3. Miss: +3 for the other team.', '答对：本队+2分。答错：对方+1分。抓到内鬼：+3分。抓错：对方+3分。'),
+  tips: [
+    b('If two agents cross out the same option, it is almost surely wrong.', '如果两个特工都划掉了同一个选项，那它几乎肯定不是答案。'),
+    b('Mole: do not lie every time. Sometimes help, so you look loyal.', '内鬼：别每次都撒谎，偶尔帮帮忙，看起来更像忠诚特工。'),
+  ],
+};

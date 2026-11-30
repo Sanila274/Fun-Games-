@@ -9,9 +9,11 @@ Party games for one table. Everyone joins on their own phone, the phones show th
 | Game | Players | Time | In one line |
 |---|---|---|---|
 | 🕵️ Alibi | 3–10+ | ~5 min a round | Two suspects answer at the same time on "3, 2, 1". Is one of them lying? |
+| 🔎 The Last Witness | 4–10 | ~6 min a case | Everyone holds one clue to a crime. The secret Culprit's clue is fake. Rebuild the story and vote out the liar. |
 | 🗺️ One Word Rescue | 4–16 (teams) | ~20 min | Guide your lost tourist home one word at a time. Don't say a banned word! |
 | 👹 Gremlin Court (18+) | 3–10+ | ~2 min a round | Fill in the blank with your worst card, then defend it to the judge. |
 | 👑 The Collector's Table | 3–8 | ~8 min a round | Trade cursed antiques, bluff, and finish your secret objective. |
+| 🕶️ Double Agent | 6–12 (Red vs Blue) | ~20 min | Each team hides a mole working for the other side. Crack missions with your intel, then unmask the traitor. |
 | 🐺 Werewolf | 5–16 | ~20 min | Classic: wolves, Seer, Witch, Hunter and villagers. The phones run the night, so nobody narrates. |
 | 🎩 Mafia | 5–16 | ~20 min | Classic: Mafia, Doctor, Detective and townspeople. Optional tiny twist: the Godfather. |
 
