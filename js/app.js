@@ -6,10 +6,12 @@ import rescue from './games/rescue.js';
 import alibi from './games/alibi.js';
 import collector from './games/collector.js';
 import gremlin from './games/gremlin.js';
+import mafia from './games/mafia.js';
+import werewolf from './games/werewolf.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin };
-const PICK_ORDER = ['alibi', 'rescue', 'gremlin', 'collector'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf };
+const PICK_ORDER = ['alibi', 'rescue', 'werewolf', 'mafia', 'gremlin', 'collector'];
 const AVATARS = ['🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱'];
 const COLORS = ['#ff6b6b', '#4dabf7', '#40c057', '#f59f00', '#9775fa', '#ff922b', '#12b886', '#f06595', '#5c7cfa', '#82c91e', '#15aabf', '#cc5de8'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';

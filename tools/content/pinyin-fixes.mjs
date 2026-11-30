@@ -37,6 +37,7 @@ export const fixes = {
   骄傲地: 'jiāo ào de',
   戏剧性地: 'xì jù xìng de',
   正经地: 'zhèng jīng de',
+  悄悄地: 'qiāo qiāo de',
   当苹果: 'dàng píng guǒ',
   干的: 'gàn de',
 };
