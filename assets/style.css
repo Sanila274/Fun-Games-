@@ -387,3 +387,30 @@ rt { font-size: .5em; font-weight: 600; color: var(--muted); font-family: 'Nunit
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Mafia & Werewolf ---------- */
+.role-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; text-align: center; color: #fff; background: #2f7d4f; }
+.role-card.evil { background: #8b1e2d; }
+.role-card.hidden { background: #3a3350; }
+.role-card rt { color: rgba(255, 255, 255, .8); }
+.rc-label { font-size: .85rem; opacity: .9; }
+.rc-emoji { font-size: 3.2rem; line-height: 1.1; }
+.rc-hidden { font-size: 2.6rem; }
+.rc-name { font-family: var(--display); font-size: 1.5rem; }
+.rc-text { opacity: .95; }
+.rc-partners { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; align-items: center; }
+.night-banner { background: #1b1633; color: #fff; border: 2.5px solid var(--line); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); font-family: var(--display); font-size: 1.2rem; --c: #9d8cff; }
+.night-banner rt { color: #c9c2dd; }
+.night-banner > div { font-family: var(--font); font-size: .95rem; }
+.target-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; }
+.btn.target { justify-content: flex-start; }
+.ghost { background: #ece8f5; }
+.evil-act { background: #ffe3e3; }
+.witch { background: #eafbe7; }
+.hunter { background: #fff3bf; }
+.whisper { background: #e7f5ff; }
+.check.evil { background: #ffe3e3; } .check.good { background: #e9fbc8; }
+.news { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
+.news-role { font-size: .9rem; }
+.roster-list { display: flex; flex-direction: column; gap: 6px; }
+.rost.out { opacity: .55; }
