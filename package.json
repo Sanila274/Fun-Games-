@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build-data.mjs",
     "broker": "node tests/broker.mjs",
-    "test": "node tests/run-all.mjs"
+    "test": "node --test single-phone/tests/*.test.js"
   },
   "devDependencies": {
     "aedes": "0.51.3",
