@@ -8,10 +8,12 @@ import collector from './games/collector.js';
 import gremlin from './games/gremlin.js';
 import mafia from './games/mafia.js';
 import werewolf from './games/werewolf.js';
+import witness from './games/witness.js';
+import agent from './games/agent.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf };
-const PICK_ORDER = ['alibi', 'rescue', 'werewolf', 'mafia', 'gremlin', 'collector'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent };
+const PICK_ORDER = ['alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
 const AVATARS = ['🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱'];
 const COLORS = ['#ff6b6b', '#4dabf7', '#40c057', '#f59f00', '#9775fa', '#ff922b', '#12b886', '#f06595', '#5c7cfa', '#82c91e', '#15aabf', '#cc5de8'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -485,7 +487,7 @@ function lobbyView() {
       const members = rs.players.filter((p) => p.team === i);
       const mine = myPlayer().team === i;
       return `<button class="team-box ${mine ? 'mine' : ''}" style="--tc:${TEAM_COLORS[i]}" data-a="team" data-v='{"team":${i}}'>
-        <span class="team-name">${TEAM_EMOJI[i]} ${T('r_teamName', { n: TEAM_LETTERS[i] })} <small>${members.length}/${rs.settings.perTeam}</small></span>
+        <span class="team-name">${TEAM_EMOJI[i]} ${game.meta.teamNames ? T(game.meta.teamNames[i]) : T('r_teamName', { n: TEAM_LETTERS[i] })} <small>${members.length}/${rs.settings.perTeam}</small></span>
         <span class="team-members">${members.map((p) => playerLine(p, isHost)).join('') || '<span class="muted">—</span>'}</span>
       </button>`;
     }).join('') + '</div>' + (isHost ? `<button class="btn small" data-a="shuffle">🔀 ${T('shuffleTeams')}</button>` : '');
