@@ -1,0 +1,17 @@
+{
+  "name": "fun-games",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Party games website (dev tools only; the site itself is plain static files)",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-data.mjs",
+    "broker": "node tests/broker.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "devDependencies": {
+    "aedes": "0.51.3",
+    "pinyin-pro": "3.27.0",
+    "websocket-stream": "5.5.2"
+  }
+}
