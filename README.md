@@ -1,10 +1,10 @@
 # Fun Games 🎲
 
-Party games for one table. Everyone joins on their own phone, the phones show the cards, and you do the talking.
+18 bilingual party games in two separate collections: **Everyone has a phone** (8 room-based games) and **One shared phone** (10 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
-## The games
+## Everyone has a phone
 
 | Game | Players | Time | In one line |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Party games for one table. Everyone joins on their own phone, the phones show th
 Every card in the games is shown in **English and Chinese, with pinyin** over the Chinese.
 The menus switch between English and 中文 with the button at the top right.
 
-## How to play (for everyone)
+## How to play (everyone has a phone)
 
 1. One person opens the site, taps a game, reads the short rules and taps **Create a room**.
 2. They tap **Share** (or **Copy link**, or **Show QR code**) and send it to the group.
@@ -57,3 +57,32 @@ Room messages go through public servers, so don't type anything private into a n
   to regenerate `js/data.js` with pinyin. Pinyin fixes for tricky words go in `tools/content/pinyin-fixes.mjs`.
 - Local testing without internet: `node tests/broker.mjs 8883` and `node tests/serve.mjs 8080`,
   then open `http://localhost:8080/?broker=ws://localhost:8883` in several browser windows.
+
+## One shared phone
+
+Open `single-phone/` from the home page. Choose Spy, Charades, Three-round guessing,
+Secret Wink, Mafia, Secret Sketch, Word Detour, Forehead Clues, Category Circle, or
+Blend In from the game selector. These games use one phone, with no rooms or accounts.
+Shared-phone Mafia uses a human moderator; the multiplayer version remains separate.
+
+This collection uses the Fun Games colors, cards, and buttons while retaining its own
+rules, vocabulary, translations, and settings. English, Simplified Chinese, and pinyin
+are preserved. The home page passes your interface language into the collection.
+Use **All games** to return; leaving an active round asks for confirmation.
+
+For offline play, visit the shared-phone section over HTTPS (or localhost) and wait
+for the offline-ready message. Only this section is cached; the multiplayer games
+still need internet. The service worker and manifest are scoped to `single-phone/`,
+and cache cleanup only removes this collection's old caches. Its system fonts work
+offline. Increment the cache version in `single-phone/sw.js` when changing its assets.
+
+The imported collection's [full rules and developer notes](single-phone/README.md)
+and [original license](single-phone/LICENSE) live beside its code. The original
+source repository is not modified. To serve both collections locally, run
+`node tests/serve.mjs 8080` and visit `http://localhost:8080/`.
+
+Run `npm test` for the shared-phone logic and translation tests. Open
+`http://localhost:8080/single-phone/tests/browser.html` in a fresh browser profile
+for the imported interface regression checks (these overwrite game settings).
+The former root test command referenced an absent `tests/run-all.mjs`; no existing
+multiplayer automated suite is present in this checkout.

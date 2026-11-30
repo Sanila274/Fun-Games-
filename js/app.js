@@ -341,6 +341,15 @@ function homeView() {
     <h1 class="hero-title">${T('appName')}</h1>
     <p class="hero-sub">${T('tagline')}</p>
   </section>
+  <section class="card shared-phone-entry" aria-labelledby="shared-phone-heading">
+    <span class="collection-icon" aria-hidden="true">📱</span>
+    <h2 id="shared-phone-heading">${T('sharedPhone')}</h2>
+    <p class="hint">${T('sharedPhoneIntro')}</p>
+    <a class="btn primary big" href="single-phone/?lang=${L.lang}">${T('sharedPhoneOpen')} →</a>
+  </section>
+  <section aria-labelledby="own-phones-heading">
+  <h2 id="own-phones-heading">${T('ownPhones')}</h2>
+  <p class="hint">${T('ownPhonesIntro')}</p>
   <form class="join-box" data-form="join">
     <label for="code-in">${T('haveCode')}</label>
     <div class="join-row">
@@ -358,6 +367,7 @@ function homeView() {
       ${sorts.map(([k, lab]) => `<button class="chip ${app.sort === k ? 'on' : ''}" data-ui="sort" data-v="${k}">${T(lab)}</button>`).join('')}
     </div>
     <div class="game-list">${sortedGames().map(gameCard).join('')}</div>
+  </section>
   </section>
   <footer class="foot">📣 ${T('footer')}</footer>`;
 }

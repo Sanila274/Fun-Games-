@@ -4,6 +4,11 @@ const b = (en, zh) => ({ en, zh });
 export const ui = {
   appName: b('Fun Games', '欢乐游戏'),
   tagline: b('Party games for one table. Phones show the cards. You do the talking.', '一张桌子就能玩的派对游戏。手机负责发牌，你们负责开口。'),
+  sharedPhone: b('One shared phone', '共用一部手机'),
+  sharedPhoneIntro: b('10 games for passing the phone or playing together. No room needed. Play offline after your first visit.', '10款传手机或一起玩的游戏，无需房间。首次加载完成后可离线玩。'),
+  sharedPhoneOpen: b('Browse shared-phone games', '浏览共用手机游戏'),
+  ownPhones: b('Everyone has a phone', '每人一部手机'),
+  ownPhonesIntro: b('8 games with private cards on each phone. Internet connection required.', '8款游戏，每人用自己的手机查看卡牌。需要联网。'),
   haveCode: b('Got a room code?', '有房间码吗？'),
   join: b('Join', '加入'),
   pickGame: b('Pick a game', '选一个游戏'),

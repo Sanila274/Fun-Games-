@@ -1,2 +1,5 @@
 node_modules/
 tests/out/
+
+# Local pull request draft
+/PR_DESCRIPTION.md

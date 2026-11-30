@@ -464,3 +464,8 @@ rt { font-size: .5em; font-weight: 600; color: var(--muted); font-family: 'Nunit
 .tm { display: flex; flex-direction: column; gap: 4px; border-left: 6px solid var(--tc); padding-left: 8px; }
 .mole-reveal { border-left: 10px solid var(--tc); }
 .big-chip { font-size: 1.15rem; }
+
+/* Shared-phone collection gateway; room controls belong to the section below. */
+.shared-phone-entry { background: #fff0f5; margin: 24px 0 32px; }
+.shared-phone-entry .btn { text-decoration: none; }
+.collection-icon { float: right; font-size: 2rem; margin-left: 10px; }
