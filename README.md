@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-18 bilingual party games in two separate collections: **Everyone has a phone** (8 room-based games) and **One shared phone** (10 local games). Choose a collection on the home page.
+19 bilingual party games in two separate collections: **Everyone has a phone** (8 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -61,8 +61,8 @@ Room messages go through public servers, so don't type anything private into a n
 ## One shared phone
 
 Open `single-phone/` from the home page. Choose Spy, Charades, Three-round guessing,
-Secret Wink, Mafia, Secret Sketch, Word Detour, Forehead Clues, Category Circle, or
-Blend In from the game selector. These games use one phone, with no rooms or accounts.
+Secret Wink, Mafia, Secret Sketch, Word Detour, Forehead Clues, Category Circle,
+Blend In, or Clue Relay from the game selector. These games use one phone, with no rooms or accounts.
 Shared-phone Mafia uses a human moderator; the multiplayer version remains separate.
 
 This collection uses the Fun Games colors, cards, and buttons while retaining its own
@@ -86,3 +86,19 @@ Run `npm test` for the shared-phone logic and translation tests. Open
 for the imported interface regression checks (these overwrite game settings).
 The former root test command referenced an absent `tests/run-all.mjs`; no existing
 multiplayer automated suite is present in this checkout.
+
+### Clue Relay / 一词接力
+
+A shared-phone game of one-word clues and alternating team guesses, with original
+instructions and the site's existing bilingual vocabulary (no commercial decks,
+artwork, or branding). Configure 4–30 players, easy/medium/hard words, English,
+Chinese with pinyin or both, 1–10 rounds, and 2/4/6/8/10 attempts per word.
+Odd-numbered seats are Team A; even seats are Team B. Each round has two words,
+so both teams start equally often. Only each team's assigned clue-giver sees a
+word; these players stay clue-givers until that word ends, then rotate.
+A correct guess earns one point; a miss, pass, or invalid clue hands the same word
+to the other team. After the attempt limit, no team scores. Highest total wins;
+a tie remains a tie. Settings persist and offline play is supported.
+
+Run the dedicated browser checks at `/single-phone/tests/relay-browser.html`
+in a fresh profile (they overwrite Clue Relay settings).

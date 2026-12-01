@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Clue Relay browser checks</title><body><pre id="report">RUNNING</pre><iframe id="app" src="../index.html?lang=en" style="width:320px;height:760px"></iframe><script type="module">
+const frame = document.querySelector('#app'), report = document.querySelector('#report'), checks = [];
+const assert = (value, label) => { if (!value) throw Error(label); checks.push(label); };
+await new Promise(resolve => frame.addEventListener('load', resolve, {once:true}));
+try {
+ const doc = frame.contentDocument, get = s => doc.querySelector(s), click = s => get(s).click();
+ const set = (s,v) => { get(s).value=v; get(s).dispatchEvent(new frame.contentWindow.Event('input')); };
+ const select = mode => { get('#game-select').value=mode; get('#game-select').dispatchEvent(new frame.contentWindow.Event('change')); };
+ select('relay'); assert(get('#relay-settings'), 'Clue Relay is selectable');
+ set('#relay-players','7');set('#relay-rounds','1');set('#relay-attempts','2');set('#relay-difficulty','hard');set('#relay-language','both');
+ click('#ui-language');assert(get('#relay-players').value==='7' && get('#relay-difficulty').value==='hard','draft settings survive language switch');
+ assert(doc.documentElement.lang==='zh-Hans','Chinese interface');
+ assert(doc.documentElement.scrollWidth<=frame.clientWidth,'Chinese setup fits 320px');
+ set('#relay-players','3');click('#relay-settings .primary');assert(get('#relay-error').textContent.includes('4至30'),'invalid player count rejected in Chinese');
+ click('#ui-language');assert(get('#relay-error').textContent.includes('4 to 30'),'validation error translates');
+ set('#relay-players','7');click('#relay-settings .primary');
+ assert(JSON.parse(frame.contentWindow.localStorage.getItem('wc-relay-settings')).players===7,'settings saved independently');
+ assert(get('h1').textContent.includes('Team A') && get('h1').textContent.includes('Player 1'),'first team and clue-giver assigned');
+ assert(!get('.secret'),'handoff hides answer');
+ click('#relay-reveal');const first=get('.word-en').textContent;
+ assert(get('.word-zh') && get('.pinyin'),'bilingual answer includes pinyin');
+ click('#ui-language');assert(get('.word-en').textContent===first,'language switch preserves secret word');click('#ui-language');
+ frame.contentWindow.dispatchEvent(new frame.contentWindow.Event('pagehide'));
+ assert(!get('.secret') && get('#relay-reveal'),'leaving page conceals secret without advancing');
+ click('#relay-reveal');click('#relay-hide');assert(!get('.word-en') && !get('.word-zh'),'public guessing screen has no secret');
+ click('#relay-correct');assert(get('#relay-award') && !get('.word-en'),'scoring confirmation does not expose answer');click('#relay-cancel');
+ assert(get('#relay-correct'),'cancel scoring keeps current guess');
+ click('#relay-miss');assert(get('h1').textContent.includes('Team B') && get('h1').textContent.includes('Player 2'),'miss alternates to other team');
+ click('#relay-reveal');assert(get('.word-en').textContent===first,'opposing team gets same word');click('#relay-hide');click('#relay-miss');
+ assert(get('h1').textContent==='No point this word' && get('.word-en').textContent===first,'attempt limit reveals answer with no point');
+ click('#relay-next');assert(get('h1').textContent.includes('Team B') && get('h1').textContent.includes('Player 4'),'next word alternates starter and rotates clue-giver');
+ click('#relay-reveal');assert(get('.word-en').textContent!==first,'next word is fresh');click('#relay-hide');click('#relay-correct');click('#relay-award');
+ assert(get('h1').textContent==='Team B earns one point','correct guess awards active team');click('#relay-next');
+ assert(get('h1').textContent==='Team B wins!' && get('#relay-again'),'match finishes with winner');
+ assert(doc.querySelectorAll('.result-word').length===2,'results review both words');
+ click('#ui-language');assert(get('h1').textContent==='B队获胜！','results translate');click('#ui-language');
+ click('#relay-again');assert(get('#relay-reveal') && get('[role=status]').textContent==='Team A: 0 · Team B: 0','replay clears scores');
+ select('spy');click('#cancel');assert(get('#game-select').value==='relay' && get('#relay-reveal'),'cancelled game switch preserves round');
+ click('#all-games');assert(get('#confirm'),'leaving collection asks before ending match');click('#cancel');
+ select('spy');click('#confirm');assert(get('#settings'),'confirmed game switch works');
+ report.textContent=`PASS (${checks.length} checks)\n${checks.join('\n')}`;
+} catch(error) { report.textContent=`FAIL: ${error.stack}\n${checks.join('\n')}`; }
+</script></body></html>

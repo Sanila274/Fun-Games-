@@ -3,3 +3,4 @@ tests/out/
 
 # Local pull request draft
 /PR_DESCRIPTION.md
+.DS_Store
