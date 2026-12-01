@@ -7,7 +7,7 @@
 
 # Word Circle
 
-A phone-first, bilingual party game collection with Spy, Charades / 你比我猜, Three-round guessing / 三轮猜词, Secret Wink / 秘密眨眼, Mafia / 黑手党, Secret Sketch / 秘密画手, Word Detour / 绕词猜猜, Forehead Clues / 额头猜词, Category Circle / 词类接龙, and Blend In / 跟着演. No dependencies or accounts.
+A phone-first, bilingual party game collection with Spy, Charades / 你比我猜, Three-round guessing / 三轮猜词, Secret Wink / 秘密眨眼, Mafia / 黑手党, Secret Sketch / 秘密画手, Word Detour / 绕词猜猜, Forehead Clues / 额头猜词, Category Circle / 词类接龙, Blend In / 跟着演, and Clue Relay / 一词接力. No dependencies or accounts.
 
 ## Run locally
 
@@ -117,3 +117,27 @@ Defaults: 5 players, easy difficulty, all action types mixed, bilingual instruct
 Privately pass the phone: exactly one randomly selected Bluffer sees only their role and the broad action type. All other players see the same specific instruction. Nobody acts or reads it aloud yet. Hide before passing; leaving a revealed screen hides it without advancing the handoff. After everyone is ready, put the phone where all can see the shared countdown. At the action signal, respond together and hold the response briefly. The Bluffer watches and tries to imitate a plausible action. Stay silent and do not change your response after seeing others.
 
 Then discuss without reading out the instruction and vote simultaneously for one other player. Record the most-voted player or a tie. A correct accusation wins the round for the informed group; an incorrect accusation or tied vote wins for the Bluffer. The confirmation reveals both the instruction and the Bluffer. Each new round deals a new instruction and randomly chooses a Bluffer, resetting private handoffs. Instructions avoid repeats until the selected pool is exhausted, with no immediate repeat when it refills. Public ready/countdown/action/vote screens never show the specific instruction. The countdown uses elapsed wall time and never automatically votes or reveals roles. The final history tallies round outcomes, not fixed teams. Replay preserves settings and starts fresh. Both interface languages and offline caching are supported.
+
+## Clue Relay / 一词接力
+
+Choose Clue Relay in the game selector. Defaults: 4 players, easy vocabulary, both
+languages, 3 rounds (6 words), and 6 total attempts per word. Customize 4–30 players,
+1–10 rounds, and 2–10 attempts in even increments. Number seats; odd seats form
+Team A and even seats form Team B. Uneven teams differ by one player.
+
+For each word, only the assigned clue-givers may see the answer. Hide it before
+speaking. Give exactly one clue word; your team then makes one agreed spoken guess.
+Chinese clues may have multiple characters but must be one word. No saying or
+translating the answer, its parts or forms, spelling, initials, rhyming hints,
+gestures, or extra hints. The clue-giver checks the answer; the group judges clues. A miss, pass, or invalid
+clue uses one attempt and passes the same word to the other team. Both teams may
+listen to earlier clues. A correct guess earns one point and ends the word; the
+attempt limit ends it without a point. Scoring confirmation reveals the answer.
+
+Each round has two new words and each team starts one. Clue-givers rotate between
+words, never during a word. New words do not repeat within the match. The highest
+final score wins; ties remain ties. Replay resets scores and keeps settings.
+The rules text is original, using the site's existing vocabulary rather than a
+commercial deck. English, Chinese with pinyin, and offline play are supported.
+`relay.js` holds the independent game logic; `tests/relay.test.js` covers it and
+`tests/relay-browser.html` checks interface, privacy, scoring, and language changes.

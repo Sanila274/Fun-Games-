@@ -11,7 +11,7 @@ try {
  const set = (selector, value) => { get(selector).value = value; };
  const switchLanguage = () => click('#ui-language');
  const selectGame = mode => { set('#game-select', mode); get('#game-select').dispatchEvent(new frame.contentWindow.Event('change')); };
- assert(get('#game-select').tagName === 'SELECT' && get('#game-select').options.length === 10, 'game selection is a dropdown containing every game');
+ assert(get('#game-select').tagName === 'SELECT' && get('#game-select').options.length === 11, 'game selection is a dropdown containing every game');
  assert(get('label[for="game-select"]'), 'game dropdown has an accessible label');
  if (doc.documentElement.lang !== 'en') switchLanguage();
  selectGame('spy');

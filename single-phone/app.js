@@ -1,3 +1,4 @@
+import { relayDefaults, validateRelay, createRelay, relayTurn, revealRelay, hideRelay, beginRelayGuess, markRelay, nextRelayWord } from './relay.js';
 import { blendDefaults, validateBlend, createBlend, advanceBlendReveal, startBlendAction, syncBlend, beginBlendVote, voteBlend, nextBlendRound } from './blend.js';
 import { circleDefaults, validateCircle, createCircle, drawCircleCategory, startCircleRound, expireCircle, acceptCircleAnswer, failCircleAnswer, pauseCircle, resumeCircle, nextCircleRound } from './circle.js';
 import { foreheadDefaults, validateForehead, createForehead, foreheadTurn, startForeheadTurn, syncForehead, markForehead, advanceForehead } from './forehead.js';
@@ -57,10 +58,10 @@ function choice(key, options) {
  return `<div class="segmented" role="group" aria-label="${t(key)}">${options.map(([value, label]) => `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${settings[key] === value}">${t(label)}</button>`).join('')}</div>`;
 }
 let selectedGame = read('wc-game', 'spy');
-if (!['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend'].includes(selectedGame)) selectedGame = 'spy';
+if (!['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay'].includes(selectedGame)) selectedGame = 'spy';
 let threeSize = 30, threeMode = 'mixed', threeCounts = defaultThreeCounts();
 function gamePicker() {
- return `<div class="game-picker"><label for="game-select">${t('gameChoice')}</label><select id="game-select">${['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend'].map(mode => `<option value="${mode}" ${selectedGame === mode ? 'selected' : ''}>${t(mode + 'Option')}</option>`).join('')}</select></div>`;
+ return `<div class="game-picker"><label for="game-select">${t('gameChoice')}</label><select id="game-select">${['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay'].map(mode => `<option value="${mode}" ${selectedGame === mode ? 'selected' : ''}>${t(mode + 'Option')}</option>`).join('')}</select></div>`;
 }
 function bindPicker() {
  const picker = document.querySelector('#game-select');
@@ -83,6 +84,7 @@ function bindPicker() {
 }
 function setup() {
  document.body.classList.remove('charades-playing', 'forehead-playing');
+ if (selectedGame === 'relay') return relaySetup();
  if (selectedGame === 'blend') return blendSetup();
  if (selectedGame === 'circle') return circleSetup();
  if (selectedGame === 'forehead') return foreheadSetup();
@@ -871,6 +873,71 @@ function blendScreen() {
  }
 }
 
+let relaySettings = {...relayDefaults, ...read('wc-relay-settings', {})};
+try { validateRelay(relaySettings); } catch { relaySettings = {...relayDefaults}; }
+function relaySetup() {
+ clearInterval(interval); screen = 'relaySetup'; game = null;
+ show(`${top(t('relayOption'), t('relayTitle'), t('relayIntro'))}<form id="relay-settings" novalidate><div class="card"><div class="grid">${[['players', 'relayPlayers', 4, 30], ['rounds', 'relayRounds', 1, 10]].map(([key, label, min, max]) => `<div><label for="relay-${key}">${t(label)}</label><input id="relay-${key}" type="number" min="${min}" max="${max}" step="1" required inputmode="numeric"></div>`).join('')}</div>
+ <div class="field"><label for="relay-difficulty">${t('difficulty')}</label><select id="relay-difficulty">${['easy', 'medium', 'hard'].map(level => `<option value="${level}">${t(level)} · ${threePools[level].length}</option>`).join('')}</select></div>
+ <div class="field"><label for="relay-language">${t('language')}</label><select id="relay-language">${[['en', 'english'], ['zh', 'chinese'], ['both', 'both']].map(([value, key]) => `<option value="${value}">${t(key)}</option>`).join('')}</select><p class="hint">${t('chineseHint')}</p></div>
+ <div class="field"><label for="relay-attempts">${t('relayAttempts')}</label><select id="relay-attempts">${[2, 4, 6, 8, 10].map(n => `<option>${n}</option>`).join('')}</select></div></div>
+ <details class="card"><summary>${t('relayRulesTitle')}</summary>${t('relayRules').split('\n\n').map(p => `<p>${p}</p>`).join('')}</details><p id="relay-error" class="error" role="alert">${setupError ? t(setupError) : ''}</p><button class="primary">${t('start')}</button></form>`);
+ for (const key of ['players', 'rounds', 'difficulty', 'language', 'attempts']) {
+  const input = document.querySelector('#relay-' + key); input.value = relaySettings[key];
+  input.oninput = input.onchange = () => { relaySettings[key] = input.value; };
+ }
+ document.querySelector('#relay-settings').onsubmit = event => {
+  event.preventDefault();
+  const candidate = Object.fromEntries(['players', 'rounds', 'difficulty', 'language', 'attempts'].map(key => [key, document.querySelector('#relay-' + key).value]));
+  for (const key of ['players', 'rounds', 'attempts']) candidate[key] = Number(candidate[key]);
+  try { validateRelay(candidate); } catch (error) { setupError = error.message; document.querySelector('#relay-error').textContent = t(setupError); return; }
+  relaySettings = candidate; save('wc-relay-settings', candidate); setupError = null;
+  game = createRelay(candidate); relayScreen();
+ };
+}
+function hideRelaySecret() {
+ if (selectedGame === 'relay' && game && hideRelay(game)) relayScreen();
+}
+function relayScreen() {
+ clearInterval(interval); screen = 'relayScreen';
+ const turn = relayTurn(game), team = 'AB'[turn.team];
+ const score = `<p class="center" role="status">${t('relayScores', {a: game.scores[0], b: game.scores[1]})}</p>`;
+ const progress = t('relayProgress', {word: game.index + 1, total: game.deck.length, attempt: Math.min(game.attempt + 1, game.settings.attempts), limit: game.settings.attempts});
+ let body;
+ if (game.phase === 'finished') {
+  const title = game.scores[0] === game.scores[1] ? t('relayTie') : t('relayWinner', {team: game.scores[0] > game.scores[1] ? 'A' : 'B'});
+  body = `${top(t('relayOption'), title, t('relayFinished'))}${score}<div class="card">${game.history.map(item => `<div class="result-word">${word(item.word)}<p>${item.team === null ? t('relayNoPoint') : t('relayScored', {team: 'AB'[item.team]})}</p></div>`).join('')}</div><button id="relay-again" class="primary">${t('again')}</button><button id="relay-back" class="secondary">${t('changeSettings')}</button>`;
+ } else if (game.phase === 'wordEnd') {
+  const last = game.history.at(-1);
+  body = `${top(t('relayOption'), last.team === null ? t('relayNoPoint') : t('relayScored', {team: 'AB'[last.team]}), '')}${score}<div class="card secret">${word(turn.word)}</div><button id="relay-next" class="primary">${t(game.index + 1 === game.deck.length ? 'relayFinish' : 'relayNext')}</button>`;
+ } else if (game.phase === 'guess') {
+  body = `${top(progress, t('relayGuess', {team}), t('relayGuessHint', {player: turn.giver}))}${score}<button id="relay-correct" class="primary">${t('relayCorrect')}</button><button id="relay-miss" class="secondary">${t('relayMiss')}</button>`;
+ } else {
+  body = `${top(progress, t('relayHandoff', {team, player: turn.giver}), t('relayPrivacy'))}${score}`;
+  if (game.phase === 'secret') body += `<div class="card secret">${word(turn.word)}</div><button id="relay-hide" class="primary">${t('relayHideGuess')}</button>`;
+  else body += `<div class="card">${game.teams.map((players, i) => `<p>${t('relayRoster', {team: 'AB'[i], players: players.join(', ')})}</p>`).join('')}</div><button id="relay-reveal" class="primary">${t('relayReveal')}</button>`;
+ }
+ show(body + (game.phase !== 'finished' ? `<button id="end" class="quiet">${t('end')}</button>` : ''));
+ const bind = (id, fn) => { const el = document.querySelector(id); if (el) el.onclick = fn; };
+ bind('#relay-reveal', () => { revealRelay(game); relayScreen(); });
+ bind('#relay-hide', () => { beginRelayGuess(game); relayScreen(); });
+ bind('#relay-miss', () => { markRelay(game, false); relayScreen(); });
+ bind('#relay-correct', () => {
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-labelledby', 'relay-confirm-title');
+  dialog.innerHTML = `<h2 id="relay-confirm-title">${t('relayConfirmTitle', {team})}</h2><p>${t('relayConfirmText')}</p><button id="relay-award" class="primary">${t('relayAward')}</button><button id="relay-cancel" class="secondary">${t('keepPlaying')}</button>`;
+  document.body.append(dialog);
+  dialog.addEventListener('close', () => dialog.remove());
+  dialog.querySelector('#relay-award').onclick = () => { dialog.close(); dialog.remove(); markRelay(game, true); relayScreen(); };
+  dialog.querySelector('#relay-cancel').onclick = () => { dialog.close(); dialog.remove(); };
+  dialog.showModal(); dialog.querySelector('#relay-cancel').focus();
+ });
+ bind('#relay-next', () => { nextRelayWord(game); relayScreen(); });
+ bind('#relay-again', () => { game = createRelay(game.settings); relayScreen(); });
+ bind('#relay-back', setup);
+ bind('#end', end);
+}
+
 document.querySelector('#ui-language').onclick = () => {
  // Preserve even unfinished numeric input when rebuilding the settings form.
  const draft = screen === 'setup' ? Object.fromEntries(['players', 'spies', 'minutes', 'difficulty', 'clueMode', 'clueTurns'].map(key => [key, document.querySelector(`#${key}`).value])) : null;
@@ -878,13 +945,13 @@ document.querySelector('#ui-language').onclick = () => {
  uiLanguage = uiLanguage === 'en' ? 'zh' : 'en';
  save('wc-ui-language', uiLanguage);
  updateChrome();
- ({ setup, handoff, secret: reveal, discussion, results, charadesSetup, charadesReady, charadesPlay, charadesResults, threeSetup, threeScreen, winkSetup, winkHandoff, winkSecret, winkReady, winkPlay, winkResults, mafiaSetup, mafiaHandoff, mafiaSecret, mafiaGate, mafiaNight, mafiaDay, mafiaResults, sketchSetup, sketchHandoff, sketchSecret, sketchPlay, sketchResults, detourSetup, detourScreen, foreheadSetup, foreheadScreen, circleSetup, circleScreen, blendSetup, blendHandoff, blendSecret, blendScreen })[screen]();
+ ({ relaySetup, relayScreen, setup, handoff, secret: reveal, discussion, results, charadesSetup, charadesReady, charadesPlay, charadesResults, threeSetup, threeScreen, winkSetup, winkHandoff, winkSecret, winkReady, winkPlay, winkResults, mafiaSetup, mafiaHandoff, mafiaSecret, mafiaGate, mafiaNight, mafiaDay, mafiaResults, sketchSetup, sketchHandoff, sketchSecret, sketchPlay, sketchResults, detourSetup, detourScreen, foreheadSetup, foreheadScreen, circleSetup, circleScreen, blendSetup, blendHandoff, blendSecret, blendScreen })[screen]();
  if (draft) for (const [key, value] of Object.entries(draft)) document.querySelector(`#${key}`).value = value;
  document.querySelector('#ui-language').focus({ preventScroll: true });
 };
 // Never restore a revealed secret when the phone is unlocked or the tab returns.
-document.addEventListener('visibilitychange', () => { if (document.hidden && screen === 'blendSecret') blendHandoff(); if (document.hidden) hideForeheadCard(); if (document.hidden) hideDetourCard(); if (document.hidden && screen === 'sketchSecret') sketchHandoff(); if (document.hidden) hideMafiaSecrets(); if (document.hidden && screen === 'secret') handoff(); if (document.hidden && screen === 'winkSecret') winkHandoff(); });
-window.addEventListener('pagehide', () => { if (screen === 'blendSecret') blendHandoff(); hideForeheadCard(); hideDetourCard(); if (screen === 'sketchSecret') sketchHandoff(); hideMafiaSecrets(); if (screen === 'secret') handoff(); if (screen === 'winkSecret') winkHandoff(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) hideRelaySecret(); if (document.hidden && screen === 'blendSecret') blendHandoff(); if (document.hidden) hideForeheadCard(); if (document.hidden) hideDetourCard(); if (document.hidden && screen === 'sketchSecret') sketchHandoff(); if (document.hidden) hideMafiaSecrets(); if (document.hidden && screen === 'secret') handoff(); if (document.hidden && screen === 'winkSecret') winkHandoff(); });
+window.addEventListener('pagehide', () => { hideRelaySecret(); if (screen === 'blendSecret') blendHandoff(); hideForeheadCard(); hideDetourCard(); if (screen === 'sketchSecret') sketchHandoff(); hideMafiaSecrets(); if (screen === 'secret') handoff(); if (screen === 'winkSecret') winkHandoff(); });
 document.querySelector('#all-games').onclick = event => {
  if (game && !['results', 'charadesResults'].includes(screen) && game.phase !== 'finished') {
   event.preventDefault();
