@@ -1,3 +1,4 @@
+import { studyLevels, studyDefaults, studyPool, validateStudy, createStudy, revealStudy, markStudy, speakStudy } from './study.js';
 import { relayDefaults, validateRelay, createRelay, relayTurn, revealRelay, hideRelay, beginRelayGuess, markRelay, nextRelayWord } from './relay.js';
 import { blendDefaults, validateBlend, createBlend, advanceBlendReveal, startBlendAction, syncBlend, beginBlendVote, voteBlend, nextBlendRound } from './blend.js';
 import { circleDefaults, validateCircle, createCircle, drawCircleCategory, startCircleRound, expireCircle, acceptCircleAnswer, failCircleAnswer, pauseCircle, resumeCircle, nextCircleRound } from './circle.js';
@@ -58,10 +59,10 @@ function choice(key, options) {
  return `<div class="segmented" role="group" aria-label="${t(key)}">${options.map(([value, label]) => `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${settings[key] === value}">${t(label)}</button>`).join('')}</div>`;
 }
 let selectedGame = read('wc-game', 'spy');
-if (!['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay'].includes(selectedGame)) selectedGame = 'spy';
+if (!['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay', 'study'].includes(selectedGame)) selectedGame = 'spy';
 let threeSize = 30, threeMode = 'mixed', threeCounts = defaultThreeCounts();
 function gamePicker() {
- return `<div class="game-picker"><label for="game-select">${t('gameChoice')}</label><select id="game-select">${['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay'].map(mode => `<option value="${mode}" ${selectedGame === mode ? 'selected' : ''}>${t(mode + 'Option')}</option>`).join('')}</select></div>`;
+ return `<div class="game-picker"><label for="game-select">${t('gameChoice')}</label><select id="game-select">${['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay', 'study'].map(mode => `<option value="${mode}" ${selectedGame === mode ? 'selected' : ''}>${t(mode + 'Option')}</option>`).join('')}</select></div>`;
 }
 function bindPicker() {
  const picker = document.querySelector('#game-select');
@@ -83,6 +84,8 @@ function bindPicker() {
  };
 }
 function setup() {
+ window.speechSynthesis?.cancel();
+ if (selectedGame === 'study') return studySetup();
  document.body.classList.remove('charades-playing', 'forehead-playing');
  if (selectedGame === 'relay') return relaySetup();
  if (selectedGame === 'blend') return blendSetup();
@@ -938,6 +941,68 @@ function relayScreen() {
  bind('#end', end);
 }
 
+let studySettings = {...studyDefaults, ...read('wc-study-settings', {})};
+try { validateStudy(studySettings); } catch { studySettings = {...studyDefaults}; }
+function studySetup() {
+ clearInterval(interval); screen = 'studySetup'; game = null;
+ document.body.classList.remove('charades-playing', 'forehead-playing');
+ show(`${top(t('studyOption'), t('studyTitle'), t('studyIntro'))}<form id="study-settings" novalidate><div class="card">
+ <label for="study-language">${t('studyLanguage')}</label><select id="study-language"><option value="en">${t('english')}</option><option value="zh">${t('chinese')}</option></select>
+ <fieldset class="field study-levels"><legend>${t('difficulty')}</legend>${studyLevels.map(level => `<label><input type="checkbox" value="${level}" ${studySettings.levels.includes(level) ? 'checked' : ''}> ${t(level)}</label>`).join('')}</fieldset>
+ <p id="study-pool" class="hint"></p><label for="study-count">${t('studyCount')}</label><input id="study-count" type="number" min="2" step="1" required inputmode="numeric">
+ <div class="field"><label for="study-sound">${t('studySound')}</label><select id="study-sound"><option value="on">${t('studyOn')}</option><option value="off">${t('studyOff')}</option></select><p class="hint">${t('studyAudioHelp')}</p></div></div>
+ <p id="study-error" class="error" role="alert">${setupError ? t(setupError) : ''}</p><button class="primary">${t('studyStart')}</button></form>`);
+ document.querySelector('#study-language').value = studySettings.language;
+ document.querySelector('#study-count').value = studySettings.count;
+ document.querySelector('#study-sound').value = studySettings.sound ? 'on' : 'off';
+ const capture = () => {
+  studySettings = {language: document.querySelector('#study-language').value, count: Number(document.querySelector('#study-count').value), sound: document.querySelector('#study-sound').value === 'on', levels: [...document.querySelectorAll('.study-levels input:checked')].map(input => input.value)};
+  document.querySelector('#study-pool').textContent = t('studyPool', {count: studyPool(studySettings.levels).length});
+ };
+ document.querySelector('#study-settings').oninput = capture;
+ capture();
+ document.querySelector('#study-settings').onsubmit = event => {
+  event.preventDefault(); capture();
+  try { validateStudy(studySettings); } catch (error) { setupError = error.message; document.querySelector('#study-error').textContent = t(setupError); return; }
+  setupError = null; save('wc-study-settings', studySettings);
+  game = createStudy(studySettings); studyScreen(); studySpeak();
+ };
+}
+function studyWord(w, language) {
+ return language === 'en' ? `<div class="word-en" lang="en">${w.en}</div>` : `<div class="word-zh" lang="zh-Hans">${w.zh}</div><div class="pinyin" lang="zh-Latn">${w.pinyin}</div>`;
+}
+function studySpeak() {
+ if (selectedGame !== 'study' || !game || !game.settings.sound || game.phase === 'finished') return;
+ const current = game;
+ const language = game.phase === 'answer' ? (game.settings.language === 'en' ? 'zh' : 'en') : game.settings.language;
+ speakStudy(game.deck[game.cursor], language, () => {
+  if (game === current) { const error = document.querySelector('#study-audio-error'); if (error) error.textContent = t('studyAudioError'); }
+ });
+}
+function studyScreen() {
+ screen = 'studyScreen';
+ const finished = game.phase === 'finished';
+ const target = game.settings.language === 'en' ? 'zh' : 'en';
+ if (finished) {
+  window.speechSynthesis?.cancel();
+  show(`${top(t('studyOption'), t('studyDone'), t('studyScore', {correct: game.correct, total: game.settings.count}))}<button id="study-again" class="primary">${t('again')}</button><button id="study-back" class="secondary">${t('changeSettings')}</button><details class="card"><summary>${t('studyReview')}</summary>${game.history.map(item => `<div class="result-word">${studyWord(item.word, 'en')}${studyWord(item.word, 'zh')}<p>${t(item.correct ? 'studyCorrect' : 'studyMiss')}</p></div>`).join('')}</details>`);
+  document.querySelector('#study-again').onclick = () => { game = createStudy(game.settings); studyScreen(); studySpeak(); };
+  document.querySelector('#study-back').onclick = setup;
+  return;
+ }
+ const w = game.deck[game.cursor];
+ show(`<div class="center">${top(t('studyProgress', {word: game.index + 1, total: game.settings.count}), t('studyGuess_' + target), t('studyIntro'))}
+ <div class="card secret">${studyWord(w, game.settings.language)}</div>
+ ${game.phase === 'answer' ? `<div class="card secret" aria-live="polite">${studyWord(w, target)}</div><button id="study-correct" class="primary">${t('studyCorrect')}</button><button id="study-miss" class="secondary">${t('studyMiss')}</button>` : `<button id="study-reveal" class="primary">${t('studyReveal')}</button>`}
+ <button id="study-toggle" class="secondary" aria-pressed="${game.settings.sound}">${t('studySound')}: ${t(game.settings.sound ? 'studyOn' : 'studyOff')}</button>${game.settings.sound ? `<button id="study-listen" class="quiet">${t('studyListen')}</button>` : ''}<p id="study-audio-error" class="error" role="status"></p><button id="end" class="quiet">${t('end')}</button></div>`);
+ const bind = (id, action) => { const button = document.querySelector(id); if (button) button.onclick = action; };
+ bind('#study-reveal', () => { if (revealStudy(game)) { studyScreen(); studySpeak(); } });
+ for (const correct of [true, false]) bind(correct ? '#study-correct' : '#study-miss', () => { if (markStudy(game, correct)) { studyScreen(); studySpeak(); } });
+ bind('#study-listen', studySpeak);
+ bind('#study-toggle', () => { game.settings.sound = !game.settings.sound; studySettings.sound = game.settings.sound; save('wc-study-settings', studySettings); window.speechSynthesis?.cancel(); studyScreen(); studySpeak(); });
+ bind('#end', end);
+}
+
 document.querySelector('#ui-language').onclick = () => {
  // Preserve even unfinished numeric input when rebuilding the settings form.
  const draft = screen === 'setup' ? Object.fromEntries(['players', 'spies', 'minutes', 'difficulty', 'clueMode', 'clueTurns'].map(key => [key, document.querySelector(`#${key}`).value])) : null;
@@ -945,13 +1010,13 @@ document.querySelector('#ui-language').onclick = () => {
  uiLanguage = uiLanguage === 'en' ? 'zh' : 'en';
  save('wc-ui-language', uiLanguage);
  updateChrome();
- ({ relaySetup, relayScreen, setup, handoff, secret: reveal, discussion, results, charadesSetup, charadesReady, charadesPlay, charadesResults, threeSetup, threeScreen, winkSetup, winkHandoff, winkSecret, winkReady, winkPlay, winkResults, mafiaSetup, mafiaHandoff, mafiaSecret, mafiaGate, mafiaNight, mafiaDay, mafiaResults, sketchSetup, sketchHandoff, sketchSecret, sketchPlay, sketchResults, detourSetup, detourScreen, foreheadSetup, foreheadScreen, circleSetup, circleScreen, blendSetup, blendHandoff, blendSecret, blendScreen })[screen]();
+ ({ studySetup, studyScreen, relaySetup, relayScreen, setup, handoff, secret: reveal, discussion, results, charadesSetup, charadesReady, charadesPlay, charadesResults, threeSetup, threeScreen, winkSetup, winkHandoff, winkSecret, winkReady, winkPlay, winkResults, mafiaSetup, mafiaHandoff, mafiaSecret, mafiaGate, mafiaNight, mafiaDay, mafiaResults, sketchSetup, sketchHandoff, sketchSecret, sketchPlay, sketchResults, detourSetup, detourScreen, foreheadSetup, foreheadScreen, circleSetup, circleScreen, blendSetup, blendHandoff, blendSecret, blendScreen })[screen]();
  if (draft) for (const [key, value] of Object.entries(draft)) document.querySelector(`#${key}`).value = value;
  document.querySelector('#ui-language').focus({ preventScroll: true });
 };
 // Never restore a revealed secret when the phone is unlocked or the tab returns.
-document.addEventListener('visibilitychange', () => { if (document.hidden) hideRelaySecret(); if (document.hidden && screen === 'blendSecret') blendHandoff(); if (document.hidden) hideForeheadCard(); if (document.hidden) hideDetourCard(); if (document.hidden && screen === 'sketchSecret') sketchHandoff(); if (document.hidden) hideMafiaSecrets(); if (document.hidden && screen === 'secret') handoff(); if (document.hidden && screen === 'winkSecret') winkHandoff(); });
-window.addEventListener('pagehide', () => { hideRelaySecret(); if (screen === 'blendSecret') blendHandoff(); hideForeheadCard(); hideDetourCard(); if (screen === 'sketchSecret') sketchHandoff(); hideMafiaSecrets(); if (screen === 'secret') handoff(); if (screen === 'winkSecret') winkHandoff(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) window.speechSynthesis?.cancel(); if (document.hidden) hideRelaySecret(); if (document.hidden && screen === 'blendSecret') blendHandoff(); if (document.hidden) hideForeheadCard(); if (document.hidden) hideDetourCard(); if (document.hidden && screen === 'sketchSecret') sketchHandoff(); if (document.hidden) hideMafiaSecrets(); if (document.hidden && screen === 'secret') handoff(); if (document.hidden && screen === 'winkSecret') winkHandoff(); });
+window.addEventListener('pagehide', () => { window.speechSynthesis?.cancel(); hideRelaySecret(); if (screen === 'blendSecret') blendHandoff(); hideForeheadCard(); hideDetourCard(); if (screen === 'sketchSecret') sketchHandoff(); hideMafiaSecrets(); if (screen === 'secret') handoff(); if (screen === 'winkSecret') winkHandoff(); });
 document.querySelector('#all-games').onclick = event => {
  if (game && !['results', 'charadesResults'].includes(screen) && game.phase !== 'finished') {
   event.preventDefault();

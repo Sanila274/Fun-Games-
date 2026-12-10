@@ -141,3 +141,24 @@ The rules text is original, using the site's existing vocabulary rather than a
 commercial deck. English, Chinese with pinyin, and offline play are supported.
 `relay.js` holds the independent game logic; `tests/relay.test.js` covers it and
 `tests/relay-browser.html` checks interface, privacy, scoring, and language changes.
+
+## Word study / 单词学习
+
+Choose Word study in the shared-phone game selector. Study every word from
+`vocabulary.js`, including both vocabulary expansions, deduplicated by English
+and Chinese text. Select English prompts to guess Chinese, or Chinese prompts to
+guess English. Select any combination of easy, medium, and hard (default: all),
+and any whole-number quiz length greater than 1 (default: 20). Words do not repeat
+until the selected pool is exhausted, then reshuffle without an immediate repeat.
+
+Guess aloud or mentally, reveal the answer, then mark it correct or needing
+practice. The final screen shows your score and a bilingual review with pinyin.
+Settings are saved independently; changing the interface language preserves the
+quiz. Sound defaults to on and can be toggled during a quiz. Prompts and revealed
+answers are spoken in English or Mandarin as appropriate, with a replay button.
+Speech uses device voices; voice availability and offline speech depend on the
+browser and installed voices. No microphone or speech recognition is used.
+
+Deploy `study.js` with the other app assets. Run `npm test` for vocabulary, quiz,
+and speech checks; `/single-phone/tests/study-browser.html` exercises the UI and
+speech calls in a fresh browser profile (it overwrites saved settings).
