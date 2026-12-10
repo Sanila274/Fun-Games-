@@ -35,3 +35,8 @@ input,select { border-width: 2px; }
 dialog { border: 2.5px solid var(--line); box-shadow: var(--shadow); }
 .charades-playing .collection-nav,.forehead-playing .collection-nav { display: none; }
 @media(max-width:380px) { .card { padding: 16px; } .header-actions { gap: 8px; } }
+
+.study-levels { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.study-levels legend { margin-bottom: 12px; font-weight: 800; }
+.study-levels label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.study-levels input { width: 22px; height: 22px; margin: 0; }
