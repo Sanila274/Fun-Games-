@@ -16,9 +16,9 @@ export function makeSocial(kind) {
   const alive = (g) => g.pids.filter((p) => g.alive[p]);
   const evilAlive = (g) => alive(g).filter((p) => isEvil(g.roles[p]));
 
-  function dealRoles(rs) {
+  function dealRoles(rs, gm) {
     const s = rs.settings;
-    const pids = rs.players.map((p) => p.id);
+    const pids = rs.players.map((p) => p.id).filter((id) => id !== gm);
     const n = pids.length;
     const k = Math.min(s.evil === 'auto' ? autoEvil(n) : Number(s.evil), Math.max(1, Math.floor((n - 1) / 2)));
     const deck = [];
@@ -159,11 +159,12 @@ export function makeSocial(kind) {
     { key: 'nightTime', label: 's_nightTime', kind: 'choice', options: [{ v: 0, sec: 0 }, { v: 45, sec: 45 }, { v: 60, sec: 60 }, { v: 90, sec: 90 }] },
     { key: 'reveal', label: 's_reveal', kind: 'choice', options: [{ v: 'on', label: 'on' }, { v: 'off', label: 'off' }] },
     { key: 'twist', label: 's_twist', note: W ? 'n_wolfTwist' : 'n_mafiaTwist', kind: 'choice', options: [{ v: 'off', label: 'off' }, { v: 'on', label: 'on' }] },
+    ...(W ? [] : [{ key: 'gm', label: 's_gm', note: 'n_gm', kind: 'choice', options: [{ v: 'phones', label: 'gm_phones' }, { v: 'player', label: 'gm_player' }] }]),
   ];
 
   const defaults = () => (W
     ? { players: 8, evil: 'auto', witch: 'on', hunter: 'on', dayTime: 180, nightTime: 60, reveal: 'on', twist: 'off' }
-    : { players: 8, evil: 'auto', doctor: 'on', detective: 'on', dayTime: 180, nightTime: 60, reveal: 'on', twist: 'off' });
+    : { players: 8, evil: 'auto', doctor: 'on', detective: 'on', dayTime: 180, nightTime: 60, reveal: 'on', twist: 'off', gm: 'phones' });
 
   const game = {
     meta: W
@@ -172,9 +173,13 @@ export function makeSocial(kind) {
     settings,
     defaults,
 
-    start(rs, { now }) {
-      const { pids, roles } = dealRoles(rs);
-      const g = { pids, roles, alive: {}, ready: {}, night: 0, heal: true, poison: true, checks: {}, lastSave: null, phase: 'roles', news: [], votes: {} };
+    start(rs, { now }, gm) {
+      if (!W && rs.settings.gm === 'player' && !gm) {
+        rs.g = { phase: 'pickHost', pids: [], roles: {}, alive: {}, night: 0, news: [], votes: {}, checks: {}, acts: {} };
+        return rs.g;
+      }
+      const { pids, roles } = dealRoles(rs, gm);
+      const g = { gm: gm || null, pids, roles, alive: {}, ready: {}, night: 0, heal: true, poison: true, checks: {}, lastSave: null, phase: 'roles', news: [], votes: {} };
       pids.forEach((p) => { g.alive[p] = true; });
       rs.g = g;
       return g;
@@ -186,7 +191,19 @@ export function makeSocial(kind) {
       const me = g.roles[from];
       const isAlive = !!g.alive[from];
       const valid = (t) => g.pids.includes(t) && g.alive[t];
+      // the room owner, or the player picked as Host, can move the game along
+      const boss = a.isHost || (g.gm && from === g.gm);
       switch (type) {
+        case 'pickhost': {
+          if (g.phase !== 'pickHost' || !a.isHost || !rs.players.some((p) => p.id === d.target)) return false;
+          this.start(rs, { now }, d.target);
+          return true;
+        }
+        case 'newhost': {
+          if (g.phase !== 'over' || !boss || W) return false;
+          this.start(rs, { now });
+          return true;
+        }
         case 'ready': {
           if (g.phase !== 'roles' || !me) return false;
           g.ready[from] = true;
@@ -194,7 +211,7 @@ export function makeSocial(kind) {
           return true;
         }
         case 'begin': {
-          if (g.phase !== 'roles' || !a.isHost) return false;
+          if (g.phase !== 'roles' || !boss) return false;
           startNight(rs, now);
           return true;
         }
@@ -232,7 +249,7 @@ export function makeSocial(kind) {
           return true;
         }
         case 'tovote': {
-          if (g.phase !== 'day' || !(isAlive || a.isHost)) return false;
+          if (g.phase !== 'day' || !(isAlive || boss)) return false;
           g.phase = 'vote';
           g.votes = {};
           g.end = now + 90 * 1000;
@@ -248,12 +265,12 @@ export function makeSocial(kind) {
         }
         case 'night': {
           if (g.phase !== 'result' && g.phase !== 'day') return false;
-          if (g.phase === 'day' && !a.isHost) return false;
+          if (g.phase === 'day' && !boss) return false;
           startNight(rs, now);
           return true;
         }
         case 'skipwait': {
-          if (!a.isHost) return false;
+          if (!boss) return false;
           if (g.phase === 'night') { afterActs(rs, now); return true; }
           if (g.phase === 'witch') { g.witchDone = true; resolveNight(rs, now); return true; }
           if (g.phase === 'vote') { tally(rs, now); return true; }
@@ -261,8 +278,8 @@ export function makeSocial(kind) {
           return false;
         }
         case 'again': {
-          if (g.phase !== 'over' || !a.isHost) return false;
-          this.start(rs, { now });
+          if (g.phase !== 'over' || !boss) return false;
+          this.start(rs, { now }, g.gm && rs.players.some((p) => p.id === g.gm) ? g.gm : undefined);
           return true;
         }
         default:
@@ -299,6 +316,9 @@ export function makeSocial(kind) {
 
     view(v) {
       const { g, me, rs } = v;
+      if (g.phase === 'pickHost') return pickHostView(v);
+      if (g.gm && me === g.gm) return gmView(v);
+      if (!g.pids.includes(me)) return g.gm ? `<div class="card">👑 ${B(L.gmIs)}: ${v.chip(g.gm)}</div>` + rosterHtml(v) : '';
       const role = g.roles[me];
       const r = R[role];
       const amAlive = g.alive[me];
@@ -306,7 +326,8 @@ export function makeSocial(kind) {
       let html = `<div class="g-top">
         ${g.night ? `<span class="pill">🌙 ${tx(L.night, { n: g.night })}</span>` : ''}
         <span class="pill">🙂 ${T('m_alive')}: ${liveList.length}</span>
-        <span class="pill">👻 ${T('m_out')}: ${g.pids.length - liveList.length}</span></div>`;
+        <span class="pill">👻 ${T('m_out')}: ${g.pids.length - liveList.length}</span>
+        ${g.gm ? `<span class="pill">👑 ${tx(L.gmIs)}: ${esc(v.player(g.gm).name)}</span>` : ''}</div>`;
 
       if (g.phase === 'over') return html + overView(v);
 
@@ -452,7 +473,61 @@ export function makeSocial(kind) {
     const win = g.winner === 'evil' ? C.evilWin : C.goodWin;
     return `<div class="over"><div class="fl-emoji">${g.winner === 'evil' ? R.evil.e : '🎉'}</div><h2>${B(win)}</h2></div>
       <div class="card"><h3>${T('m_allRoles')}</h3>${g.pids.map((p) => { const rl = R[g.roles[p]]; return `<div class="res-card"><span>${v.chip(p)}${g.alive[p] ? '' : ' 👻'}</span><span>${rl.e} ${tx(rl.name)}</span></div>`; }).join('')}</div>
-      ${v.isHost ? `<button class="btn primary big" data-a="g:again">🔁 ${T('playAgain')}</button> <button class="btn" data-a="lobby">🏠 ${T('toLobby')}</button>` : ''}`;
+      ${v.isHost || (g.gm && v.me === g.gm) ? `<button class="btn primary big" data-a="g:again">🔁 ${T('playAgain')}</button>${g.gm ? ` <button class="btn" data-a="g:newhost">👑 ${T('m_newHost')}</button>` : ''}` : ''}
+      ${v.isHost ? ` <button class="btn" data-a="lobby">🏠 ${T('toLobby')}</button>` : ''}`;
+  }
+
+  function pickHostView(v) {
+    const list = v.rs.players.map((p) => p.id);
+    if (!v.isHost) return `<div class="card">👑 ${B(L.gmPick)}</div><p class="waiting">⏳ ${tx(L.gmWaitPick)}</p>`;
+    return `<div class="card">👑 ${B(L.gmPick)}<p class="set-note">${T('n_gm')}</p>${targetList(v, list, 'g:pickhost')}</div>`;
+  }
+
+  /** What the Host sees: every role, tonight's picks and the votes, plus the buttons to run the game. */
+  function gmView(v) {
+    const { g, rs } = v;
+    const live = alive(g);
+    let html = `<div class="g-top">
+        ${g.night ? `<span class="pill">🌙 ${tx(L.night, { n: g.night })}</span>` : ''}
+        <span class="pill">🙂 ${T('m_alive')}: ${live.length}</span>
+        <span class="pill">👻 ${T('m_out')}: ${g.pids.length - live.length}</span></div>`;
+    if (g.phase === 'over') return html + overView(v);
+    html += `<div class="card gm-card">👑 ${B(L.gmYou)}</div>`;
+
+    const btn = (a, label, primary) => `<div class="sticky-bar"><button class="btn ${primary ? 'primary big' : ''}" data-a="${a}">${label}</button></div>`;
+    if (g.phase === 'roles') {
+      const waiting = g.pids.filter((p) => !g.ready[p]);
+      html += `<p class="waiting">⏳ ${T('m_waitRoles')} (${waiting.map((p) => esc(v.player(p).name)).join(', ')})</p>`;
+      html += btn('g:begin', `🌙 ${T('m_startNight')}`, true);
+    } else if (g.phase === 'night' || g.phase === 'witch') {
+      html += `<div class="night-banner">🌙 ${B(L.night, { n: g.night })}${timerHtml(g.end, rs.settings.nightTime * 1000)}</div>`;
+      const evilPicks = evilAlive(g).filter((p) => g.acts[p]);
+      const doc = live.find((p) => g.roles[p] === 'doctor');
+      const det = live.find((p) => g.roles[p] === 'seer');
+      const row = (label, html2) => `<div class="res-card"><span>${label}</span><span>${html2}</span></div>`;
+      html += `<div class="card"><h3>👀 ${tx(L.gmNight)}</h3>
+        ${row(`${R.evil.e} ${tx(L.gmTarget)}`, evilPicks.length ? evilPicks.map((p) => `${esc(v.player(p).name)} → ${v.chip(g.acts[p])}`).join('<br>') : '…')}
+        ${doc ? row(`${R.doctor.e} ${tx(L.gmSaved)}`, g.acts[doc] ? v.chip(g.acts[doc]) : '…') : ''}
+        ${det ? row(`${R.seer.e} ${tx(L.gmChecked)}`, g.acts[det] ? v.chip(g.acts[det]) : '…') : ''}
+        <p class="muted">✅ ${live.filter((p) => g.acts[p]).length} / ${live.length}</p></div>`;
+      html += btn('g:skipwait', `⏭️ ${T('m_skipNight')}`);
+    } else if (g.phase === 'hunter') {
+      html += newsCard(v) + btn('g:skipwait', `⏭️ ${T('skip')}`);
+    } else if (g.phase === 'day' || g.phase === 'morning') {
+      html += newsCard(v) + `<div class="card day">☀️ ${B(L.discuss)}${timerHtml(g.end, rs.settings.dayTime * 1000)}</div>`;
+      html += btn('g:tovote', `🗳️ ${T('m_toVote')}`, true);
+    } else if (g.phase === 'vote') {
+      html += `<div class="card vote">🗳️ ${T('m_votedCount', { n: Object.keys(g.votes).length, m: live.length })}${timerHtml(g.end, 90000)}
+        ${Object.entries(g.votes).map(([p, t]) => `<p>${esc(v.player(p).name)} → ${t === 'skip' ? tx(L.skipVote) : v.chip(t)}</p>`).join('')}</div>`;
+      html += btn('g:skipwait', `⏭️ ${T('skip')}`);
+    } else if (g.phase === 'result') {
+      html += newsCard(v);
+      const t = Object.entries(g.tally || {}).sort((a, b) => b[1] - a[1]);
+      html += `<div class="card"><h3>${T('m_votes')}</h3>${t.map(([pid, n]) => `<div class="res-card"><span>${pid === 'skip' ? tx(L.skipVote) : v.chip(pid)}</span><b>${n}</b></div>`).join('')}</div>`;
+      html += btn('g:night', `🌙 ${T('m_nextNight')}`, true);
+    }
+    html += `<div class="card roster"><h3>👑 ${T('m_hostView')}</h3>${g.pids.map((p) => { const rl = R[g.roles[p]]; return `<div class="res-card ${g.alive[p] ? '' : 'out'}"><span>${v.chip(p)}${g.alive[p] ? '' : ' 👻'}</span><span>${rl.e} ${tx(rl.name)}</span></div>`; }).join('')}</div>`;
+    return html;
   }
 
   return game;

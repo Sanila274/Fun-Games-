@@ -173,7 +173,7 @@ function roomReduce(rs, a, now) {
     case 'leave': {
       const i = P.findIndex((x) => x.id === a.from);
       if (i < 0) return false;
-      if (rs.phase === 'lobby' || !(rs.g && rs.g.pids && rs.g.pids.includes(a.from))) P.splice(i, 1);
+      if (rs.phase === 'lobby' || !(rs.g && ((rs.g.pids && rs.g.pids.includes(a.from)) || rs.g.gm === a.from || rs.g.phase === 'pickHost'))) P.splice(i, 1);
       if (rs.hostId === a.from && P.length) rs.hostId = P[0].id;
       return true;
     }
@@ -457,7 +457,7 @@ function roomView() {
   if (!me) return nameForm();
   if (rs.phase === 'lobby') return lobbyView();
   const game = GAMES[rs.game];
-  if (!rs.g.pids.includes(app.me)) {
+  if (!rs.g.pids.includes(app.me) && rs.g.gm !== app.me && rs.g.phase !== 'pickHost') {
     return `<div class="center-msg"><p class="big-emoji">⏳</p><p>${T('spectating')}</p></div>` + scoreboardHtml();
   }
   return `<div class="ingame" data-game="${rs.game}" style="--c:${game.meta.color}">${game.view(viewCtx())}</div>`;
