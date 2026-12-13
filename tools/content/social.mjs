@@ -65,6 +65,14 @@ export const lines = {
   voteNow: b('Vote: tap who should leave', '投票：点你想投出局的人'),
   skipVote: b('Skip', '弃票'),
   checks: b('Your checks', '你的查验结果'),
+  gmYou: b("You are the Host! You don't play a role. You can see everyone's role, so keep a straight face and run the game out loud.", '你是主持人！你没有身份。你能看到所有人的身份，所以别露馅，大声主持游戏。'),
+  gmPick: b('Who is the Host this round?', '这一局谁当主持人？'),
+  gmIs: b('Host', '主持人'),
+  gmNight: b('Tonight', '今晚'),
+  gmTarget: b("Mafia's target", '黑手党的目标'),
+  gmSaved: b('Doctor saves', '医生救'),
+  gmChecked: b('Detective checks', '警探查'),
+  gmWaitPick: b('Waiting for the room owner to pick a Host…', '等房主选主持人…'),
 };
 
 // Interface text
@@ -101,6 +109,12 @@ export const ui = {
   m_skipNight: b('Skip the wait (host)', '跳过等待（房主）'),
   m_heTarget: b('Target', '目标'),
   m_votedCount: b('{n} of {m} voted', '已投 {n}/{m}'),
+  s_gm: b('Host', '主持人'),
+  gm_phones: b('Phones', '手机'),
+  gm_player: b('A player', '一个玩家'),
+  n_gm: b('A player: after Start, pick one person as Host for the whole game. They get no role and see everyone\'s role.', '一个玩家：开始后，选一个人当整局的主持人。主持人没有身份，能看到所有人的身份。'),
+  m_newHost: b('Pick a new Host', '换主持人'),
+  m_hostView: b("Host's view: everyone's role", '主持人视角：所有人的身份'),
 };
 
 export const games = {
@@ -117,6 +131,7 @@ export const games = {
     win: b('The Town wins when all Mafia are out. The Mafia wins when they equal the Town.', '黑手党全部出局，小镇获胜。黑手党人数等于好人时，黑手党获胜。'),
     tips: [
       b('No narrator needed. The phones run the night, so everyone plays.', '不需要主持人，手机会主持夜晚，所有人都能玩。'),
+      b('Want a Host? Set Host to "A player" and pick one person. The Host gets no role, sees every role, and runs the game.', '想要主持人？把"主持人"设成"一个玩家"，再选一个人。主持人没有身份，能看到所有身份，并主持游戏。'),
       b('Once you are out, stay quiet. No hints!', '出局后请保持安静，不许给提示！'),
     ],
   },
