@@ -366,7 +366,15 @@ function homeView() {
       <span class="chips-label">${T('sortBy')}:</span>
       ${sorts.map(([k, lab]) => `<button class="chip ${app.sort === k ? 'on' : ''}" data-ui="sort" data-v="${k}">${T(lab)}</button>`).join('')}
     </div>
-    <div class="game-list">${sortedGames().map(gameCard).join('')}</div>
+    <div class="game-list">${sortedGames().map(gameCard).join('')}
+      <a class="game-card" href="guandan/" style="--c:#227755;--d:0ms;text-decoration:none;color:inherit">
+        <span class="gc-emoji">🃏</span><span class="gc-body">
+          <span class="gc-name">${L.lang === 'zh' ? '掼蛋' : 'Guandan / 掼蛋'}</span>
+          <span class="gc-desc">${L.lang === 'zh' ? '四人两队，各用自己的手机出牌。' : 'Four players, two teams, one phone each.'}</span>
+          <span class="gc-tags"><span class="tag">👥 4 ${T('players')}</span><span class="tag">🃏 ${L.lang === 'zh' ? '扑克牌' : 'Cards'}</span></span>
+        </span><span class="gc-go">›</span>
+      </a>
+    </div>
   </section>
   </section>
   <footer class="foot">📣 ${T('footer')}</footer>`;

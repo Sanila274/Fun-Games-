@@ -7,7 +7,9 @@
   "scripts": {
     "build": "node tools/build-data.mjs",
     "broker": "node tests/broker.mjs",
-    "test": "node --test single-phone/tests/*.test.js"
+    "guandan": "node guandan/server.mjs",
+    "test:guandan:api": "node guandan/api.integration.mjs",
+    "test": "node --test single-phone/tests/*.test.js guandan/*.test.mjs"
   },
   "devDependencies": {
     "aedes": "0.51.3",
