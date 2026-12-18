@@ -117,6 +117,27 @@ B|fun|What is my hidden talent?|我有什么隐藏的才艺？
 B|fun|What would I name a goldfish?|如果养金鱼，我会给它起什么名字？
 B|life|What was the last thing I bought?|我最近买的东西是什么？
 B|past|What was my first phone?|我的第一部手机是什么？
+T|food|Dumplings or noodles?|饺子还是面条？|Dumplings=饺子;Noodles=面条
+T|food|Fries or salad?|薯条还是沙拉？|Fries=薯条;Salad=沙拉
+T|life|Hoodie or jacket?|卫衣还是外套？|Hoodie=卫衣;Jacket=外套
+T|fun|Theme park or spa day?|游乐园还是做水疗？|Theme park=游乐园;Spa day=做水疗
+T|fun|Cartoons or reality shows?|动画片还是真人秀？|Cartoons=动画片;Reality shows=真人秀
+T|travel|Train or plane?|坐火车还是坐飞机？|Train=火车;Plane=飞机
+T|life|Music on or quiet when I work?|我做事的时候放音乐还是要安静？|Music on=放音乐;Quiet=安静
+T|love|Plan the hangout or just show up?|我是组织聚会的人还是直接来玩的人？|Plan it=组织;Just show up=直接来
+M|fun|Which superpower would I pick?|我会选哪种超能力？|Fly=飞;Teleport=瞬间移动;Be invisible=隐身;Time travel=穿越时间;Talk to animals=和动物说话
+M|life|What is always in my bag?|我的包里总有什么？|Snacks=零食;Charger=充电器;Lip balm=润唇膏;Headphones=耳机;Tissues=纸巾;Nothing, no bag=没有，我不背包
+M|fun|What would I be famous for?|我会因为什么出名？|Singing=唱歌;Cooking=做饭;Being funny=搞笑;Sport=运动;An accident=一场意外
+M|food|Which fruit am I?|我最像哪种水果？|Banana=香蕉;Strawberry=草莓;Durian=榴莲;Watermelon=西瓜;Lemon=柠檬;Mango=芒果
+M|life|How do I spend a rainy day?|下雨天我会做什么？|Sleep=睡觉;Watch shows=追剧;Read=看书;Play games=玩游戏;Go out anyway=照样出门
+M|past|What did I collect as a kid?|我小时候收集过什么？|Stickers=贴纸;Cards=卡片;Toys=玩具;Stones or shells=石头或贝壳;Nothing=什么都没有
+N|fun|Have I ever fallen asleep in class?|我上课睡着过吗？
+N|life|Do I make my bed every day?|我每天都叠被子吗？
+N|fun|Can I whistle?|我会吹口哨吗？
+N|food|Do I like coriander?|我喜欢吃香菜吗？
+B|fun|Which cartoon character am I most like?|我最像哪个动画角色？
+B|food|What would my last meal be?|如果只能再吃一顿饭，我会吃什么？
+B|life|What is my phone wallpaper?|我的手机壁纸是什么？
 `;
 
 const deep = `
@@ -182,6 +203,28 @@ B|love|Who here have I known the longest?|在场的人里，我认识谁最久�
 B|mind|Dinner with anyone, alive or dead: who?|能和任何人（活着的或去世的）吃一顿饭，我会选谁？
 B|dream|What would I do if I never needed money?|如果永远不需要钱，我会做什么？
 B|mind|What small thing always makes me happy?|什么小事总能让我开心？
+Y|mind|Do I think honesty is always best?|我觉得诚实永远是最好的吗？
+Y|love|Would I tell my best friend a secret that could hurt me?|我会把可能伤害自己的秘密告诉最好的朋友吗？
+Y|mind|Am I afraid of being forgotten?|我害怕被人遗忘吗？
+Y|dream|Do I want to have kids one day?|我以后想要孩子吗？
+Y|mind|Do I think we have free will?|我觉得人有自由意志吗？
+Y|mind|Would I go to Mars if I could never come back?|如果永远回不来，我还会去火星吗？
+Y|mind|Do I think I am a good listener?|我觉得自己善于倾听吗？
+Y|love|Do I believe true friends last forever?|我相信真正的朋友会一辈子在一起吗？
+T|mind|Be the smartest or the happiest person in the room?|当屋里最聪明的人，还是最快乐的人？|Smartest=最聪明;Happiest=最快乐
+T|mind|Win alone or lose with friends?|一个人赢，还是和朋友一起输？|Win alone=一个人赢;Lose with friends=和朋友一起输
+T|dream|Travel the world alone or stay home with people I love?|一个人环游世界，还是和爱的人待在家？|Travel alone=一个人环游世界;Stay home=待在家
+T|mind|Remember everything or forget the bad things?|记住一切，还是忘掉不好的事？|Remember everything=记住一切;Forget the bad=忘掉不好的
+M|mind|Which feeling do I hide the most?|我最常隐藏哪种情绪？|Sadness=难过;Anger=生气;Worry=担心;Jealousy=嫉妒;Love=喜欢
+M|love|How do I show I care?|我怎么表达关心？|I listen=倾听;I buy things=买东西;I make jokes=开玩笑;I help out=帮忙;I show up=陪在身边
+M|mind|What would I change about the world?|我最想改变世界的哪一点？|No more war=没有战争;No more hunger=没有饥饿;Save nature=保护自然;Fairness for all=人人平等;Free education=免费教育
+M|dream|What does success mean to me?|对我来说，成功是什么？|Lots of money=很多钱;A happy family=幸福的家庭;Doing what I love=做喜欢的事;Being known=被人认识;Inner peace=内心平静
+B|mind|What is a rule I live by?|我的人生信条是什么？
+B|love|What is the best advice anyone gave me?|别人给过我最好的建议是什么？
+B|mind|What do I worry about most these days?|我最近最担心什么？
+B|dream|What would my dream house look like?|我理想中的房子是什么样？
+B|past|What moment changed my life?|哪一刻改变了我的人生？
+B|love|What do I love most about this group?|我最爱这群朋友的哪一点？
 `;
 
 function parse(text, depth) {
@@ -227,10 +270,11 @@ export const ui = {
   f_q: b('Question {n} of {total}', '第{n}题，共{total}题'),
   f_star: b('In the spotlight', '主角'),
   f_youStar: b('You are in the spotlight!', '轮到你当主角了！'),
-  f_pickQ: b('Pick a question to ask your friends', '选一个问题问你的朋友们'),
+  f_pickQ: b('Ask your friends a question about you', '问朋友们一个关于你的问题'),
   f_picking: b('{name} is picking a question…', '{name}正在选问题……'),
   f_moreQ: b('Other questions', '换一批问题'),
   f_writeQ: b('Write my own question', '自己写问题'),
+  f_orPick: b('or pick one of these', '或者从下面选一个'),
   f_writeQPh: b('e.g. What was my first job?', '例如：我的第一份工作是什么？'),
   f_ask: b('Ask it', '就问这个'),
   f_cancel: b('Cancel', '取消'),

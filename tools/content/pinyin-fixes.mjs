@@ -2,6 +2,7 @@
 // Found by reviewing every polyphonic character in context.
 export const fixes = {
   // Know Your Friend
+  饺子: 'jiǎo zi',
   安静地: 'ān jìng de',
   睡懒觉: 'shuì lǎn jiào',
   主角: 'zhǔ jiǎo',
