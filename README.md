@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-19 bilingual party games in two separate collections: **Everyone has a phone** (8 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
+20 bilingual party games in two separate collections: **Everyone has a phone** (9 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -8,6 +8,7 @@
 
 | Game | Players | Time | In one line |
 |---|---|---|---|
+| 🏷️ Secret Sticker | 2–20+ | ~5 min a round | Everyone gets a secret word, number or famous person. Ask yes or no questions to find the secrets. |
 | 🕵️ Alibi | 3–10+ | ~5 min a round | Two suspects answer at the same time on "3, 2, 1". Is one of them lying? |
 | 🔎 The Last Witness | 4–10 | ~6 min a case | Everyone holds one clue to a crime. The secret Culprit's clue is fake. Rebuild the story and vote out the liar. |
 | 🗺️ One Word Rescue | 4–16 (teams) | ~20 min | Guide your lost tourist home one word at a time. Don't say a banned word! |
@@ -19,6 +20,19 @@
 
 Every card in the games is shown in **English and Chinese, with pinyin** over the Chinese.
 The menus switch between English and 中文 with the button at the top right.
+
+### Secret Sticker / 神秘贴纸
+
+Pick **Words** (1,032 words in 21 categories), **Numbers** (1–20, 1–100 or 1–1000) or **People**
+(201 famous people and characters). Every secret is shown in English and Chinese with pinyin.
+
+- **Everyone but you** (recommended): your phone hides your own secret and shows everyone else's.
+  Take turns asking one yes or no question about your own secret. Tap *I guessed it!* when the group says you're right.
+- **Only you**: you see your own secret. In the hot seat, the others ask you questions until someone guesses it;
+  you tap who got it.
+
+Word and people lists live in `tools/content/sticker.mjs` as `English|Chinese|pinyin` lines (pinyin written out,
+with neutral tones). Add a line and run `npm run build`.
 
 ## How to play (everyone has a phone)
 

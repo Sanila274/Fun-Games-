@@ -10,10 +10,11 @@ import mafia from './games/mafia.js';
 import werewolf from './games/werewolf.js';
 import witness from './games/witness.js';
 import agent from './games/agent.js';
+import sticker from './games/sticker.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent };
-const PICK_ORDER = ['alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker };
+const PICK_ORDER = ['sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
 const AVATARS = ['🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱'];
 const COLORS = ['#ff6b6b', '#4dabf7', '#40c057', '#f59f00', '#9775fa', '#ff922b', '#12b886', '#f06595', '#5c7cfa', '#82c91e', '#15aabf', '#cc5de8'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
