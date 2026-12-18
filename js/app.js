@@ -11,10 +11,11 @@ import werewolf from './games/werewolf.js';
 import witness from './games/witness.js';
 import agent from './games/agent.js';
 import sticker from './games/sticker.js';
+import friend from './games/friend.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker };
-const PICK_ORDER = ['sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend };
+const PICK_ORDER = ['friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
 const AVATARS = ['🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱'];
 const COLORS = ['#ff6b6b', '#4dabf7', '#40c057', '#f59f00', '#9775fa', '#ff922b', '#12b886', '#f06595', '#5c7cfa', '#82c91e', '#15aabf', '#cc5de8'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -272,7 +273,15 @@ function render() {
   else if (app.screen === 'game') html = gameView();
   else if (app.screen === 'room') html = roomView();
   const m = main();
+  // keep what someone is typing in a game when the room state re-renders the screen
+  const kept = [...m.querySelectorAll('[data-keep]')].map((el) => ({ k: el.dataset.keep, v: el.value, f: el === document.activeElement, a: el.selectionStart, b: el.selectionEnd }));
   m.innerHTML = html;
+  kept.forEach((x) => {
+    const el = m.querySelector(`[data-keep="${x.k}"]`);
+    if (!el) return;
+    el.value = x.v;
+    if (x.f) { el.focus({ preventScroll: true }); try { el.setSelectionRange(x.a, x.b); } catch (err) {} }
+  });
   m.dataset.screen = app.screen;
   renderStatus();
   tickTimers();
@@ -787,7 +796,16 @@ document.addEventListener('submit', (e) => {
   if (!f) return;
   e.preventDefault();
   const kind = f.dataset.form;
-  if (kind === 'join') {
+  if (kind === 'g') {
+    // in-game typed answer: sent as { text }
+    const text = (f.t.value || '').trim();
+    if (!text || !app.net) return;
+    app.net.send(f.dataset.act, { text });
+    buzz(15);
+    if (f.dataset.clear) app.local = {};
+    f.t.value = '';
+    f.t.blur();
+  } else if (kind === 'join') {
     const code = (f.code.value || '').toUpperCase().replace(/[^A-Z]/g, '');
     if (code.length >= 4) go('#/r/' + code);
     else f.code.focus();

@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-20 bilingual party games in two separate collections: **Everyone has a phone** (9 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
+21 bilingual party games in two separate collections: **Everyone has a phone** (10 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -8,6 +8,7 @@
 
 | Game | Players | Time | In one line |
 |---|---|---|---|
+| 💞 Know Your Friend | 2–20+ | ~15 min | One friend answers a question about themselves in secret, everyone guesses on their phone. How well do you know each other? |
 | 🏷️ Secret Sticker | 2–20+ | ~5 min a round | Everyone gets a secret word, number or famous person. Ask yes or no questions to find the secrets. |
 | 🕵️ Alibi | 3–10+ | ~5 min a round | Two suspects answer at the same time on "3, 2, 1". Is one of them lying? |
 | 🔎 The Last Witness | 4–10 | ~6 min a case | Everyone holds one clue to a crime. The secret Culprit's clue is fake. Rebuild the story and vote out the liar. |
@@ -20,6 +21,19 @@
 
 Every card in the games is shown in **English and Chinese, with pinyin** over the Chinese.
 The menus switch between English and 中文 with the button at the top right.
+
+### Know Your Friend / 你懂我吗
+
+Players take turns in the spotlight. The phone offers three questions (or write your own); the Star reads one out
+loud and picks their real answer in secret, while everyone else locks in a guess. Everyone sees who is ready, and the
+answer is revealed on all phones once everybody is in. Then the Star tells the story behind it.
+
+- 155 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
+- Question types: this or that (with *Both* and *Neither*), several answers, yes or no, a belief scale
+  (Yes / Kind of / Not sure / No), and typed answers where the Star taps which guesses count as right.
+- +1 point per right guess. The end screen shows the best friend, the open book, the mystery and the best matches.
+
+Questions live in `tools/content/friend.mjs`, one per line. Add a line and run `npm run build`.
 
 ### Secret Sticker / 神秘贴纸
 

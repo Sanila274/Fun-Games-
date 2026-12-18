@@ -8,7 +8,7 @@ export const ui = {
   sharedPhoneIntro: b('11 games for passing the phone or playing together. No room needed. Play offline after your first visit.', '11款传手机或一起玩的游戏，无需房间。首次加载完成后可离线玩。'),
   sharedPhoneOpen: b('Browse shared-phone games', '浏览共用手机游戏'),
   ownPhones: b('Everyone has a phone', '每人一部手机'),
-  ownPhonesIntro: b('9 games with private cards on each phone. Internet connection required.', '9款游戏，每人用自己的手机查看卡牌。需要联网。'),
+  ownPhonesIntro: b('10 games with private cards on each phone. Internet connection required.', '10款游戏，每人用自己的手机查看卡牌。需要联网。'),
   haveCode: b('Got a room code?', '有房间码吗？'),
   join: b('Join', '加入'),
   pickGame: b('Pick a game', '选一个游戏'),

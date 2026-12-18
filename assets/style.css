@@ -490,3 +490,47 @@ rt { font-size: .5em; font-weight: 600; color: var(--muted); font-family: 'Nunit
 .sk-word rt { font-size: .5em; font-weight: 700; }
 .sk-num { display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1.1; }
 .sk-flash-secret { background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 12px; margin: 8px 0; }
+
+/* ---------- Know Your Friend ---------- */
+.kf-spot { text-align: center; background: #fff0f6; }
+.kf-spot h2 { margin: 4px 0; }
+.kf-choices { display: flex; flex-direction: column; gap: 10px; }
+.kf-choice { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; margin: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.kf-choice:active { transform: translateY(3px); }
+.kf-q { display: block; font-size: 1.2rem; font-weight: 900; line-height: 1.35; }
+.kf-q rt { font-weight: 700; }
+.kf-type { position: absolute; top: 10px; right: 12px; font-size: 1.1rem; }
+.kf-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.kf-wait .big-chip { margin-bottom: 10px; }
+.kf-wait .spinner { display: block; margin-bottom: 8px; }
+.kf-qcard { background: #a61e4d; }
+.kf-qcard .kf-q { font-size: 1.35rem; }
+.kf-star .pchip { color: var(--ink); }
+.kf-custom { font-size: 1.3rem; }
+.kf-form { display: flex; flex-direction: column; gap: 8px; }
+.kf-form input { width: 100%; border: 2.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 1.1rem; background: #fff; }
+.kf-locked { text-align: center; background: #e9fbc8; }
+.kf-mine { margin: 8px 0; font-size: 1.15rem; font-weight: 900; }
+.kf-status { display: flex; flex-wrap: wrap; gap: 8px; }
+.kf-st { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 3px; border-radius: 999px; background: var(--soft); opacity: .7; }
+.kf-st.ok { background: #d3f9d8; opacity: 1; }
+.kf-answer, .kf-flash-ans { font-size: 1.5rem; font-weight: 900; margin: 6px 0; }
+.kf-flash-ans { background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 12px; }
+.kf-typed { font-family: var(--display); }
+.kf-guesses { display: flex; flex-direction: column; gap: 8px; }
+.kf-g { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 2.5px solid var(--line); border-radius: 14px; background: var(--paper); font: inherit; color: inherit; text-align: left; }
+button.kf-g { cursor: pointer; }
+.kf-g.ok { background: #d3f9d8; }
+.kf-gtext { flex: 1; font-weight: 800; }
+.kf-mark { font-size: 1.3rem; }
+.kf-tally { display: flex; flex-direction: column; gap: 8px; }
+.kf-trow { border: 2.5px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+.kf-trow.ans { background: #d3f9d8; }
+.kf-tlab { font-weight: 900; margin-bottom: 4px; }
+.kf-twho { display: flex; flex-wrap: wrap; gap: 6px; }
+.kf-story { display: flex; align-items: center; gap: 10px; background: #fff9db; }
+.kf-story .fl-emoji { font-size: 2rem; margin: 0; }
+.kf-awards { display: grid; gap: 8px; }
+.kf-award { display: flex; align-items: center; gap: 12px; margin: 0; }
+.kf-aicon { font-size: 2.2rem; }
+.kf-qcard .cc-cat, .kf-qcard .cc-cat rt { color: rgba(255, 255, 255, .85); }

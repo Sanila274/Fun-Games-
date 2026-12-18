@@ -1,6 +1,12 @@
 // Words where the automatic pinyin needed a correction (word: 'pinyin with spaces').
 // Found by reviewing every polyphonic character in context.
 export const fixes = {
+  // Know Your Friend
+  安静地: 'ān jìng de',
+  睡懒觉: 'shuì lǎn jiào',
+  主角: 'zhǔ jiǎo',
+  中了彩票: 'zhòng le cǎi piào',
+  哪种菜: 'nǎ zhǒng cài',
   路上: 'lù shàng',
   嘘了: 'xū le',
   传好: 'chuán hǎo',
