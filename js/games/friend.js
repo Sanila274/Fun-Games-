@@ -111,7 +111,7 @@ function newGame(rs) {
 }
 
 export default {
-  meta: { id: 'friend', emoji: '💞', color: '#d6336c', min: 2, max: 20, maxPlus: true, minutes: 15 },
+  meta: { id: 'friend', emoji: '🫂', color: '#d6336c', min: 2, max: 20, maxPlus: true, minutes: 15 },
   settings: [
     { key: 'players', label: 'sPlayers', kind: 'stepper', min: 2, max: 20 },
     { key: 'style', label: 'f_style', note: 'n_style', kind: 'choice', options: [{ v: 'light', label: 'f_light' }, { v: 'mix', label: 'f_mix' }, { v: 'deep', label: 'f_deep' }] },
@@ -206,7 +206,7 @@ export default {
 
   flash(f, v) {
     const g = v.g;
-    if (f.kind === 'over') return `<div class="fl-emoji">💞</div><div class="fl-title">${T('f_over')}</div>`;
+    if (f.kind === 'over') return `<div class="fl-emoji">🫂</div><div class="fl-title">${T('f_over')}</div>`;
     if (f.kind === 'reveal' && g.ans) {
       const s = star(g);
       return `<div class="fl-emoji">🥁</div><div class="fl-title">${T('f_answerWas', { name: v.player(s).name })}</div><div class="kf-flash-ans">${answerHtml(g, g.ans)}</div>`;
@@ -216,7 +216,7 @@ export default {
 
   view(v) {
     const { g, me } = v;
-    let html = `<div class="g-top"><span class="pill">💞 ${T('f_q', { n: Math.min(g.qn + 1, g.total), total: g.total })}</span><span class="pill">⭐ ${g.scores[me] ?? 0} ${T('pts')}</span></div>`;
+    let html = `<div class="g-top"><span class="pill">🫂 ${T('f_q', { n: Math.min(g.qn + 1, g.total), total: g.total })}</span><span class="pill">⭐ ${g.scores[me] ?? 0} ${T('pts')}</span></div>`;
     if (g.phase === 'over') return html + overView(v);
     if (g.phase === 'pick') return html + pickView(v);
     html += questionCard(v);
@@ -368,7 +368,7 @@ function miniScores(v, gains = true) {
 function overView(v) {
   const { g } = v;
   const top = (vals) => { const m = Math.max(...vals.map((x) => x[1])); return vals.filter((x) => x[1] === m).map((x) => x[0]); };
-  let html = `<div class="over"><div class="fl-emoji">💞</div><h2>${T('f_over')}</h2></div><div class="kf-awards">`;
+  let html = `<div class="over"><div class="fl-emoji">🫂</div><h2>${T('f_over')}</h2></div><div class="kf-awards">`;
   const best = top(g.pids.map((p) => [p, g.scores[p]]));
   html += award('🏅', 'f_bestFriend', 'f_bestFriendTxt', best, v);
   const rated = g.pids.filter((p) => g.asked[p]).map((p) => [p, g.hits[p] / g.asked[p]]);
@@ -385,7 +385,7 @@ function overView(v) {
   g.pids.forEach((a) => Object.entries(g.know[a] || {}).forEach(([b, n]) => pairs.push([a, b, n])));
   pairs.sort((x, y) => y[2] - x[2]);
   if (pairs.length) {
-    html += `<div class="card"><h3>💞 ${T('f_pairs')}</h3>${pairs.slice(0, 5).map(([a, b, n]) => `<div class="res-card"><span>${v.chip(a)} ${T('f_knowsYou', { name: v.player(b).name })}</span><b>×${n}</b></div>`).join('')}</div>`;
+    html += `<div class="card"><h3>🫂 ${T('f_pairs')}</h3>${pairs.slice(0, 5).map(([a, b, n]) => `<div class="res-card"><span>${v.chip(a)} ${T('f_knowsYou', { name: v.player(b).name })}</span><b>×${n}</b></div>`).join('')}</div>`;
   }
   html += miniScores(v, false);
   if (v.isHost) html += `<button class="btn primary big" data-a="g:again">🔁 ${T('f_again')}</button> <button class="btn" data-a="lobby">🏠 ${T('toLobby')}</button>`;
