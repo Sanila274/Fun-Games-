@@ -469,3 +469,24 @@ rt { font-size: .5em; font-weight: 600; color: var(--muted); font-family: 'Nunit
 .shared-phone-entry { background: #fff0f5; margin: 24px 0 32px; }
 .shared-phone-entry .btn { text-decoration: none; }
 .collection-icon { float: right; font-size: 2rem; margin-left: 10px; }
+
+/* ---------- Secret Sticker ---------- */
+.sk-mine .rc-hidden { font-size: 3rem; }
+.sk-hint { margin: 4px 0 0; font-weight: 800; }
+.clue-card .sk-hint { background: rgba(255, 255, 255, .15); border-radius: 10px; padding: 6px 10px; }
+.sk-hot { background: #c2410c; }
+.sk-turn h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sk-you { font-weight: 900; font-size: 1.05rem; }
+.sk-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.sk-sure { text-align: center; }
+.sk-sure .btn { margin: 4px; }
+.sk-list { display: flex; flex-direction: column; gap: 8px; }
+.sk-row { border: 2.5px solid var(--line); border-radius: 14px; padding: 8px 10px; background: var(--paper); }
+.sk-row.now { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.sk-row.done { opacity: .7; }
+.sk-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+.sk-secret { text-align: center; }
+.sk-word { display: block; font-size: 1.35rem; font-weight: 900; }
+.sk-word rt { font-size: .5em; font-weight: 700; }
+.sk-num { display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1.1; }
+.sk-flash-secret { background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 12px; margin: 8px 0; }
