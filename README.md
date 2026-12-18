@@ -28,7 +28,7 @@ Players take turns in the spotlight. The phone offers three questions (or write 
 loud and picks their real answer in secret, while everyone else locks in a guess. Everyone sees who is ready, and the
 answer is revealed on all phones once everybody is in. Then the Star tells the story behind it.
 
-- 155 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
+- 200 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
 - Question types: this or that (with *Both* and *Neither*), several answers, yes or no, a belief scale
   (Yes / Kind of / Not sure / No), and typed answers where the Star taps which guesses count as right.
 - +1 point per right guess. The end screen shows the best friend, the open book, the mystery and the best matches.

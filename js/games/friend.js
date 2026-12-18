@@ -259,10 +259,11 @@ function pickView(v) {
       <button class="btn ghost small" type="button" data-l="write" data-v="false">${T('f_cancel')}</button></form>`;
     return html;
   }
+  html += `<button class="btn big kf-own" data-l="write" data-v="true">✍️ ${T('f_writeQ')}</button>
+    <p class="kf-or">${T('f_orPick')}</p>`;
   html += `<div class="kf-choices">${g.choices.map((id, k) => `
     <button class="card kf-choice" data-a="g:pickq" data-v='{"k":${k}}'>${catTag(id)}<span class="kf-q">${B(Q[id].q)}</span>${typeHint(Q[id].t)}</button>`).join('')}</div>
-    <div class="kf-row"><button class="btn" data-a="g:reroll">🔄 ${T('f_moreQ')}</button>
-    <button class="btn" data-l="write" data-v="true">✍️ ${T('f_writeQ')}</button></div>`;
+    <div class="kf-row"><button class="btn" data-a="g:reroll">🔄 ${T('f_moreQ')}</button></div>`;
   return html;
 }
 
