@@ -83,6 +83,8 @@ Room messages go through public servers, so don't type anything private into a n
 - Plain HTML/CSS/JavaScript modules, no build step needed to run the site.
 - Card text lives in `tools/content/*.mjs`. After editing, run `npm install` once and then `npm run build`
   to regenerate `js/data.js` with pinyin. Pinyin fixes for tricky words go in `tools/content/pinyin-fixes.mjs`.
+- After changing any JS or CSS, run `npm run build` (or `node tools/stamp.mjs`) before pushing. It stamps each file in
+  `index.html` with a `?v=` hash, so phones load the new version as soon as the page reloads instead of keeping old cached files.
 - Local testing without internet: `node tests/broker.mjs 8883` and `node tests/serve.mjs 8080`,
   then open `http://localhost:8080/?broker=ws://localhost:8883` in several browser windows.
 
