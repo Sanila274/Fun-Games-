@@ -536,3 +536,13 @@ button.kf-g { cursor: pointer; }
 .kf-qcard .cc-cat, .kf-qcard .cc-cat rt { color: rgba(255, 255, 255, .85); }
 .btn.kf-own { background: #fff0f6; border-color: var(--c); color: var(--c); }
 .kf-or { text-align: center; color: var(--muted); font-weight: 800; margin: 10px 0 6px; }
+.kf-opts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.kf-ochip { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--soft); font-size: .78rem; font-weight: 700; color: var(--muted); }
+.kf-ochip.own { background: transparent; border: 1.5px dashed var(--line); }
+.kf-preview .kf-ochip { font-size: .9rem; padding: 3px 10px; color: var(--ink); }
+.kf-preview .kf-ochip rt { font-size: .55em; }
+.kf-confirm { display: flex; flex-direction: column; gap: 8px; }
+.kf-note { display: block; font-size: 1rem; font-weight: 700; margin-top: 4px; }
+.kf-notelab { font-size: .85rem; font-weight: 800; margin-top: 4px; }
+.kf-notes-h { margin: 14px 0 6px; }
+.kf-g.star { background: #fff9db; }

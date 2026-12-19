@@ -799,8 +799,10 @@ document.addEventListener('submit', (e) => {
   if (kind === 'g') {
     // in-game typed answer: sent as { text }
     const text = (f.t.value || '').trim();
-    if (!text || !app.net) return;
-    app.net.send(f.dataset.act, { text });
+    if ((!text && !f.dataset.emptyOk) || !app.net) return;
+    let extra = {};
+    try { extra = f.dataset.v ? JSON.parse(f.dataset.v) : {}; } catch (err) {}
+    app.net.send(f.dataset.act, { ...extra, text });
     buzz(15);
     if (f.dataset.clear) app.local = {};
     f.t.value = '';

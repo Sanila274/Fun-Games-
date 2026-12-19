@@ -24,13 +24,16 @@ The menus switch between English and 中文 with the button at the top right.
 
 ### Know Your Friend / 你懂我吗
 
-Players take turns in the spotlight. The phone offers three questions (or write your own); the Star reads one out
-loud and picks their real answer in secret, while everyone else locks in a guess. Everyone sees who is ready, and the
-answer is revealed on all phones once everybody is in. Then the Star tells the story behind it.
+Players take turns in the spotlight. The phone offers three questions, each with its answer choices shown small
+underneath (or write your own). Tap one to preview it, then confirm or go back to the list; nobody else sees it until
+you confirm. The Star reads it out loud and picks their real answer in secret, while everyone else locks in a guess.
+Everyone sees who is ready, and the answer is revealed on all phones once everybody is in. Then the Star tells the story behind it.
 
-- 200 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
+- 301 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
 - Question types: this or that (with *Both* and *Neither*), several answers, yes or no, a belief scale
-  (Yes / Kind of / Not sure / No), and typed answers where the Star taps which guesses count as right.
+  (Yes / Kind of / Not sure / No), and typed answers.
+- Every question also has a box to type your own answer or add a note, with or without picking a choice.
+  The Star taps which typed guesses count as right.
 - +1 point per right guess. The end screen shows the best friend, the open book, the mystery and the best matches.
 
 Questions live in `tools/content/friend.mjs`, one per line. Add a line and run `npm run build`.

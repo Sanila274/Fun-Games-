@@ -2,7 +2,7 @@
 // Everyone else locks in a guess on their phone, then the answer is revealed on every phone.
 // Question types: T this-or-that (+ Both, Neither), M several answers, N yes/no, Y belief scale, B typed answer.
 import { DATA } from '../data.js';
-import { T, B, Bs, esc, plain } from '../ui.js';
+import { T, B, Bs, esc, plain, tx } from '../ui.js';
 import { shuffle, timerHtml, flash } from '../common.js';
 
 const D = DATA.friend;
@@ -18,8 +18,9 @@ const cleanText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, MA
 const same = (a, b) => a.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') === b.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 /** The answer options of a question (empty for typed answers). */
-function options(g) {
-  const q = qOf(g);
+function options(g) { return optsOf(qOf(g)); }
+
+function optsOf(q) {
   if (!q) return [];
   if (q.t === 'T') return [...q.o, ...D.sets.T];
   if (q.t === 'M') return q.o;
@@ -71,7 +72,9 @@ function reveal(rs, now) {
   guessers(g).forEach((p) => {
     const x = g.guess[p];
     if (!x) return;
-    g.right[p] = typed ? same(x.text, g.ans.text) : x.i === g.ans.i;
+    if (typed) g.right[p] = same(x.text, g.ans.text);
+    else if (x.i != null && g.ans.i != null) g.right[p] = x.i === g.ans.i;
+    else g.right[p] = !!(x.note && g.ans.note && same(x.note, g.ans.note));
   });
   flash(g, now, 'reveal', { big: true });
 }
@@ -156,9 +159,14 @@ export default {
           if (!text) return false;
           x = { text };
         } else {
-          const i = d.i | 0;
-          if (i < 0 || i >= options(g).length) return false;
-          x = { i };
+          // pick an answer, type a note, or both
+          const i = Number.isInteger(d.i) ? d.i : -1;
+          const note = cleanText(d.text);
+          if (i >= options(g).length) return false;
+          if (i < 0 && !note) return false;
+          x = {};
+          if (i >= 0) x.i = i;
+          if (note) x.note = note;
         }
         if (isStar) g.ans = x; else g.guess[from] = x;
         if (allIn(g)) reveal(rs, now);
@@ -173,7 +181,7 @@ export default {
         reveal(rs, now);
         return true;
       case 'mark':
-        if (g.phase !== 'reveal' || !boss || typeOf(g) !== 'B' || !g.guess[d.pid]) return false;
+        if (g.phase !== 'reveal' || !boss || !canMark(g, d.pid)) return false;
         g.right[d.pid] = !g.right[d.pid];
         return true;
       case 'next':
@@ -225,12 +233,19 @@ export default {
   },
 };
 
-/** A chosen answer: a bilingual option or the typed text. */
+/** The Star can mark a guess right by hand when it can't be checked automatically. */
+function canMark(g, p) {
+  const x = g.guess[p];
+  if (!x) return false;
+  return typeOf(g) === 'B' || x.i == null || g.ans.i == null;
+}
+
+/** A chosen answer: a bilingual option and/or the typed note, or the typed text. */
 function answerHtml(g, x) {
   if (!x) return '';
   if (x.text != null) return `<span class="kf-typed">“${esc(x.text)}”</span>`;
-  const o = options(g)[x.i];
-  return o ? `<span class="kf-opt">${B(o)}</span>` : '';
+  const o = x.i != null ? options(g)[x.i] : null;
+  return (o ? `<span class="kf-opt">${B(o)}</span>` : '') + (x.note ? `<span class="kf-note">📝 “${esc(x.note)}”</span>` : '');
 }
 
 function qText(g) {
@@ -259,12 +274,31 @@ function pickView(v) {
       <button class="btn ghost small" type="button" data-l="write" data-v="false">${T('f_cancel')}</button></form>`;
     return html;
   }
+  const k = v.local.pk;
+  if (k != null && g.choices[k] != null) {
+    // preview: nobody else sees it until you confirm
+    const id = g.choices[k];
+    html += `<div class="card kf-choice kf-preview">${catTag(id)}<span class="kf-q">${B(Q[id].q)}</span>${typeHint(Q[id].t)}${answersPreview(id, false)}</div>
+      <p class="hint">❓ ${T('f_askThis')}</p>
+      <div class="sticky-bar kf-confirm"><button class="btn primary big" data-a="g:pickq" data-v='{"k":${k}}' data-clear="1">✅ ${T('f_confirmQ')}</button>
+      <button class="btn" data-l="pk" data-v="null">↩️ ${T('f_backList')}</button></div>`;
+    return html;
+  }
   html += `<button class="btn big kf-own" data-l="write" data-v="true">✍️ ${T('f_writeQ')}</button>
     <p class="kf-or">${T('f_orPick')}</p>`;
-  html += `<div class="kf-choices">${g.choices.map((id, k) => `
-    <button class="card kf-choice" data-a="g:pickq" data-v='{"k":${k}}'>${catTag(id)}<span class="kf-q">${B(Q[id].q)}</span>${typeHint(Q[id].t)}</button>`).join('')}</div>
+  html += `<div class="kf-choices">${g.choices.map((id, i) => `
+    <button class="card kf-choice" data-l="pk" data-v="${i}">${catTag(id)}<span class="kf-q">${B(Q[id].q)}</span>${typeHint(Q[id].t)}${answersPreview(id, true)}</button>`).join('')}</div>
     <div class="kf-row"><button class="btn" data-a="g:reroll">🔄 ${T('f_moreQ')}</button></div>`;
   return html;
+}
+
+/** The answer choices of a question, shown small under it while the Star picks. */
+function answersPreview(id, small) {
+  const q = Q[id];
+  const opts = optsOf(q);
+  const own = `<span class="kf-ochip own">✍️ ${small ? tx(L.ownAnswer) : Bs(L.ownAnswer)}</span>`;
+  if (!opts.length) return `<span class="kf-opts">${own}</span>`;
+  return `<span class="kf-opts">${opts.map((o) => `<span class="kf-ochip">${small ? tx(o) : Bs(o)}</span>`).join('')}${own}</span>`;
 }
 
 function typeHint(t) {
@@ -303,9 +337,12 @@ function answerView(v) {
         <button class="btn primary big" type="submit">🔒 ${T('f_lock')}</button></form>`;
     } else {
       const sel = v.local.sel;
-      html += `<div class="card kf-pick"><span class="rc-label">${label}</span><div class="opt-grid">${options(g).map((o, i) => `
-        <button class="btn opt ${sel === i ? 'on' : ''}" data-l="sel" data-v="${i}">${B(o)}</button>`).join('')}</div></div>
-        <div class="sticky-bar"><button class="btn primary big" data-a="g:${isStar ? 'answer' : 'guess'}" data-v='${JSON.stringify({ i: sel ?? -1 })}' data-clear="1" ${sel == null ? 'disabled' : ''}>🔒 ${T('f_lock')}</button></div>`;
+      html += `<form class="card kf-pick kf-form" data-form="g" data-act="g:${isStar ? 'answer' : 'guess'}" data-v='${JSON.stringify({ i: sel ?? -1 })}' ${sel != null ? 'data-empty-ok="1"' : ''} data-clear="1">
+        <span class="rc-label">${label}</span><div class="opt-grid">${options(g).map((o, i) => `
+        <button type="button" class="btn opt ${sel === i ? 'on' : ''}" data-l="sel" data-toggle data-v="${i}">${B(o)}</button>`).join('')}</div>
+        <label class="kf-notelab">✍️ ${Bs(L.notePrompt)}</label>
+        <input name="t" data-keep="note" maxlength="${MAX_TEXT}" autocomplete="off" placeholder="${esc(plain('f_notePh'))}">
+        <button class="btn primary big" type="submit">🔒 ${T('f_lock')}</button></form>`;
     }
   }
   html += statusCard(v);
@@ -351,12 +388,31 @@ function revealView(v) {
       const isAns = g.ans.i === i;
       if (!who.length && !isAns) return '';
       return `<div class="kf-trow ${isAns ? 'ans' : ''}"><div class="kf-tlab">${isAns ? '✅ ' : ''}${Bs(o)}</div><div class="kf-twho">${who.map((p) => v.chip(p)).join('') || '<span class="muted">—</span>'}</div></div>`;
-    }).join('')}</div>${gs.some((p) => !g.guess[p]) ? `<p class="muted small">${T('f_noGuess')}: ${gs.filter((p) => !g.guess[p]).map((p) => v.chip(p)).join(' ')}</p>` : ''}</div>`;
+    }).join('')}</div>${notesHtml(v, boss)}${gs.some((p) => !g.guess[p]) ? `<p class="muted small">${T('f_noGuess')}: ${gs.filter((p) => !g.guess[p]).map((p) => v.chip(p)).join(' ')}</p>` : ''}</div>`;
   }
   const last = g.qn + 1 >= g.total;
   if (boss) html += `<div class="sticky-bar"><button class="btn primary big" data-a="g:next">${last ? '🏁 ' + T('f_finish') : '➡️ ' + T('f_next')}</button></div>`;
   else html += `<p class="waiting">${T('f_starNext', { name })}</p>`;
   return html;
+}
+
+/** Typed notes on choice questions. The Star taps a note-only guess to count it as right. */
+function notesHtml(v, boss) {
+  const { g } = v;
+  const s = star(g);
+  const rows = [s, ...guessers(g)].filter((p) => (p === s ? !!g.ans.note : !!g.guess[p] && (!!g.guess[p].note || canMark(g, p))));
+  if (!rows.length) return '';
+  const markable = boss && guessers(g).some((p) => canMark(g, p));
+  return `<h3 class="kf-notes-h">📝 ${T('f_notes')}</h3>${markable ? `<p class="muted small">👆 ${T('f_markRight')}</p>` : ''}<div class="kf-guesses">${rows.map((p) => {
+    const x = p === s ? g.ans : g.guess[p];
+    const mark = p !== s && canMark(g, p);
+    const ok = g.right[p];
+    const o = x.i != null ? options(g)[x.i] : null;
+    const inner = `${v.chip(p)}${p === s ? ' 🌟' : ''} <span class="kf-gtext">${o ? `<small>${tx(o)}</small> ` : ''}${x.note ? `“${esc(x.note)}”` : ''}</span><b class="kf-mark">${p === s ? '' : ok ? '✅' : mark ? '❌' : ''}</b>`;
+    return boss && mark
+      ? `<button class="kf-g ${ok ? 'ok' : 'no'}" data-a="g:mark" data-v='${JSON.stringify({ pid: p })}'>${inner}</button>`
+      : `<div class="kf-g ${p === s ? 'star' : ok ? 'ok' : ''}">${inner}</div>`;
+  }).join('')}</div>`;
 }
 
 function miniScores(v, gains = true) {
