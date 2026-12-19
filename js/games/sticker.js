@@ -206,7 +206,8 @@ function hintHtml(v, pid) {
   const { g, rs } = v;
   if (g.mode === 'numbers') return `<p class="sk-hint">🔢 ${Bs(L.between, { a: 1, b: rs.settings.range })}</p>`;
   if (rs.settings.hint !== 'on') return '';
-  const cat = D.cats[entry(g, pid).c];
+  const c = D.cats[entry(g, pid).c];
+  const cat = D.broad[c.h] || c; // broad group only, so the hint does not give too much away
   return `<p class="sk-hint">${Bs(L.category)}: <b>${cat.e}</b> ${Bs(cat.name)}</p>`;
 }
 
