@@ -138,6 +138,60 @@ N|food|Do I like coriander?|我喜欢吃香菜吗？
 B|fun|Which cartoon character am I most like?|我最像哪个动画角色？
 B|food|What would my last meal be?|如果只能再吃一顿饭，我会吃什么？
 B|life|What is my phone wallpaper?|我的手机壁纸是什么？
+T|food|Sushi or dim sum?|寿司还是早茶点心？|Sushi=寿司;Dim sum=早茶点心
+T|food|Milk tea or fruit tea?|奶茶还是果茶？|Milk tea=奶茶;Fruit tea=果茶
+T|food|Sweet tofu pudding or salty?|甜豆花还是咸豆花？|Sweet=甜的;Salty=咸的
+T|food|Cake or cookies?|蛋糕还是饼干？|Cake=蛋糕;Cookies=饼干
+T|food|Eat the best bite first or last?|最好吃的那口先吃还是留到最后？|First=先吃;Last=最后吃
+T|life|Sneakers or sandals?|运动鞋还是凉鞋？|Sneakers=运动鞋;Sandals=凉鞋
+T|life|Cosy home day or busy day out?|在家放松的一天还是在外面忙碌的一天？|Cosy home day=在家放松;Busy day out=在外面忙
+T|life|Do I wake up happy or grumpy?|我早上醒来是开心还是起床气？|Happy=开心;Grumpy=起床气
+T|life|Do I leave voice messages or type?|我发语音还是打字？|Voice messages=发语音;Type=打字
+T|life|Do I use dark mode or light mode?|我的手机用深色模式还是浅色模式？|Dark=深色;Light=浅色
+T|fun|Watch the movie or read the book first?|先看电影还是先看原著？|Movie first=先看电影;Book first=先看书
+T|fun|Win the game or have the most fun?|赢比赛还是玩得最开心？|Win=赢;Most fun=最开心
+T|fun|Roller coaster or Ferris wheel?|过山车还是摩天轮？|Roller coaster=过山车;Ferris wheel=摩天轮
+T|fun|Dragons or unicorns?|龙还是独角兽？|Dragons=龙;Unicorns=独角兽
+T|fun|Selfie or photo of the view?|自拍还是拍风景？|Selfie=自拍;The view=拍风景
+T|fun|Pirate or ninja?|海盗还是忍者？|Pirate=海盗;Ninja=忍者
+T|travel|Shopping mall or street food market?|逛商场还是逛小吃街？|Shopping=逛商场;Street food=逛小吃街
+T|travel|Snow trip or beach trip?|去看雪还是去海边？|Snow=看雪;Beach=海边
+T|love|Hug or high five?|拥抱还是击掌？|Hug=拥抱;High five=击掌
+T|love|Do I say sorry first or wait?|吵架后我先道歉还是等对方？|Say sorry first=先道歉;Wait=等对方
+T|past|As a kid: Lego or dolls?|小时候：乐高还是娃娃？|Lego=乐高;Dolls=娃娃
+T|past|At school: teacher's pet or troublemaker?|上学时：老师的乖学生还是捣蛋鬼？|Teacher's pet=乖学生;Troublemaker=捣蛋鬼
+M|food|My go-to snack?|我最常吃的零食是什么？|Chips=薯片;Chocolate=巧克力;Fruit=水果;Nuts=坚果;Candy=糖果;Spicy strips=辣条
+M|food|How do I like my eggs?|我喜欢怎么吃鸡蛋？|Fried=煎蛋;Boiled=水煮蛋;Scrambled=炒蛋;Steamed=蒸蛋;No eggs=不吃鸡蛋
+M|food|What do I order at a hot pot?|吃火锅我最爱点什么？|Beef=牛肉;Lamb=羊肉;Tofu=豆腐;Mushrooms=蘑菇;Shrimp balls=虾滑;Noodles=面条
+M|food|How spicy can I go?|我能吃多辣？|Not at all=不能吃辣;A little=微辣;Medium=中辣;Very spicy=特辣;Bring the fire=越辣越好
+M|life|What wakes me up in the morning?|早上什么能把我叫醒？|An alarm=闹钟;Sunlight=阳光;Hunger=饿醒;Someone yelling=有人喊我;Nothing=什么都叫不醒
+M|life|What do I do on a long bus ride?|坐长途车的时候我会做什么？|Sleep=睡觉;Music=听音乐;Watch videos=看视频;Look outside=看窗外;Chat=聊天
+M|life|How is my phone screen right now?|我的手机屏幕现在怎么样？|Perfect=完好;A small crack=有小裂缝;Very cracked=碎得很厉害;In a big case=套着厚壳
+M|life|How many tabs are open on my phone?|我的手机浏览器开了几个页面？|None=没有;A few=几个;Around twenty=二十个左右;Too many to count=数不清
+M|life|What kind of shopper am I?|我是哪种购物的人？|Buy fast=很快就买;Compare for days=比较好几天;Only on sale=只买打折的;Window shopper=只看不买
+M|fun|Which game role am I?|玩游戏时我是哪种角色？|The leader=指挥;The joker=搞笑担当;The sore loser=输不起;The rule checker=规则警察;The quiet winner=闷声赢家
+M|fun|What would my reality show be about?|如果我有真人秀，会是关于什么？|Cooking=做饭;Travel=旅行;Dating=恋爱;Survival=野外求生;My daily chaos=我混乱的日常
+M|fun|What would I be in a fantasy story?|在奇幻故事里我会是什么？|A wizard=巫师;A knight=骑士;A dragon=龙;A thief=小偷;The village cook=村里的厨师
+M|fun|Which weather am I?|我像哪种天气？|Sunny=晴天;Rainy=雨天;Stormy=暴风雨;Cloudy=多云;Rainbow=彩虹
+M|travel|Where would I live if I could pick?|如果可以选，我想住在哪里？|A big city=大城市;By the sea=海边;In the mountains=山里;A small town=小镇;On a boat=船上
+M|love|How do I act when I like someone?|我喜欢一个人时会怎样？|Tell them straight=直接说;Act cool=装作很酷;Get shy=变害羞;Tease them=逗他们;Tell all my friends=告诉所有朋友
+M|past|What was I like at age 10?|我十岁的时候是什么样？|Wild=很野;Quiet=很安静;Bossy=爱管人;Funny=很搞笑;Nerdy=书呆子
+N|fun|Have I ever been on stage?|我上过舞台吗？
+N|life|Do I still have my first phone?|我还留着我的第一部手机吗？
+N|life|Have I ever missed a flight or train?|我错过过航班或火车吗？
+N|food|Have I ever eaten a whole pizza alone?|我一个人吃过一整个披萨吗？
+N|fun|Can I ride a bike with no hands?|我会放手骑自行车吗？
+N|past|Did I have an imaginary friend?|我小时候有过想象中的朋友吗？
+N|love|Have I ever had a crush on a teacher?|我暗恋过老师吗？
+N|life|Do I read the terms and conditions?|我会看用户协议吗？
+B|fun|What is my karaoke song?|我去唱歌必点哪首歌？
+B|food|What is my comfort food?|我心情不好时最想吃什么？
+B|life|What is my most-used phrase?|我最常说的口头禅是什么？
+B|fun|What is my dream car?|我的梦想汽车是什么？
+B|life|What would I do with a free day tomorrow?|如果明天突然放假，我会做什么？
+B|past|Who was my childhood hero?|我小时候的偶像是谁？
+B|fun|Which TV show could I watch again and again?|哪部剧我可以一直重看？
+B|travel|Which city do I want to visit next?|我下一个最想去哪个城市？
 `;
 
 const deep = `
@@ -225,6 +279,53 @@ B|mind|What do I worry about most these days?|我最近最担心什么？
 B|dream|What would my dream house look like?|我理想中的房子是什么样？
 B|past|What moment changed my life?|哪一刻改变了我的人生？
 B|love|What do I love most about this group?|我最爱这群朋友的哪一点？
+Y|mind|Do I think I have changed a lot in the last five years?|我觉得自己这五年变了很多吗？
+Y|mind|Do I believe in karma?|我相信因果报应吗？
+Y|mind|Do I think it's okay to cry in public?|我觉得在公共场合哭可以吗？
+Y|mind|Am I scared of growing old?|我害怕变老吗？
+Y|love|Would I give up a dream for love?|我会为了爱情放弃梦想吗？
+Y|love|Do I think distance can ruin a friendship?|我觉得距离会毁掉友情吗？
+Y|dream|Do I think I will be famous one day?|我觉得自己有一天会出名吗？
+Y|dream|Would I start my own business?|我会自己创业吗？
+Y|mind|Do I trust people easily?|我容易相信别人吗？
+Y|mind|Do I think the world is getting better?|我觉得世界在变得越来越好吗？
+Y|mind|Do I believe there is life after death?|我相信人死后还有另一种存在吗？
+Y|mind|Would I want to be remembered after I am gone?|我希望离开以后被人记住吗？
+Y|mind|Do I think I am hard on myself?|我觉得我对自己太严格了吗？
+Y|love|Do I find it hard to say I love you?|我觉得说"我爱你"很难吗？
+Y|mind|Would I read my partner's phone if I could?|如果可以，我会偷看另一半的手机吗？
+T|mind|Be really good at one thing or okay at everything?|一件事特别厉害，还是什么都会一点？|One thing=一件事特别厉害;Everything=什么都会一点
+T|mind|Big city success or simple village life?|大城市里的成功，还是小村庄里的简单生活？|Big city success=大城市的成功;Simple life=简单生活
+T|mind|Always say what I think or keep the peace?|永远说出想法，还是为了和气不说？|Say it=说出来;Keep the peace=保持和气
+T|mind|Be the hero or the brains behind the hero?|当英雄，还是当英雄背后的军师？|The hero=英雄;The brains=军师
+T|love|One true love or many great adventures?|一份真爱，还是很多精彩的冒险？|One true love=一份真爱;Many adventures=很多冒险
+T|dream|Work to live or live to work?|为了生活而工作，还是为了工作而生活？|Work to live=为了生活而工作;Live to work=为了工作而生活
+T|mind|Give advice or get advice?|给别人建议，还是听别人建议？|Give=给建议;Get=听建议
+T|mind|Know when I will die or how I will die?|知道自己什么时候死，还是怎么死？|When=什么时候;How=怎么死
+T|mind|Talk about feelings or show them through actions?|用话语表达感情，还是用行动表达？|Words=话语;Actions=行动
+T|past|Proud of my past or excited for my future?|为过去骄傲，还是对未来期待？|Proud of my past=为过去骄傲;Excited for my future=期待未来
+M|mind|What do I think is the meaning of life?|我觉得人生的意义是什么？|Love=爱;Happiness=快乐;Learning=学习;Helping others=帮助别人;There is none=没有意义;Still finding out=还在寻找
+M|mind|What would my younger self think of me now?|小时候的我会怎么看现在的我？|Proud=骄傲;Surprised=惊讶;Disappointed=失望;Confused=不理解;Jealous=羡慕
+M|mind|Which word fits my life right now?|哪个词最符合我现在的生活？|Busy=忙碌;Calm=平静;Messy=乱糟糟;Exciting=精彩;Lost=迷茫;Growing=成长
+M|love|What makes a friendship last?|我觉得什么能让友谊长久？|Honesty=诚实;Time together=常在一起;Laughing=一起笑;Forgiving=原谅;Space=给彼此空间
+M|love|What do I need when I am stressed?|我压力大的时候需要什么？|A hug=一个拥抱;Advice=建议;Distraction=分散注意力;Quiet=安静;Food=好吃的
+M|mind|Which would I rather lose?|我宁愿失去哪一样？|My phone=手机;My memories=记忆;My hair=头发;My sense of taste=味觉;My voice=声音
+M|dream|What would I study if I could start again?|如果重新开始，我会学什么？|Medicine=医学;Art=艺术;Science=科学;Business=商业;Music=音乐;Something wild=很疯狂的专业
+M|mind|What keeps me up at night?|什么会让我晚上睡不着？|Worries=担心的事;My phone=手机;Ideas=想法;Regrets=后悔的事;Nothing, I sleep well=没有，我睡得很好
+M|dream|Which life would I try for one year?|我想试着过哪种生活一年？|A monk=当和尚;A rock star=摇滚明星;A farmer=农民;An astronaut=宇航员;A billionaire=亿万富翁;A street artist=街头艺术家
+M|mind|How do I want to feel at 80?|八十岁的时候，我想有什么感觉？|Peaceful=平静;Proud=骄傲;Still curious=依然好奇;Surrounded by love=被爱包围;Free=自由
+B|mind|What is a lesson I learned the hard way?|我吃过苦头才学会的道理是什么？
+B|love|Who has influenced me the most?|谁对我影响最大？
+B|dream|What do I want to do before I turn 40?|四十岁之前我想做什么？
+B|mind|What is something I have never told this group?|有什么事我从来没告诉过这群朋友？
+B|mind|What am I most grateful for?|我最感恩的是什么？
+B|past|What is a smell that brings back memories?|什么味道会让我想起过去？
+B|love|What does a perfect day with friends look like to me?|我心中和朋友度过的完美一天是什么样？
+B|mind|What habit do I want to change?|我想改掉哪个习惯？
+B|dream|If I wrote a book, what would it be about?|如果我写一本书，会写什么？
+B|mind|What makes me feel safe?|什么让我有安全感？
+B|past|What was the best year of my life so far?|到目前为止，我人生最好的一年是哪一年？
+B|mind|What would I want people to say about me?|我希望别人怎么评价我？
 `;
 
 function parse(text, depth) {
@@ -255,6 +356,8 @@ export const lines = {
   starHead: b('Your real answer (secret)', '你的真实答案（保密）'),
   ownQ: b('Your own question', '自己写的问题'),
   typeHere: b('Type your answer', '写下你的答案'),
+  ownAnswer: b('or type your own', '或自己写'),
+  notePrompt: b('Want to say more, or none of these fit? Type it here (optional)', '还想多说点，或者都不合适？在这里写（可选）'),
   tellStory: b('{name}, tell the story behind your answer!', '{name}，讲讲你这个答案背后的故事吧！'),
 };
 
@@ -274,6 +377,11 @@ export const ui = {
   f_picking: b('{name} is picking a question…', '{name}正在选问题……'),
   f_moreQ: b('Other questions', '换一批问题'),
   f_writeQ: b('Write my own question', '自己写问题'),
+  f_askThis: b('Ask this question? Nobody sees it until you confirm.', '要问这个问题吗？确认之前别人看不到。'),
+  f_confirmQ: b('Yes, ask this one', '确认，就问这个'),
+  f_backList: b('Back to the questions', '返回问题列表'),
+  f_notes: b('What people typed', '大家写的话'),
+  f_notePh: b('e.g. Both, but only on weekends', '例如：都喜欢，但只在周末'),
   f_orPick: b('or pick one of these', '或者从下面选一个'),
   f_writeQPh: b('e.g. What was my first job?', '例如：我的第一份工作是什么？'),
   f_ask: b('Ask it', '就问这个'),
@@ -317,11 +425,11 @@ export const game = {
   name: b('Know Your Friend', '你懂我吗'),
   short: b('One friend answers a question about themselves in secret. Everyone else guesses on their phone. How well do you really know each other?', '一个朋友偷偷回答关于自己的问题，其他人用手机猜。你们到底有多了解彼此？'),
   rules: [
-    b('Take turns being in the spotlight. Your phone shows a few questions: pick one and read it out loud.', '轮流当主角。你的手机会显示几个问题：选一个并大声读出来。'),
-    b('Pick your real answer in secret. Some questions are this-or-that (with Both and Neither), some have more choices, and some you type yourself.', '偷偷选出你的真实答案。有的问题二选一（也可以选"都要"或"都不要"），有的有更多选项，有的要自己写。'),
+    b('Take turns being in the spotlight. Your phone shows a few questions with their answers: tap one, check it, then confirm and read it out loud. You can go back and pick another before you confirm.', '轮流当主角。你的手机会显示几个问题和它们的选项：点一个看看，确认后大声读出来。确认之前可以返回换一个。'),
+    b('Pick your real answer in secret. Some questions are this-or-that (with Both and Neither), some have more choices, and some you type yourself. On every question you can also type your own answer or add a note.', '偷偷选出你的真实答案。有的问题二选一（也可以选"都要"或"都不要"），有的有更多选项，有的要自己写。每个问题都可以自己写答案或加一句话。'),
     b('Everyone else picks what they think you will say and taps Lock in. You can see who is ready.', '其他人选出他们觉得你会说的答案，然后点"锁定"。大家都能看到谁已经好了。'),
     b('When everyone is ready, the answer is revealed on all phones. Then tell the story behind your answer!', '所有人都好了以后，答案会在每部手机上揭晓。然后讲讲你答案背后的故事！'),
-    b('For typed answers, the person in the spotlight taps which guesses count as right.', '写答案的问题，由主角来点哪些猜测算对。'),
+    b('Typed answers: the person in the spotlight taps which guesses count as right.', '自己写的答案，由主角来点哪些猜测算对。'),
   ],
   win: b('+1 point for each right guess. At the end you see who knows the group best, who is an open book, and who is a mystery.', '每猜对一次+1分。最后会显示谁最懂大家、谁是透明人、谁是神秘人。'),
   tips: [

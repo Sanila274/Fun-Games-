@@ -2,6 +2,13 @@
 // Found by reviewing every polyphonic character in context.
 export const fixes = {
   // Know Your Friend
+  玩得: 'wán de',
+  学生还是: 'xué shēng hái shì',
+  碎得: 'suì de',
+  只买: 'zhǐ mǎi',
+  只看不买: 'zhǐ kàn bù mǎi',
+  大城市: 'dà chéng shì',
+  睡得: 'shuì de',
   饺子: 'jiǎo zi',
   安静地: 'ān jìng de',
   睡懒觉: 'shuì lǎn jiào',
