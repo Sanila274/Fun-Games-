@@ -16,7 +16,14 @@ import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.j
 
 const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend };
 const PICK_ORDER = ['friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
-const AVATARS = ['🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱'];
+// Avatar pool: each player picks one, first come first served (no two players share one).
+const AVATARS = [
+  '🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱',
+  '🐺', '🐮', '🐭', '🐹', '🐗', '🐴', '🦓', '🦒', '🐘', '🦏', '🦛', '🐪', '🦘', '🦥', '🦦', '🦨',
+  '🦡', '🦔', '🐿️', '🦇', '🐻‍❄️', '🐔', '🐣', '🦆', '🦅', '🦜', '🦚', '🦩', '🦢', '🕊️', '🦤', '🐢',
+  '🐊', '🦎', '🐍', '🐉', '🐲', '🦕', '🦖', '🐳', '🐬', '🦭', '🐠', '🐡', '🦈', '🦑', '🦀', '🦞',
+  '🐌', '🦋', '🐝', '🐞', '🦗', '🕷️', '🦂', '🦠', '👻', '👽', '🤖', '👾', '🎃', '🐦', '🐏', '🦙',
+];
 const COLORS = ['#ff6b6b', '#4dabf7', '#40c057', '#f59f00', '#9775fa', '#ff922b', '#12b886', '#f06595', '#5c7cfa', '#82c91e', '#15aabf', '#cc5de8'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 
@@ -120,6 +127,7 @@ function enterRoom(code) {
   } else if (name) {
     app.net.send('join', { name });
   }
+  app.pickAv = null;
   clearTimeout(app.notFoundTimer);
   app.notFoundTimer = setTimeout(() => { if (!app.rs && app.code === code) { app.notFound = true; render(); } }, 9000);
   keepAwake();
@@ -163,9 +171,10 @@ function roomReduce(rs, a, now) {
     case 'join': {
       const name = String(d.name || '').trim().slice(0, 16) || '?';
       let p = P.find((x) => x.id === a.from);
-      if (p) { p.name = name; return true; }
-      const used = new Set(P.map((x) => x.av));
-      const av = AVATARS.find((x) => !used.has(x)) || pick(AVATARS);
+      const used = new Set(P.filter((x) => x !== p).map((x) => x.av));
+      const want = AVATARS.includes(d.av) && !used.has(d.av) ? d.av : null;
+      if (p) { p.name = name; if (want && rs.phase === 'lobby') p.av = want; return true; }
+      const av = want || AVATARS.find((x) => !used.has(x)) || pick(AVATARS);
       const color = COLORS[P.length % COLORS.length];
       p = { id: a.from, name, av, color, team: 0 };
       if (game.meta.team) p.team = smallestTeam(rs);
@@ -177,6 +186,14 @@ function roomReduce(rs, a, now) {
       if (i < 0) return false;
       if (rs.phase === 'lobby' || !(rs.g && ((rs.g.pids && rs.g.pids.includes(a.from)) || rs.g.gm === a.from || rs.g.phase === 'pickHost'))) P.splice(i, 1);
       if (rs.hostId === a.from && P.length) rs.hostId = P[0].id;
+      return true;
+    }
+    case 'avatar': {
+      // first come first served: refuse an avatar someone else already has
+      const p = P.find((x) => x.id === a.from);
+      if (!p || rs.phase !== 'lobby' || !AVATARS.includes(d.av)) return false;
+      if (P.some((x) => x !== p && x.av === d.av)) return false;
+      p.av = d.av;
       return true;
     }
     case 'kick': {
@@ -450,7 +467,8 @@ function gameView() {
     </div>
     <form class="card create" data-form="create">
       <label for="name-in">${T('yourName')}</label>
-      <input id="name-in" name="name" maxlength="16" value="${esc(name)}" placeholder="${esc(plain('namePh'))}" autocomplete="nickname" required>
+      <input id="name-in" name="name" maxlength="16" value="${esc(name)}" placeholder="${esc(plain('namePh'))}" autocomplete="nickname" required data-keep="name">
+      ${avatarPicker(chosenAv(new Set()), new Set(), 'pick')}
       <button class="btn primary big" type="submit">✨ ${T('createRoom')}</button>
     </form>
   </section>`;
@@ -476,14 +494,44 @@ function roomView() {
 function nameForm() {
   const name = store.get('name') || '';
   const g = GAMES[app.rs.game];
+  const taken = new Set(app.rs.players.map((p) => p.av));
   return `<section class="card join-name" style="--c:${g.meta.color}">
     <p class="big-emoji">${g.meta.emoji}</p>
     <h2>${tx(DATA.games[app.rs.game].name)}</h2>
     <form data-form="name">
       <label for="name-in">${T('yourName')}</label>
-      <input id="name-in" name="name" maxlength="16" value="${esc(name)}" placeholder="${esc(plain('namePh'))}" required autocomplete="nickname">
+      <input id="name-in" name="name" maxlength="16" value="${esc(name)}" placeholder="${esc(plain('namePh'))}" required autocomplete="nickname" data-keep="name">
+      ${avatarPicker(chosenAv(taken), taken, 'pick')}
       <button class="btn primary big" type="submit">${T('letsGo')}</button>
     </form></section>`;
+}
+
+// ----- avatar picker -----
+// The avatar I would like: my last pick if it is still free, else the first free one.
+function chosenAv(taken) {
+  const want = app.pickAv || store.get('av');
+  if (AVATARS.includes(want) && !taken.has(want)) return want;
+  return AVATARS.find((x) => !taken.has(x)) || AVATARS[0];
+}
+
+// mode 'pick': before joining (choice kept on this phone). mode 'room': in the lobby (sent to the room).
+function avatarPicker(selected, taken, mode) {
+  const cells = AVATARS.map((a) => {
+    const isTaken = taken.has(a) && a !== selected;
+    const act = mode === 'room' ? `data-a="avatar" data-v='{"av":"${a}"}'` : `data-ui="av" data-v="${a}"`;
+    return `<button type="button" class="av-cell ${a === selected ? 'on' : ''} ${isTaken ? 'taken' : ''}" ${isTaken ? 'disabled' : act} aria-label="${a}${isTaken ? ' (' + esc(plain('avTaken')) + ')' : ''}">${a}</button>`;
+  }).join('');
+  return `<div class="av-pick"><div class="av-head"><span class="av-big">${selected}</span><span>${T('pickAvatar')}<small class="muted">${T('avTakenHelp')}</small></span></div><div class="av-grid">${cells}</div></div>`;
+}
+
+function myAvatarCard() {
+  const me = myPlayer();
+  const taken = new Set(app.rs.players.filter((p) => p.id !== app.me).map((p) => p.av));
+  return `<div class="card av-card">
+    <div class="av-row"><span class="av-big">${me.av}</span><b>${esc(me.name)}</b>
+      <button class="btn small" data-l="avOpen" data-v="true" data-toggle>${app.local.avOpen ? T('close') : '🎭 ' + T('changeAvatar')}</button></div>
+    ${app.local.avOpen ? avatarPicker(me.av, taken, 'room') : ''}
+  </div>`;
 }
 
 function playerChip(p, extra = '') {
@@ -530,6 +578,7 @@ function lobbyView() {
       </div>
       <div class="qr ${app.local.qr ? 'show' : ''}">${app.local.qr ? qrSvg(url) : ''}</div>
     </div>
+    ${myAvatarCard()}
     <div class="card">
       <h3>👋 ${T('whoIsHere')} <small class="muted">${T('joinedOf', { n, m: target })}</small></h3>
       ${playersHtml}
@@ -718,6 +767,7 @@ document.addEventListener('click', (e) => {
     try { data = actEl.dataset.v ? JSON.parse(actEl.dataset.v) : {}; } catch (err) {}
     const type = actEl.dataset.a;
     if (type === 'lobby') closeSheet();
+    if (type === 'avatar') { store.set('av', data.av); app.local.avOpen = false; }
     app.net.send(type, data);
     buzz(15);
     if (actEl.dataset.clear) app.local = {};
@@ -745,6 +795,8 @@ document.addEventListener('click', (e) => {
     store.set('lang', L.lang);
     render();
     if ($('.sheet-wrap')) menuSheet();
+  } else if (what === 'av') {
+    app.pickAv = uiEl.dataset.v; store.set('av', app.pickAv); render();
   } else if (what === 'sort') {
     app.sort = uiEl.dataset.v; store.set('sort', app.sort); render();
   } else if (what === 'defaults') {
@@ -817,7 +869,7 @@ document.addEventListener('submit', (e) => {
     store.set('name', name);
     const code = newCode();
     const game = GAMES[app.gameId];
-    const p = { id: app.me, name, av: AVATARS[0], color: COLORS[0], team: 0 };
+    const p = { id: app.me, name, av: chosenAv(new Set()), color: COLORS[0], team: 0 };
     app.pendingCreate = {
       code,
       state: { code, game: app.gameId, settings: { ...app.draft }, players: [p], phase: 'lobby', g: null, seqs: {}, created: Date.now() },
@@ -828,7 +880,7 @@ document.addEventListener('submit', (e) => {
     const name = f.name.value.trim().slice(0, 16);
     if (!name || !app.net) return;
     store.set('name', name);
-    app.net.send('join', { name });
+    app.net.send('join', { name, av: chosenAv(new Set(app.rs.players.map((p) => p.av))) });
   }
 });
 

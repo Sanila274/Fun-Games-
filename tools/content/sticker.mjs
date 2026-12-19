@@ -104,6 +104,26 @@ mole|鼹鼠|yǎn shǔ
 puppy|小狗|xiǎo gǒu
 kitten|小猫|xiǎo māo
 hyena|鬣狗|liè gǒu
+koi|锦鲤|jǐn lǐ
+pufferfish|河豚|hé tún
+stingray|魟鱼|hóng yú
+platypus|鸭嘴兽|yā zuǐ shòu
+anteater|食蚁兽|shí yǐ shòu
+armadillo|犰狳|qiú yú
+meerkat|狐獴|hú měng
+orangutan|猩猩|xīng xing
+chimpanzee|黑猩猩|hēi xīng xing
+lamb|小羊|xiǎo yáng
+hen|母鸡|mǔ jī
+silkworm|蚕|cán
+firefly|萤火虫|yíng huǒ chóng
+scorpion|蝎子|xiē zi
+toucan|巨嘴鸟|jù zuǐ niǎo
+vulture|秃鹫|tū jiù
+seagull|海鸥|hǎi ōu
+walrus|海象|hǎi xiàng
+crane (bird)|丹顶鹤|dān dǐng hè
+tadpole|蝌蚪|kē dǒu
 ` },
   food: { e: '🍔', name: b('Food & drink', '食物和饮料'), list: `
 pizza|披萨|pī sà
@@ -194,6 +214,27 @@ peanut|花生|huā shēng
 sunflower seeds|瓜子|guā zǐ
 egg tart|蛋挞|dàn tà
 instant noodles|方便面|fāng biàn miàn
+fish ball|鱼丸|yú wán
+barbecue pork|叉烧|chā shāo
+mapo tofu|麻婆豆腐|má pó dòu fu
+stinky tofu|臭豆腐|chòu dòu fu
+soup dumpling|小笼包|xiǎo lóng bāo
+scallion pancake|葱油饼|cōng yóu bǐng
+tea egg|茶叶蛋|chá yè dàn
+beef noodles|牛肉面|niú ròu miàn
+fried chicken|炸鸡|zhá jī
+lasagne|千层面|qiān céng miàn
+macaron|马卡龙|mǎ kǎ lóng
+brownie|布朗尼|bù lǎng ní
+cheesecake|芝士蛋糕|zhī shì dàn gāo
+chewing gum|口香糖|kǒu xiāng táng
+seaweed snack|海苔|hǎi tái
+mayonnaise|蛋黄酱|dàn huáng jiàng
+mustard|芥末|jiè mo
+oyster|生蚝|shēng háo
+salmon|三文鱼|sān wén yú
+dim sum|点心|diǎn xin
+lamb skewers|羊肉串|yáng ròu chuàn
 ` },
   fruitveg: { e: '🍎', name: b('Fruit & vegetables', '水果和蔬菜'), list: `
 apple|苹果|píng guǒ
@@ -252,6 +293,24 @@ spinach|菠菜|bō cài
 celery|芹菜|qín cài
 lotus root|莲藕|lián ǒu
 bamboo shoot|竹笋|zhú sǔn
+fig|无花果|wú huā guǒ
+star fruit|杨桃|yáng táo
+longan|龙眼|lóng yǎn
+mangosteen|山竹|shān zhú
+passion fruit|百香果|bǎi xiāng guǒ
+lime|青柠|qīng níng
+cranberry|蔓越莓|màn yuè méi
+jackfruit|菠萝蜜|bō luó mì
+cauliflower|花菜|huā cài
+courgette|西葫芦|xī hú lu
+asparagus|芦笋|lú sǔn
+okra|秋葵|qiū kuí
+Chinese chives|韭菜|jiǔ cài
+taro|芋头|yù tou
+yam|山药|shān yao
+bitter melon|苦瓜|kǔ guā
+beetroot|甜菜根|tián cài gēn
+spring onion|葱|cōng
 ` },
   home: { e: '🏠', name: b('Around the house', '家里的东西'), list: `
 house|房子|fáng zi
@@ -332,6 +391,22 @@ plug|插头|chā tóu
 socket|插座|chā zuò
 battery|电池|diàn chí
 torch|手电筒|shǒu diàn tǒng
+doormat|门垫|mén diàn
+hammock|吊床|diào chuáng
+rocking chair|摇椅|yáo yǐ
+smoke alarm|烟雾报警器|yān wù bào jǐng qì
+light switch|电灯开关|diàn dēng kāi guān
+stool|凳子|dèng zi
+cabinet|柜子|guì zi
+laundry basket|洗衣篮|xǐ yī lán
+attic|阁楼|gé lóu
+doorknob|门把手|mén bǎ shou
+mosquito net|蚊帐|wén zhàng
+humidifier|加湿器|jiā shī qì
+wallpaper|墙纸|qiáng zhǐ
+nail clippers|指甲刀|zhǐ jia dāo
+razor|剃须刀|tì xū dāo
+cotton bud|棉签|mián qiān
 ` },
   kitchen: { e: '🍳', name: b('Kitchen', '厨房用品'), list: `
 plate|盘子|pán zi
@@ -374,6 +449,22 @@ peeler|削皮器|xiāo pí qì
 oven glove|隔热手套|gé rè shǒu tào
 jar|罐子|guàn zi
 drink can|易拉罐|yì lā guàn
+cling film|保鲜膜|bǎo xiān mó
+grater|擦丝器|cā sī qì
+sieve|筛子|shāi zi
+tongs|食物夹|shí wù jiā
+coffee machine|咖啡机|kā fēi jī
+spatula|锅铲|guō chǎn
+measuring cup|量杯|liáng bēi
+pressure cooker|高压锅|gāo yā guō
+air fryer|空气炸锅|kōng qì zhá guō
+kitchen scales|厨房秤|chú fáng chèng
+salt shaker|盐瓶|yán píng
+toothpick|牙签|yá qiān
+wine glass|酒杯|jiǔ bēi
+ice cube tray|冰格|bīng gé
+induction hob|电磁炉|diàn cí lú
+paper cup|纸杯|zhǐ bēi
 ` },
   clothes: { e: '👕', name: b('Clothes & accessories', '衣服和配饰'), list: `
 T-shirt|T恤|xù
@@ -428,6 +519,19 @@ hair clip|发夹|fà jiā
 vest|背心|bèi xīn
 cape|斗篷|dǒu peng
 wig|假发|jiǎ fà
+mittens|连指手套|lián zhǐ shǒu tào
+beanie|毛线帽|máo xiàn mào
+cardigan|开衫|kāi shān
+dungarees|背带裤|bēi dài kù
+leggings|打底裤|dǎ dǐ kù
+flip-flops|人字拖|rén zì tuō
+earmuffs|耳罩|ěr zhào
+tracksuit|运动服|yùn dòng fú
+kimono|和服|hé fú
+headband|发箍|fà gū
+brooch|胸针|xiōng zhēn
+bum bag|腰包|yāo bāo
+hanfu|汉服|hàn fú
 ` },
   body: { e: '🖐️', name: b('Body', '身体'), list: `
 eye|眼睛|yǎn jing
@@ -461,6 +565,23 @@ lips|嘴唇|zuǐ chún
 bone|骨头|gǔ tou
 muscle|肌肉|jī ròu
 belly button|肚脐|dù qí
+cheek|脸颊|liǎn jiá
+chin|下巴|xià ba
+forehead|额头|é tóu
+eyelash|睫毛|jié máo
+wrist|手腕|shǒu wàn
+ankle|脚踝|jiǎo huái
+heel|脚后跟|jiǎo hòu gēn
+lungs|肺|fèi
+stomach|胃|wèi
+skin|皮肤|pí fū
+blood|血|xuè
+moustache|小胡子|xiǎo hú zi
+dimple|酒窝|jiǔ wō
+freckles|雀斑|què bān
+palm (of hand)|手掌|shǒu zhǎng
+bottom|屁股|pì gu
+throat|喉咙|hóu lóng
 ` },
   job: { e: '👷', name: b('Job', '职业'), list: `
 teacher|老师|lǎo shī
@@ -531,6 +652,22 @@ pharmacist|药剂师|yào jì shī
 lifeguard|救生员|jiù shēng yuán
 cowboy|牛仔|niú zǎi
 monk|和尚|hé shang
+architect|建筑师|jiàn zhù shī
+accountant|会计|kuài jì
+carpenter|木匠|mù jiang
+tailor|裁缝|cái feng
+interpreter|翻译|fān yì
+fashion designer|服装设计师|fú zhuāng shè jì shī
+game designer|游戏设计师|yóu xì shè jì shī
+news reader|新闻主播|xīn wén zhǔ bō
+miner|矿工|kuàng gōng
+beekeeper|养蜂人|yǎng fēng rén
+babysitter|保姆|bǎo mǔ
+emperor|皇帝|huáng dì
+professor|教授|jiào shòu
+stuntman|特技演员|tè jì yǎn yuán
+comedian|喜剧演员|xǐ jù yǎn yuán
+rapper|说唱歌手|shuō chàng gē shǒu
 ` },
   place: { e: '📍', name: b('Place', '地方'), list: `
 school|学校|xué xiào
@@ -612,6 +749,26 @@ concert hall|音乐厅|yīn yuè tīng
 ski resort|滑雪场|huá xuě chǎng
 circus|马戏团|mǎ xì tuán
 haunted house|鬼屋|guǐ wū
+public toilet|公共厕所|gōng gòng cè suǒ
+car wash|洗车店|xǐ chē diàn
+launderette|自助洗衣店|zì zhù xǐ yī diàn
+bowling alley|保龄球馆|bǎo líng qiú guǎn
+water park|水上乐园|shuǐ shàng lè yuán
+botanical garden|植物园|zhí wù yuán
+harbour|港口|gǎng kǒu
+countryside|乡下|xiāng xia
+cemetery|墓地|mù dì
+embassy|大使馆|dà shǐ guǎn
+casino|赌场|dǔ chǎng
+rooftop|天台|tiān tái
+basement|地下室|dì xià shì
+convenience store|便利店|biàn lì diàn
+internet café|网吧|wǎng bā
+ice rink|溜冰场|liū bīng chǎng
+Forbidden City|故宫|gù gōng
+Eiffel Tower|埃菲尔铁塔|āi fēi ěr tiě tǎ
+Antarctica|南极洲|nán jí zhōu
+hot spring|温泉|wēn quán
 ` },
   transport: { e: '🚗', name: b('Transport', '交通工具'), list: `
 car|汽车|qì chē
@@ -657,6 +814,22 @@ ferry|渡轮|dù lún
 traffic light|红绿灯|hóng lǜ dēng
 steering wheel|方向盘|fāng xiàng pán
 tyre|轮胎|lún tāi
+jet ski|摩托艇|mó tuō tǐng
+horse and carriage|马车|mǎ chē
+tricycle|三轮车|sān lún chē
+unicycle|独轮车|dú lún chē
+glider|滑翔机|huá xiáng jī
+fighter jet|战斗机|zhàn dòu jī
+jeep|吉普车|jí pǔ chē
+limousine|豪华轿车|háo huá jiào chē
+camper van|房车|fáng chē
+school bus|校车|xiào chē
+digger|挖掘机|wā jué jī
+forklift|叉车|chā chē
+raft|木筏|mù fá
+hoverboard|平衡车|píng héng chē
+pedal boat|脚踏船|jiǎo tà chuán
+speedboat|快艇|kuài tǐng
 ` },
   nature: { e: '🌳', name: b('Nature & weather', '大自然和天气'), list: `
 sun|太阳|tài yáng
@@ -713,6 +886,26 @@ feather|羽毛|yǔ máo
 bird's nest|鸟巢|niǎo cháo
 spider web|蜘蛛网|zhī zhū wǎng
 branch|树枝|shù zhī
+hail|冰雹|bīng báo
+frost|霜|shuāng
+dew|露水|lù shuǐ
+storm|暴风雨|bào fēng yǔ
+flood|洪水|hóng shuǐ
+avalanche|雪崩|xuě bēng
+moss|苔藓|tái xiǎn
+acorn|橡果|xiàng guǒ
+pine cone|松果|sōng guǒ
+willow tree|柳树|liǔ shù
+oak tree|橡树|xiàng shù
+orchid|兰花|lán huā
+daisy|雏菊|chú jú
+pebble|鹅卵石|é luǎn shí
+glacier|冰川|bīng chuān
+northern lights|极光|jí guāng
+lava|岩浆|yán jiāng
+fossil|化石|huà shí
+plum blossom|梅花|méi huā
+peony|牡丹|mǔ dan
 ` },
   space: { e: '🚀', name: b('Space', '太空'), list: `
 planet|行星|xíng xīng
@@ -733,6 +926,22 @@ solar eclipse|日食|rì shí
 constellation|星座|xīng zuò
 spacesuit|宇航服|yǔ háng fú
 asteroid|小行星|xiǎo xíng xīng
+Venus|金星|jīn xīng
+Mercury (planet)|水星|shuǐ xīng
+Uranus|天王星|tiān wáng xīng
+Neptune|海王星|hǎi wáng xīng
+Pluto|冥王星|míng wáng xīng
+meteorite|陨石|yǔn shí
+crater|陨石坑|yǔn shí kēng
+lunar eclipse|月食|yuè shí
+full moon|满月|mǎn yuè
+crescent moon|月牙|yuè yá
+Big Dipper|北斗七星|běi dǒu qī xīng
+moon landing|登月|dēng yuè
+gravity|重力|zhòng lì
+orbit|轨道|guǐ dào
+Mars rover|火星车|huǒ xīng chē
+Big Bang|宇宙大爆炸|yǔ zhòu dà bào zhà
 ` },
   sport: { e: '⚽', name: b('Sports & games', '运动和游戏'), list: `
 football|足球|zú qiú
@@ -789,6 +998,22 @@ rugby|橄榄球|gǎn lǎn qiú
 weightlifting|举重|jǔ zhòng
 dragon boat race|赛龙舟|sài lóng zhōu
 shuttlecock kicking|踢毽子|tī jiàn zi
+snowboarding|单板滑雪|dān bǎn huá xuě
+karate|空手道|kōng shǒu dào
+judo|柔道|róu dào
+taekwondo|跆拳道|tái quán dào
+cricket (sport)|板球|bǎn qiú
+high jump|跳高|tiào gāo
+long jump|跳远|tiào yuǎn
+relay race|接力赛|jiē lì sài
+sit-ups|仰卧起坐|yǎng wò qǐ zuò
+push-ups|俯卧撑|fǔ wò chēng
+esports|电子竞技|diàn zǐ jìng jì
+hopscotch|跳房子|tiào fáng zi
+musical chairs|抢椅子|qiǎng yǐ zi
+bungee jumping|蹦极|bèng jí
+skydiving|跳伞|tiào sǎn
+scuba diving|潜水|qián shuǐ
 ` },
   music: { e: '🎸', name: b('Music', '音乐'), list: `
 guitar|吉他|jí tā
@@ -814,6 +1039,27 @@ orchestra|交响乐团|jiāo xiǎng yuè tuán
 karaoke|卡拉OK|kǎ lā
 song|歌曲|gē qǔ
 music box|音乐盒|yīn yuè hé
+tambourine|铃鼓|líng gǔ
+triangle (instrument)|三角铁|sān jiǎo tiě
+pipa (Chinese lute)|琵琶|pí pa
+gong|锣|luó
+cymbals|镲|chǎ
+bagpipes|风笛|fēng dí
+clarinet|单簧管|dān huáng guǎn
+trombone|长号|cháng hào
+tuba|大号|dà hào
+double bass|低音提琴|dī yīn tí qín
+electric guitar|电吉他|diàn jí tā
+choir|合唱团|hé chàng tuán
+opera|歌剧|gē jù
+Peking opera|京剧|jīng jù
+lullaby|摇篮曲|yáo lán qǔ
+national anthem|国歌|guó gē
+music festival|音乐节|yīn yuè jié
+metronome|节拍器|jié pāi qì
+record player|唱片机|chàng piàn jī
+conductor's baton|指挥棒|zhǐ huī bàng
+suona (Chinese horn)|唢呐|suǒ nà
 ` },
   tech: { e: '💻', name: b('Tech & gadgets', '科技产品'), list: `
 mobile phone|手机|shǒu jī
@@ -858,6 +1104,23 @@ telephone|电话|diàn huà
 video call|视频通话|shì pín tōng huà
 screen|屏幕|píng mù
 charging cable|数据线|shù jù xiàn
+smart speaker|智能音箱|zhì néng yīn xiāng
+wireless earbuds|无线耳机|wú xiàn ěr jī
+router|路由器|lù yóu qì
+webcam|摄像头|shè xiàng tóu
+sat nav|导航仪|dǎo háng yí
+e-reader|电子书阅读器|diàn zǐ shū yuè dú qì
+livestream|直播|zhí bō
+text message|短信|duǎn xìn
+computer virus|电脑病毒|diàn nǎo bìng dú
+chatbot|聊天机器人|liáo tiān jī qì rén
+robot vacuum|扫地机器人|sǎo dì jī qì rén
+self-driving car|自动驾驶汽车|zì dòng jià shǐ qì chē
+mobile payment|手机支付|shǒu jī zhī fù
+barcode|条形码|tiáo xíng mǎ
+solar panel|太阳能板|tài yáng néng bǎn
+game console|游戏机|yóu xì jī
+typewriter|打字机|dǎ zì jī
 ` },
   school: { e: '✏️', name: b('School & office', '学习和办公'), list: `
 pencil|铅笔|qiān bǐ
@@ -908,6 +1171,21 @@ money|钱|qián
 coin|硬币|yìng bì
 credit card|信用卡|xìn yòng kǎ
 red envelope|红包|hóng bāo
+pencil sharpener|卷笔刀|juǎn bǐ dāo
+protractor|量角器|liáng jiǎo qì
+abacus|算盘|suàn pán
+report card|成绩单|chéng jì dān
+timetable|课程表|kè chéng biǎo
+correction fluid|涂改液|tú gǎi yè
+clipboard|写字板|xiě zì bǎn
+hole punch|打孔机|dǎ kǒng jī
+paper shredder|碎纸机|suì zhǐ jī
+name badge|胸牌|xiōng pái
+photocopier|复印机|fù yìn jī
+graduation cap|学士帽|xué shì mào
+school trip|郊游|jiāo yóu
+ink|墨水|mò shuǐ
+calligraphy brush|毛笔|máo bǐ
 ` },
   toy: { e: '🧸', name: b('Toys & fun', '玩具和娱乐'), list: `
 teddy bear|泰迪熊|tài dí xióng
@@ -942,6 +1220,21 @@ origami|折纸|zhé zhǐ
 magic trick|魔术|mó shù
 snow globe|雪花球|xuě huā qiú
 sticker|贴纸|tiē zhǐ
+action figure|手办|shǒu bàn
+remote-control car|遥控车|yáo kòng chē
+dollhouse|娃娃屋|wá wa wū
+pogo stick|弹簧高跷|tán huáng gāo qiāo
+play dough|橡皮泥|xiàng pí ní
+water balloon|水气球|shuǐ qì qiú
+nesting dolls|套娃|tào wá
+toy train|玩具火车|wán jù huǒ chē
+fidget spinner|指尖陀螺|zhǐ jiān tuó luó
+claw machine|抓娃娃机|zhuā wá wa jī
+piggy bank|存钱罐|cún qián guàn
+sparkler|仙女棒|xiān nǚ bàng
+glow stick|荧光棒|yíng guāng bàng
+bubble wrap|气泡膜|qì pào mó
+cat's cradle (string game)|翻花绳|fān huā shéng
 ` },
   tool: { e: '🔧', name: b('Tools', '工具'), list: `
 hammer|锤子|chuí zi
@@ -975,6 +1268,21 @@ net|网|wǎng
 anchor|锚|máo
 hourglass|沙漏|shā lòu
 binoculars|双筒望远镜|shuāng tǒng wàng yuǎn jìng
+crowbar|撬棍|qiào gùn
+chisel|凿子|záo zi
+glue gun|热熔胶枪|rè róng jiāo qiāng
+paint roller|滚筒刷|gǔn tǒng shuā
+sandpaper|砂纸|shā zhǐ
+pickaxe|镐|gǎo
+pitchfork|干草叉|gān cǎo chā
+sickle|镰刀|lián dāo
+hoe|锄头|chú tou
+funnel|漏斗|lòu dǒu
+thimble|顶针|dǐng zhen
+stopwatch|秒表|miǎo biǎo
+spirit level|水平仪|shuǐ píng yí
+extension lead|插线板|chā xiàn bǎn
+bicycle pump|打气筒|dǎ qì tǒng
 ` },
   fantasy: { e: '🐉', name: b('Fantasy & stories', '奇幻和故事'), list: `
 dragon|龙|lóng
@@ -1020,6 +1328,23 @@ Jade Rabbit|玉兔|yù tù
 flying horse|飞马|fēi mǎ
 skeleton|骷髅|kū lóu
 jack-o'-lantern|南瓜灯|nán guā dēng
+centaur|半人马|bàn rén mǎ
+troll|巨魔|jù mó
+goblin|小妖精|xiǎo yāo jing
+dwarf|矮人|ǎi rén
+Bigfoot|大脚怪|dà jiǎo guài
+fortune teller|算命先生|suàn mìng xiān sheng
+magic mirror|魔镜|mó jìng
+spell book|魔法书|mó fǎ shū
+witch's cauldron|巫婆的大锅|wū pó de dà guō
+dragon egg|龙蛋|lóng dàn
+Tooth Fairy|牙仙子|yá xiān zǐ
+Easter Bunny|复活节兔子|fù huó jié tù zi
+pirate ship|海盗船|hǎi dào chuán
+qilin|麒麟|qí lín
+fox spirit|狐狸精|hú li jīng
+Dragon King|龙王|lóng wáng
+treasure chest|宝箱|bǎo xiāng
 ` },
   party: { e: '🎉', name: b('Parties & holidays', '派对和节日'), list: `
 birthday|生日|shēng rì
@@ -1059,6 +1384,23 @@ suitcase|行李箱|xíng li xiāng
 sun cream|防晒霜|fáng shài shuāng
 beach umbrella|遮阳伞|zhē yáng sǎn
 tent|帐篷|zhàng peng
+confetti|彩纸屑|cǎi zhǐ xiè
+sleepover|睡衣派对|shuì yī pài duì
+farewell party|欢送会|huān sòng huì
+surprise party|惊喜派对|jīng xǐ pài duì
+Lantern Festival|元宵节|yuán xiāo jié
+Qixi (Chinese Valentine's Day)|七夕|qī xī
+Thanksgiving|感恩节|gǎn ēn jié
+Mother's Day|母亲节|mǔ qīn jié
+spring couplets|春联|chūn lián
+New Year's Eve dinner|年夜饭|nián yè fàn
+fancy dress party|化装舞会|huà zhuāng wǔ huì
+wrapping paper|包装纸|bāo zhuāng zhǐ
+fortune cookie|幸运饼干|xìng yùn bǐng gān
+cheers!|干杯|gān bēi
+countdown|倒计时|dào jì shí
+bonfire|篝火|gōu huǒ
+anniversary|纪念日|jì niàn rì
 ` },
   health: { e: '🩹', name: b('Health', '健康'), list: `
 medicine|药|yào
@@ -1077,6 +1419,26 @@ glasses case|眼镜盒|yǎn jìng hé
 massage|按摩|àn mó
 sleep|睡觉|shuì jiào
 dream|梦|mèng
+cough|咳嗽|ké sou
+fever|发烧|fā shāo
+cold (illness)|感冒|gǎn mào
+headache|头疼|tóu téng
+broken bone|骨折|gǔ zhé
+first aid kit|急救箱|jí jiù xiāng
+pill|药片|yào piàn
+plaster cast|石膏|shí gāo
+eye drops|眼药水|yǎn yào shuǐ
+acupuncture|针灸|zhēn jiǔ
+yawn|打哈欠|dǎ hā qian
+heartbeat|心跳|xīn tiào
+germs|细菌|xì jūn
+hand sanitiser|洗手液|xǐ shǒu yè
+braces (teeth)|牙套|yá tào
+sunburn|晒伤|shài shāng
+mosquito bite|蚊子包|wén zi bāo
+nap|午睡|wǔ shuì
+hearing aid|助听器|zhù tīng qì
+snoring|打呼噜|dǎ hū lu
 ` },
 };
 
@@ -1309,12 +1671,39 @@ function parse(cats) {
   return out;
 }
 
+// The category hint is deliberately broad, so guessing stays hard: each detailed
+// category belongs to one wide group, and only the group is shown as the hint.
+export const broad = {
+  nature: { e: '🌿', name: b('Nature & living things', '大自然和生物') },
+  eat: { e: '🍽️', name: b('Food & kitchen', '吃喝和厨房') },
+  thing: { e: '📦', name: b('Everyday thing', '日常物品') },
+  fun: { e: '🎉', name: b('Fun & free time', '娱乐和休闲') },
+  world: { e: '🧭', name: b('People, places & travel', '人物、地点和出行') },
+  pastIdeas: { e: '📜', name: b('History, science & art', '历史、科学和艺术') },
+  stars: { e: '🌟', name: b('Showbiz & sport', '娱乐圈和体坛') },
+  story: { e: '📖', name: b('Story character', '故事角色') },
+};
+const BROAD = {
+  animal: 'nature', nature: 'nature', space: 'nature', body: 'nature',
+  food: 'eat', fruitveg: 'eat', kitchen: 'eat',
+  home: 'thing', clothes: 'thing', tech: 'thing', school: 'thing', tool: 'thing', health: 'thing',
+  sport: 'fun', music: 'fun', toy: 'fun', party: 'fun', fantasy: 'fun',
+  job: 'world', place: 'world', transport: 'world',
+  p_history: 'pastIdeas', p_science: 'pastIdeas', p_art: 'pastIdeas',
+  p_music: 'stars', p_film: 'stars', p_sport: 'stars',
+  p_character: 'story',
+};
+
 const strip = (cats) => Object.fromEntries(Object.entries(cats).map(([k, c]) => [k, { e: c.e, name: c.name }]));
 
 export const words = parse(wordCats);
 export const people = parse(peopleCats);
 export const cats = { ...strip(wordCats), ...Object.fromEntries(Object.entries(strip(peopleCats)).map(([k, c]) => ['p_' + k, c])) };
 people.forEach((p) => { p.c = 'p_' + p.c; });
+for (const [k, c] of Object.entries(cats)) {
+  if (!BROAD[k]) throw new Error('Secret Sticker: no broad hint group for ' + k);
+  c.h = BROAD[k];
+}
 
 export const lines = {
   yourWord: b('Your secret word', '你的秘密词'),
