@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-21 bilingual party games in two separate collections: **Everyone has a phone** (10 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
+22 bilingual party games and card games in two collections: **Everyone has a phone** (10 room-based games) and **One shared phone** (11 local games), plus Guandan. Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -18,6 +18,7 @@
 | 🕶️ Double Agent | 6–12 (Red vs Blue) | ~20 min | Each team hides a mole working for the other side. Crack missions with your intel, then unmask the traitor. |
 | 🐺 Werewolf | 5–16 | ~20 min | Classic: wolves, Seer, Witch, Hunter and villagers. The phones run the night, so nobody narrates. |
 | 🎩 Mafia | 5–16 | ~20 min | Classic: Mafia, Doctor, Detective and townspeople. Optional tiny twist: the Godfather. |
+| 🃏 掼蛋 / Guandan | 1–4 people, 4 seats | Variable | Two teams play a full card match, with AI filling any empty seats. |
 
 Every card in the games is shown in **English and Chinese, with pinyin** over the Chinese.
 The menus switch between English and 中文 with the button at the top right.
@@ -64,6 +65,8 @@ Tips:
 - If someone's phone goes to sleep or they reload, they come straight back into the game.
 - If the person who made the room leaves, another player takes over automatically after about 12 seconds.
 
+Guandan has its own room page and code entry. Open it from the game picker, create a room, and share its invite link. The host can add AI players for empty seats, remove them before starting, and start when all four seats are filled. A rules and card-ranking button stays available during play. Enter Guandan room codes on its page; the home-page code box is for the original eight games.
+
 ## Switching on the website (one time only)
 
 The site is plain files, hosted for free by GitHub Pages:
@@ -75,15 +78,19 @@ The site is plain files, hosted for free by GitHub Pages:
 
 ## How the live sync works
 
-There is no account and no server to pay for. Phones talk through two free public
+For the original eight games, there is no account and no server to pay for. Phones talk through two free public
 "MQTT" message servers (EMQX and HiveMQ) at the same time, so the game keeps working if one is down.
 The phone that made the room keeps score; if it disappears another phone takes over.
 
 Room messages go through public servers, so don't type anything private into a name.
 
+Guandan uses a separate authoritative server so each phone receives only its own cards. Its room code is for invitations; each human player gets a private reconnect token stored on their phone. Run `npm run guandan` to serve the whole site and the Guandan API on port 8080, then open `http://localhost:8080/guandan/`. For physical phones on the same Wi-Fi network, use the computer's LAN address instead of `localhost` and allow incoming connections to the port. The game is held in server memory, so a server restart ends active rooms.
+
+GitHub Pages serves static files and cannot run this API. To make Guandan playable from the public site, deploy `guandan/server.mjs` to a Node host behind the same HTTPS origin as the site, with `/api/guandan/*` routed to it. Until that is configured, Guandan can be played from the local server but not the GitHub Pages URL.
+
 ## For developers
 
-- Plain HTML/CSS/JavaScript modules, no build step needed to run the site.
+- The original site uses plain HTML/CSS/JavaScript modules; Guandan adds a Node server for private card hands.
 - Card text lives in `tools/content/*.mjs`. After editing, run `npm install` once and then `npm run build`
   to regenerate `js/data.js` with pinyin. Pinyin fixes for tricky words go in `tools/content/pinyin-fixes.mjs`.
 - After changing any JS or CSS, run `npm run build` (or `node tools/stamp.mjs`) before pushing. It stamps each file in
@@ -117,8 +124,7 @@ source repository is not modified. To serve both collections locally, run
 Run `npm test` for the shared-phone logic and translation tests. Open
 `http://localhost:8080/single-phone/tests/browser.html` in a fresh browser profile
 for the imported interface regression checks (these overwrite game settings).
-The former root test command referenced an absent `tests/run-all.mjs`; no existing
-multiplayer automated suite is present in this checkout.
+The former root test command referenced an absent `tests/run-all.mjs`. Guandan rule tests are included in `npm test`. Run `npm run test:guandan:api` for its four-player private-state and AI room check; this test binds a local port.
 
 ### Clue Relay / 一词接力
 
