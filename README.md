@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-20 bilingual party games in two separate collections: **Everyone has a phone** (9 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
+22 bilingual party games and card games in two collections: **Everyone has a phone** (10 room-based games) and **One shared phone** (11 local games), plus Guandan. Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -8,6 +8,8 @@
 
 | Game | Players | Time | In one line |
 |---|---|---|---|
+| 🫂 Know Your Friend | 2–20+ | ~15 min | One friend answers a question about themselves in secret, everyone guesses on their phone. How well do you know each other? |
+| 🏷️ Secret Sticker | 2–20+ | ~5 min a round | Everyone gets a secret word, number or famous person. Ask yes or no questions to find the secrets. |
 | 🕵️ Alibi | 3–10+ | ~5 min a round | Two suspects answer at the same time on "3, 2, 1". Is one of them lying? |
 | 🔎 The Last Witness | 4–10 | ~6 min a case | Everyone holds one clue to a crime. The secret Culprit's clue is fake. Rebuild the story and vote out the liar. |
 | 🗺️ One Word Rescue | 4–16 (teams) | ~20 min | Guide your lost tourist home one word at a time. Don't say a banned word! |
@@ -21,7 +23,36 @@
 Every card in the games is shown in **English and Chinese, with pinyin** over the Chinese.
 The menus switch between English and 中文 with the button at the top right.
 
-## How to play (original eight room games)
+### Know Your Friend / 你懂我吗
+
+Players take turns in the spotlight. The phone offers three questions, each with its answer choices shown small
+underneath (or write your own). Tap one to preview it, then confirm or go back to the list; nobody else sees it until
+you confirm. The Star reads it out loud and picks their real answer in secret, while everyone else locks in a guess.
+Everyone sees who is ready, and the answer is revealed on all phones once everybody is in. Then the Star tells the story behind it.
+
+- 301 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
+- Question types: this or that (with *Both* and *Neither*), several answers, yes or no, a belief scale
+  (Yes / Kind of / Not sure / No), and typed answers.
+- Every question also has a box to type your own answer or add a note, with or without picking a choice.
+  The Star taps which typed guesses count as right.
+- +1 point per right guess. The end screen shows the best friend, the open book, the mystery and the best matches.
+
+Questions live in `tools/content/friend.mjs`, one per line. Add a line and run `npm run build`.
+
+### Secret Sticker / 神秘贴纸
+
+Pick **Words** (1,032 words in 21 categories), **Numbers** (1–20, 1–100 or 1–1000) or **People**
+(201 famous people and characters). Every secret is shown in English and Chinese with pinyin.
+
+- **Everyone but you** (recommended): your phone hides your own secret and shows everyone else's.
+  Take turns asking one yes or no question about your own secret. Tap *I guessed it!* when the group says you're right.
+- **Only you**: you see your own secret. In the hot seat, the others ask you questions until someone guesses it;
+  you tap who got it.
+
+Word and people lists live in `tools/content/sticker.mjs` as `English|Chinese|pinyin` lines (pinyin written out,
+with neutral tones). Add a line and run `npm run build`.
+
+## How to play (everyone has a phone)
 
 1. One person opens the site, taps a game, reads the short rules and taps **Create a room**.
 2. They tap **Share** (or **Copy link**, or **Show QR code**) and send it to the group.
@@ -62,6 +93,8 @@ GitHub Pages serves static files and cannot run this API. To make Guandan playab
 - The original site uses plain HTML/CSS/JavaScript modules; Guandan adds a Node server for private card hands.
 - Card text lives in `tools/content/*.mjs`. After editing, run `npm install` once and then `npm run build`
   to regenerate `js/data.js` with pinyin. Pinyin fixes for tricky words go in `tools/content/pinyin-fixes.mjs`.
+- After changing any JS or CSS, run `npm run build` (or `node tools/stamp.mjs`) before pushing. It stamps each file in
+  `index.html` with a `?v=` hash, so phones load the new version as soon as the page reloads instead of keeping old cached files.
 - Local testing without internet: `node tests/broker.mjs 8883` and `node tests/serve.mjs 8080`,
   then open `http://localhost:8080/?broker=ws://localhost:8883` in several browser windows.
 
