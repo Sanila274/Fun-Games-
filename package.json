@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build-data.mjs && node tools/stamp.mjs",
     "broker": "node tests/broker.mjs",
-    "test": "node --test single-phone/tests/*.test.js guandan/*.test.mjs phacking/*.test.mjs"
+    "test": "node --test single-phone/tests/*.test.js guandan/*.test.mjs phacking/*.test.mjs tests/*.test.mjs"
   },
   "devDependencies": {
     "aedes": "0.51.3",
