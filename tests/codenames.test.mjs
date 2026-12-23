@@ -26,7 +26,7 @@ test('the word list is massive, unique, and every Chinese character has pinyin',
   for (const w of WORDS) assert.equal(w.py.split(' ').length, [...w.zh].length, `${w.en} ${w.zh} ${w.py}`);
 });
 
-test('a deal has 25 different words: 9 for the first team, 8 for the other, 7 bystanders, 1 assassin', () => {
+test('a deal has 25 different words: 9 for the first team, 8 for the other, 7 civilians, 1 assassin', () => {
   for (let i = 0; i < 50; i++) {
     const { g } = dealt();
     const n = [0, 1, 2, 3].map((k) => g.board.filter((c) => c.k === k).length);
@@ -83,7 +83,7 @@ test('right guesses continue up to the number plus one', () => {
   assert.equal(rs.g.phase, 'clue');
 });
 
-test('a bystander or the other team’s word ends the turn', () => {
+test('a civilian or the other team’s word ends the turn', () => {
   for (const pickKind of [() => 2, (t) => 1 - t]) {
     const rs = dealt();
     const t = rs.g.turn;
@@ -145,4 +145,17 @@ test('the timer ends a guessing turn but only nudges the spymaster', () => {
   act(rs, spy(rs), 'clue', { n: 2 }, 70000);
   assert.equal(codenames.tick(rs, 131000), true);
   assert.equal(rs.g.turn, 1 - t);
+});
+
+test('everyone sees the matching card laid over a guessed word', () => {
+  ['red', 'blue', 'neutral', 'assassin'].forEach((name, k) => {
+    const rs = dealt();
+    act(rs, spy(rs), 'clue', { n: 3 });
+    act(rs, agent(rs), 'guess', { i: find(rs, k) });
+    for (const p of rs.players) {
+      const html = view(rs, p.id);
+      assert.equal(html.match(/cn-card/g).length, 1);
+      assert.match(html, new RegExp(`cn-card ${name}`));
+    }
+  });
 });

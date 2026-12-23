@@ -28,7 +28,8 @@ The menus switch between English and 中文 with the button at the top right.
 ### Code Names / 行动代号
 
 Everyone sees the same 25 words. Each team's spymaster also sees the secret colours: 9 words for the team that starts,
-8 for the other, 7 bystanders and 1 assassin. The spymaster says one word and a number out loud, taps the number
+8 for the other, 7 civilians and 1 assassin. A guessed word gets covered by a red agent, blue agent, civilian or assassin card on every phone.
+The word stays visible through the card, faded. The spymaster says one word and a number out loud, taps the number
 (typing the word is optional), and the team taps the words they think it means.
 
 - About 3,400 words in English and Chinese with pinyin, or about 2,800 with **Everyday words** only.

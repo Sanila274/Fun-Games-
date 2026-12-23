@@ -636,12 +636,39 @@ button.kf-g { cursor: pointer; }
 .cn-cell.blue, .cn-hits .blue { background: #74c0fc; }
 .cn-cell.neutral, .cn-hits .neutral { background: #e6dcc8; }
 .cn-cell.assassin, .cn-hits .assassin { background: #15111f; color: #fff; }
-.cn-cell.open { border-style: dashed; }
-.cn-cell.open .bi { opacity: .5; }
-.cn-cell.just { animation: boing .45s cubic-bezier(.2, 1.6, .4, 1); }
-.cn-mark, .cn-tick { position: absolute; top: 0; font-style: normal; font-size: 10px; line-height: 1.2; }
+/* the agent card laid over a guessed word */
+.cn-cell.open { padding: 0; border: 0; overflow: visible; background: none; }
+.cn-card {
+  --k: #e6dcc8; --kd: #b8a888; position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px solid var(--line); border-radius: 10px; color: var(--ink); overflow: hidden; font-weight: 800; text-align: center;
+  background: radial-gradient(circle at 50% 16px, rgba(255, 255, 255, .85) 0 14px, transparent 15px), repeating-linear-gradient(45deg, var(--k) 0 6px, color-mix(in srgb, var(--k) 88%, var(--kd)) 6px 12px);
+  box-shadow: inset 0 0 0 2px var(--kd), 0 2px 0 var(--line);
+}
+.cn-card.red { --k: #ff7b7b; --kd: #d6333a; }
+.cn-card.blue { --k: #63b3f7; --kd: #1c6fc4; }
+.cn-card.assassin { --k: #2a2140; --kd: #000; color: #fff; }
+.cn-cell:nth-child(3n) .cn-card { transform: rotate(-2deg); }
+.cn-cell:nth-child(3n + 1) .cn-card { transform: rotate(1.5deg); }
+.cn-face { font-size: 21px; line-height: 1.05; }
+.cn-cell .cn-role { display: none; }
+.cn-under { display: block; width: 100%; opacity: .62; }
+.cn-card.assassin .cn-under { opacity: .75; }
+.cn-under .bi { width: 100%; align-items: center; text-align: center; gap: 0; }
+.cn-cell .cn-under .en { font-size: clamp(8px, calc(130cqi / var(--n)), 13px); line-height: 1.05; }
+.cn-cell .cn-under .zh { font-size: clamp(10px, calc(66cqi / var(--z)), 14px); line-height: 1.55; }
+.cn-cell.just { z-index: 3; }
+.cn-cell.just .cn-card { animation: cn-place .6s cubic-bezier(.3, 1.3, .5, 1); }
+@keyframes cn-place { from { transform: translateY(-140px) scale(2.1) rotate(-22deg); opacity: 0; } 60% { opacity: 1; } }
+.cn-card.big { width: 180px; height: 232px; margin: 0 auto 10px; border-width: 3px; border-radius: 18px; animation: cn-place .6s cubic-bezier(.3, 1.3, .5, 1); }
+.cn-card.big .cn-face { font-size: 72px; }
+.cn-card.big .cn-role { font-family: var(--display); font-size: 1.05rem; }
+.cn-card.big .cn-role .bi { align-items: center; }
+.cn-card.big .cn-role .bi > * { opacity: 1; }
+.cn-card.big rt { color: inherit; }
+.cn-card.big .cn-under { opacity: .8; font-size: 1rem; }
+.cn-card.big { background-image: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .85) 0 44px, transparent 45px), repeating-linear-gradient(45deg, transparent 0 6px, rgba(0, 0, 0, .05) 6px 12px); background-color: var(--k); }
+.cn-mark { position: absolute; top: 0; font-style: normal; font-size: 10px; line-height: 1.2; }
 .cn-mark { left: 3px; }
-.cn-tick { right: 4px; font-weight: 900; }
 .cn-clue input { width: 100%; border: 2.5px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 1.1rem; background: #fff; }
 .cn-q { margin: 10px 0 6px; }
 .cn-nums { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 8px; }
