@@ -68,7 +68,7 @@ Tips:
 
 Guandan now uses the same room codes, invite links, and lobby as the other room-based games. The host can add AI players to fill empty seats or remove them before starting. All four seats must be filled. Seats 1 and 3 play together against seats 2 and 4; the host phone runs AI turns. The rules and card rankings are available from the room menu. Enter its code in the home-page code box.
 
-P-Hacking uses the same room-code flow as the other “Everyone has a phone” games. Choose it from the game picker, create a room, and invite one rival with the link or five-letter code. The host starts after both players have joined. Each phone displays its player's hand, and the board updates for both players. The shared room state travels through the public MQTT brokers, as it does for the other games.
+P-Hacking uses the same room-code flow as the other “Everyone has a phone” games. Choose it from the game picker, create a room, and invite one rival with the link or five-letter code. The host starts after both players have joined. Each phone displays its player's hand, and the board updates for both players. The game labels which researcher's theory favors each population, and the **Your cards** panel has a card-effect reference. The shared room state travels through the public MQTT brokers, as it does for the other games.
 
 ## Switching on the website (one time only)
 
