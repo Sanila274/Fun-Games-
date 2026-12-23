@@ -12,12 +12,13 @@ import witness from './games/witness.js';
 import agent from './games/agent.js';
 import sticker from './games/sticker.js';
 import friend from './games/friend.js';
+import codenames from './games/codenames.js';
 import phacking from './games/phacking.js';
 import guandan from './games/guandan.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend, phacking, guandan };
-const PICK_ORDER = ['friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector', 'phacking', 'guandan'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend, codenames, phacking, guandan };
+const PICK_ORDER = ['codenames', 'friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector', 'phacking', 'guandan'];
 // Avatar pool: each player picks one, first come first served (no two players share one).
 const AVATARS = [
   '🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱',
@@ -444,7 +445,7 @@ function settingsBlock(id, vals, mode) {
       ctl = `<div class="seg">${s.options.map((o) => `<button type="button" class="${o.v === v ? 'on' : ''}" data-set="${s.key}" data-v="${o.v}">${optLabel(o)}${o.v === rec[s.key] ? '<i class="star" title="' + esc(plain('recommended')) + '">★</i>' : ''}</button>`).join('')}</div>`;
     }
     const recNote = s.kind === 'stepper' ? `<span class="rec">★ ${T('recommended')}: ${rec[s.key]}</span>` : '';
-    const note = s.note ? `<p class="set-note">${T(s.note)}</p>` : '';
+    const note = s.note ? `<p class="set-note">${T(s.note, s.noteVars)}</p>` : '';
     return `<div class="set-row"><div class="set-label">${T(s.label)} ${recNote}</div>${ctl}${note}</div>`;
   }).join('');
   const total = g.meta.team ? `<div class="set-total">👥 ${T('sTotal')}: <b>${vals.teams * vals.perTeam}</b></div>` : '';
