@@ -3,9 +3,11 @@ const frame = document.querySelector('#app'), report = document.querySelector('#
 const assert = (value, label) => { if (!value) throw Error(label); checks.push(label); };
 await new Promise(resolve => frame.addEventListener('load', resolve, {once:true}));
 try {
- const win = frame.contentWindow, doc = frame.contentDocument, get = s => doc.querySelector(s), click = s => get(s).click();
+ const win = frame.contentWindow, doc = frame.contentDocument, get = s => doc.querySelector(s);
+ let pendingGame = null;
+ const click = s => { get(s).click(); if (s === '#cancel') pendingGame = null; if (s === '#confirm' && pendingGame && get(`[data-pick-game="${pendingGame}"]`)) { get(`[data-pick-game="${pendingGame}"]`).click(); pendingGame = null; } };
  const set = (s,v) => { get(s).value=v; get(s).dispatchEvent(new win.Event('input', {bubbles:true})); };
- const select = mode => { get('#game-select').value=mode; get('#game-select').dispatchEvent(new win.Event('change')); };
+ const select = mode => { if (!get('[data-pick-game]')) { pendingGame = mode; click('#browse-games'); } if (get(`[data-pick-game="${mode}"]`)) { click(`[data-pick-game="${mode}"]`); pendingGame = null; } };
  const spoken = []; let cancellations = 0;
  Object.defineProperty(win, 'speechSynthesis', {value: {cancel() { cancellations++; }, getVoices() {return [];}, speak(u) {spoken.push([u.text, u.lang]);}}});
  Object.defineProperty(win, 'SpeechSynthesisUtterance', {value: class {constructor(text) {this.text=text;}}});
@@ -31,7 +33,7 @@ try {
  assert(get('.word-en') && !get('.word-zh') && spoken.at(-1)[1]==='en-US', 'English prompt hides Chinese answer and speaks English');
  click('#study-reveal'); assert(get('.word-zh') && get('.pinyin') && spoken.at(-1)[1]==='zh-CN', 'Chinese answer includes pinyin and Mandarin speech');
  const word=get('.word-en').textContent; click('#ui-language'); assert(get('.word-en').textContent===word, 'interface language does not reset quiz');
- click('#ui-language'); select('spy'); click('#cancel'); assert(get('#game-select').value==='study', 'cancel switch preserves quiz');
+ click('#ui-language'); select('spy'); click('#cancel'); assert(get('[data-screen-game]').dataset.screenGame==='study', 'cancel switch preserves quiz');
  select('spy'); click('#confirm'); assert(get('#settings') && cancellations>0, 'confirmed switch exits and cancels audio');
  report.textContent=`PASS (${checks.length} checks)\n${checks.join('\n')}`;
 } catch(error) {report.textContent=`FAIL: ${error.stack}\n${checks.join('\n')}`;}

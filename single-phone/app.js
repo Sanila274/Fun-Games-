@@ -11,6 +11,7 @@ import { threeLevels, threePools, threeWordCount, defaultThreeCounts, createThre
 import { charadesWords, createCharades, markCharades } from './charades.js';
 import { defaults, validate, createGame, remainingSeconds, beginSpyClues, spyClueTurn, advanceSpyClue } from './game.js';
 import { translate } from './i18n.js';
+import { sharedGames } from './catalog.js';
 
 const app = document.querySelector('#app');
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
@@ -28,7 +29,7 @@ let settings = { ...defaults, ...read('wc-settings', {}) };
 try { validate(settings); } catch { settings = { ...defaults }; }
 let recent = read('wc-recent', []);
 if (!Array.isArray(recent)) recent = [];
-let game = null, player = 0, screen = 'setup', deadline = null, interval = null, paused = null;
+let game = null, player = 0, screen = 'picker', deadline = null, interval = null, paused = null;
 let offlineStatus = 'offlineDefault';
 let setupError = null;
 
@@ -49,7 +50,9 @@ function updateChrome() {
  document.querySelector('#offline').textContent = t(offlineStatus);
 }
 function show(html) {
- app.innerHTML = gamePicker() + html;
+ const setupScreen = screen === 'setup' || screen.endsWith('Setup');
+ const body = screen === 'picker' ? gamePicker() : setupScreen ? setupOverview() + stripSetupIntro(html) : html;
+ app.innerHTML = `<div data-screen-game="${screen === 'picker' ? '' : selectedGame}">${screen === 'picker' ? '' : `<button type="button" id="browse-games" class="browse-games">← ${t('sharedAllGames')}</button>`}${body}</div>`;
  bindPicker();
  app.tabIndex = -1;
  app.focus({ preventScroll: true });
@@ -59,29 +62,42 @@ function choice(key, options) {
  return `<div class="segmented" role="group" aria-label="${t(key)}">${options.map(([value, label]) => `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${settings[key] === value}">${t(label)}</button>`).join('')}</div>`;
 }
 let selectedGame = read('wc-game', 'spy');
-if (!['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay', 'study'].includes(selectedGame)) selectedGame = 'spy';
+if (!sharedGames.some(item => item.id === selectedGame)) selectedGame = 'spy';
 let threeSize = 30, threeMode = 'mixed', threeCounts = defaultThreeCounts();
+const local = value => value[uiLanguage];
 function gamePicker() {
- return `<div class="game-picker"><label for="game-select">${t('gameChoice')}</label><select id="game-select">${['spy', 'charades', 'three', 'wink', 'mafia', 'sketch', 'detour', 'forehead', 'circle', 'blend', 'relay', 'study'].map(mode => `<option value="${mode}" ${selectedGame === mode ? 'selected' : ''}>${t(mode + 'Option')}</option>`).join('')}</select></div>`;
+ return `<section class="picker-intro"><span class="eyebrow">${t('gameChoice')}</span><h1>${t('sharedPickerTitle')}</h1><p>${t('sharedPickerIntro')}</p></section><div class="shared-game-list">${sharedGames.map(item => `<button type="button" class="shared-game-card" data-pick-game="${item.id}" style="--game-accent:${item.color}"><span class="shared-game-icon" aria-hidden="true">${item.icon}</span><span class="shared-game-copy"><strong>${t(item.id + 'Option')}</strong><span>${local(item.short)}</span><small>${t('sharedPlayers', { count: item.players })}</small></span><span class="shared-game-arrow" aria-hidden="true">→</span></button>`).join('')}</div>`;
 }
 function bindPicker() {
- const picker = document.querySelector('#game-select');
- picker.onchange = () => {
-  const mode = picker.value;
-  if (mode === selectedGame) return;
-  // Keep the current game selected until a pending switch is confirmed.
-  picker.value = selectedGame;
-  const switchGame = () => {
-   if (screen === 'setup') captureSettings();
-   selectedGame = mode;
-   save('wc-game', selectedGame);
-   setupError = null;
-   setup();
-  };
-  if (game && !['results', 'charadesResults'].includes(screen) && game.phase !== 'finished') {
-   confirmAction('endTitle', 'switchGameText', 'switchGame', switchGame);
-  } else switchGame();
- };
+ document.querySelectorAll('[data-pick-game]').forEach(button => button.onclick = () => {
+  selectedGame = button.dataset.pickGame;
+  save('wc-game', selectedGame);
+  setupError = null;
+  setup();
+ });
+ const browse = document.querySelector('#browse-games');
+ if (browse) browse.onclick = openPicker;
+}
+function stripSetupIntro(html) {
+ if (html.startsWith('<section class="intro">')) return html.replace(/^<section class="intro">[\s\S]*?<\/section>/, '');
+ return html.replace(/^<span class="eyebrow">[\s\S]*?<\/span><h1>[\s\S]*?<\/h1><p>[\s\S]*?<\/p>/, '');
+}
+function setupOverview() {
+ const item = sharedGames.find(entry => entry.id === selectedGame);
+ return `<section class="setup-overview" style="--game-accent:${item.color}"><div class="setup-title"><span class="shared-game-icon" aria-hidden="true">${item.icon}</span><div><span class="eyebrow">${t('sharedPlayers', { count: item.players })}</span><h1>${t(item.id + 'Option')}</h1></div></div><p>${local(item.short)}</p><div class="card shared-rules"><h2>${t('sharedRules')}</h2><ol>${item.rules.map(rule => `<li>${local(rule)}</li>`).join('')}</ol><p><strong>${t('sharedWin')}:</strong> ${local(item.win)}</p></div><h2 class="settings-heading">${t('settingsTitle')}</h2></section>`;
+}
+function picker() {
+ window.speechSynthesis?.cancel();
+ clearInterval(interval);
+ game = null;
+ screen = 'picker';
+ document.body.classList.remove('charades-playing', 'forehead-playing');
+ show('');
+}
+function openPicker() {
+ const go = () => { if (screen === 'setup') captureSettings(); picker(); };
+ if (game && game.phase !== 'finished' && !['results', 'charadesResults'].includes(screen)) confirmAction('endTitle', 'sharedLeaveText', 'switchGame', go);
+ else go();
 }
 function setup() {
  window.speechSynthesis?.cancel();
@@ -1010,7 +1026,7 @@ document.querySelector('#ui-language').onclick = () => {
  uiLanguage = uiLanguage === 'en' ? 'zh' : 'en';
  save('wc-ui-language', uiLanguage);
  updateChrome();
- ({ studySetup, studyScreen, relaySetup, relayScreen, setup, handoff, secret: reveal, discussion, results, charadesSetup, charadesReady, charadesPlay, charadesResults, threeSetup, threeScreen, winkSetup, winkHandoff, winkSecret, winkReady, winkPlay, winkResults, mafiaSetup, mafiaHandoff, mafiaSecret, mafiaGate, mafiaNight, mafiaDay, mafiaResults, sketchSetup, sketchHandoff, sketchSecret, sketchPlay, sketchResults, detourSetup, detourScreen, foreheadSetup, foreheadScreen, circleSetup, circleScreen, blendSetup, blendHandoff, blendSecret, blendScreen })[screen]();
+ ({ picker, studySetup, studyScreen, relaySetup, relayScreen, setup, handoff, secret: reveal, discussion, results, charadesSetup, charadesReady, charadesPlay, charadesResults, threeSetup, threeScreen, winkSetup, winkHandoff, winkSecret, winkReady, winkPlay, winkResults, mafiaSetup, mafiaHandoff, mafiaSecret, mafiaGate, mafiaNight, mafiaDay, mafiaResults, sketchSetup, sketchHandoff, sketchSecret, sketchPlay, sketchResults, detourSetup, detourScreen, foreheadSetup, foreheadScreen, circleSetup, circleScreen, blendSetup, blendHandoff, blendSecret, blendScreen })[screen]();
  if (draft) for (const [key, value] of Object.entries(draft)) document.querySelector(`#${key}`).value = value;
  document.querySelector('#ui-language').focus({ preventScroll: true });
 };
@@ -1020,12 +1036,12 @@ window.addEventListener('pagehide', () => { window.speechSynthesis?.cancel(); hi
 document.querySelector('#all-games').onclick = event => {
  if (game && !['results', 'charadesResults'].includes(screen) && game.phase !== 'finished') {
   event.preventDefault();
-  confirmAction('endTitle', 'switchGameText', 'end', () => { location.href = '../'; });
+  confirmAction('endTitle', 'sharedLeaveText', 'end', () => { location.href = '../'; });
  }
 };
-document.querySelector('.brand').onclick = event => { event.preventDefault(); if (game) end(); else setup(); };
+document.querySelector('.brand').onclick = event => { event.preventDefault(); openPicker(); };
 updateChrome();
-setup();
+picker();
 if ('serviceWorker' in navigator) {
  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
   offlineStatus = 'offlineReady'; updateChrome();

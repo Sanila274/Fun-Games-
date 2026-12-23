@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-23 party games and card games in two collections: **Everyone has a phone** (12 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
+24 party games and card games in two collections: **Everyone has a phone** (12 room-based games) and **One shared phone** (12 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -21,37 +21,8 @@
 | 📊 P-Hacking: The Game | 2 | Variable | Rival researchers play action cards to bend a shared dataset toward opposite theories. |
 | 🃏 掼蛋 / Guandan | 1–4 people, 4 seats | Variable | Two teams play a full card match, with AI filling any empty seats. |
 
-The original party-game cards are shown in **English and Chinese, with pinyin** over the Chinese. P-Hacking keeps its source artwork and adds Chinese action labels.
+The original party-game cards are shown in **English and Chinese, with pinyin** over the Chinese.
 The menus switch between English and 中文 with the button at the top right.
-
-### Know Your Friend / 你懂我吗
-
-Players take turns in the spotlight. The phone offers three questions, each with its answer choices shown small
-underneath (or write your own). Tap one to preview it, then confirm or go back to the list; nobody else sees it until
-you confirm. The Star reads it out loud and picks their real answer in secret, while everyone else locks in a guess.
-Everyone sees who is ready, and the answer is revealed on all phones once everybody is in. Then the Star tells the story behind it.
-
-- 301 questions in **Fun & easy** and **Deep talk** (beliefs, dreams, big life questions), or a **Mix**.
-- Question types: this or that (with *Both* and *Neither*), several answers, yes or no, a belief scale
-  (Yes / Kind of / Not sure / No), and typed answers.
-- Every question also has a box to type your own answer or add a note, with or without picking a choice.
-  The Star taps which typed guesses count as right.
-- +1 point per right guess. The end screen shows the best friend, the open book, the mystery and the best matches.
-
-Questions live in `tools/content/friend.mjs`, one per line. Add a line and run `npm run build`.
-
-### Secret Sticker / 神秘贴纸
-
-Pick **Words** (1,032 words in 21 categories), **Numbers** (1–20, 1–100 or 1–1000) or **People**
-(201 famous people and characters). Every secret is shown in English and Chinese with pinyin.
-
-- **Everyone but you** (recommended): your phone hides your own secret and shows everyone else's.
-  Take turns asking one yes or no question about your own secret. Tap *I guessed it!* when the group says you're right.
-- **Only you**: you see your own secret. In the hot seat, the others ask you questions until someone guesses it;
-  you tap who got it.
-
-Word and people lists live in `tools/content/sticker.mjs` as `English|Chinese|pinyin` lines (pinyin written out,
-with neutral tones). Add a line and run `npm run build`.
 
 ## How to play (everyone has a phone)
 
@@ -65,10 +36,6 @@ Tips:
 - The screen stays on while you play.
 - If someone's phone goes to sleep or they reload, they come straight back into the game.
 - If the person who made the room leaves, another player takes over automatically after about 12 seconds.
-
-Guandan now uses the same room codes, invite links, and lobby as the other room-based games. The host can add AI players to fill empty seats or remove them before starting. All four seats must be filled. Seats 1 and 3 play together against seats 2 and 4; the host phone runs AI turns. The rules and card rankings are available from the room menu. Enter its code in the home-page code box.
-
-P-Hacking uses the same room-code flow as the other “Everyone has a phone” games. Choose it from the game picker, create a room, and invite one rival with the link or five-letter code. The host starts after both players have joined. Each phone displays its player's hand, and the board updates for both players. The game labels which researcher's theory favors each population, and the **Your cards** panel has a card-effect reference. The shared room state travels through the public MQTT brokers, as it does for the other games.
 
 ## Switching on the website (one time only)
 
@@ -87,12 +54,9 @@ The phone that made the room keeps score; if it disappears another phone takes o
 
 Room messages go through public servers, so don't type anything private into a name.
 
-Guandan and P-Hacking use the same shared MQTT room state as the rest of this collection. Each screen displays only its player's hand, but the room messages contain all hands and are visible to anyone who reads the broker traffic. These games are for casual play with trusted friends. The former `guandan/` URL redirects to Guandan in the main game picker.
-
-
 ## For developers
 
-- The room-based site uses plain HTML/CSS/JavaScript modules. Guandan's rules and AI run in the room host's browser.
+- The room-based site uses plain HTML/CSS/JavaScript modules.
 - Card text lives in `tools/content/*.mjs`. After editing, run `npm install` once and then `npm run build`
   to regenerate `js/data.js` with pinyin. Pinyin fixes for tricky words go in `tools/content/pinyin-fixes.mjs`.
 - After changing any JS or CSS, run `npm run build` (or `node tools/stamp.mjs`) before pushing. It stamps each file in
@@ -102,9 +66,23 @@ Guandan and P-Hacking use the same shared MQTT room state as the rest of this co
 
 ## One shared phone
 
-Open `single-phone/` from the home page. Choose Spy, Charades, Three-round guessing,
-Secret Wink, Mafia, Secret Sketch, Word Detour, Forehead Clues, Category Circle,
-Blend In, or Clue Relay from the game selector. These games use one phone, with no rooms or accounts.
+Open `single-phone/` from the home page. These games use one phone, with no rooms or accounts. Choose a game card to see its rules and settings.
+
+| Game | Players | In one line |
+|---|---|---|
+| 🕵️ Spy | 3–30 | Share secret words, give clues, and find the spy. |
+| 🎭 Charades | 2+ | Act out words for a friend to guess against the clock. |
+| 🔄 Three Rounds | 4+ | Two teams guess the same deck by describing, giving one-word clues, and acting. |
+| 😉 Secret Wink | 3–30 | A Messenger quietly signals Contacts while a Detective watches. |
+| 🌙 Mafia | 4–30 | Secret Mafia and villagers face off through nights and votes. |
+| 🎨 Secret Sketch | 3–30 | Draw together and spot the player who does not know the word. |
+| 🚧 Word Detour | 4–30 | Describe a word without using its forbidden clues. |
+| 🧠 Forehead Clues | 2–30 | Hold the phone to your forehead and guess from friends' clues. |
+| 🔤 Category Circle | 2–30 | Name something in the category before your turn expires. |
+| 🪞 Blend In | 3–30 | Act together and find the Bluffer copying everyone else. |
+| 🗣️ Clue Relay | 4–30 | Two teams trade one-word clues and guesses for the same word. |
+| 📚 Word Study | 1+ | Practice English and Chinese words at your own pace. |
+
 Shared-phone Mafia uses a human moderator; the multiplayer version remains separate.
 
 This collection uses the Fun Games colors, cards, and buttons while retaining its own
@@ -126,20 +104,3 @@ source repository is not modified. To serve both collections locally, run
 Run `npm test` for the shared-phone logic and translation tests. Open
 `http://localhost:8080/single-phone/tests/browser.html` in a fresh browser profile
 for the imported interface regression checks (these overwrite game settings).
-The former root test command referenced an absent `tests/run-all.mjs`. Guandan rule and room-adapter tests are included in `npm test`.
-
-### Clue Relay / 一词接力
-
-A shared-phone game of one-word clues and alternating team guesses, with original
-instructions and the site's existing bilingual vocabulary (no commercial decks,
-artwork, or branding). Configure 4–30 players, easy/medium/hard words, English,
-Chinese with pinyin or both, 1–10 rounds, and 2/4/6/8/10 attempts per word.
-Odd-numbered seats are Team A; even seats are Team B. Each round has two words,
-so both teams start equally often. Only each team's assigned clue-giver sees a
-word; these players stay clue-givers until that word ends, then rotate.
-A correct guess earns one point; a miss, pass, or invalid clue hands the same word
-to the other team. After the attempt limit, no team scores. Highest total wins;
-a tie remains a tie. Settings persist and offline play is supported.
-
-Run the dedicated browser checks at `/single-phone/tests/relay-browser.html`
-in a fresh profile (they overwrite Clue Relay settings).

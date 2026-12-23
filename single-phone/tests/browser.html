@@ -7,12 +7,14 @@ await new Promise(resolve => frame.addEventListener('load', resolve, {once:true}
 try {
  let doc = frame.contentDocument;
  const get = selector => doc.querySelector(selector);
- const click = selector => get(selector).click();
+ let pendingGame = null;
+ const click = selector => { get(selector).click(); if (selector === '#cancel') pendingGame = null; if (selector === '#confirm' && pendingGame && get(`[data-pick-game="${pendingGame}"]`)) { get(`[data-pick-game="${pendingGame}"]`).click(); pendingGame = null; } };
  const set = (selector, value) => { get(selector).value = value; };
  const switchLanguage = () => click('#ui-language');
- const selectGame = mode => { set('#game-select', mode); get('#game-select').dispatchEvent(new frame.contentWindow.Event('change')); };
- assert(get('#game-select').tagName === 'SELECT' && get('#game-select').options.length === 11, 'game selection is a dropdown containing every game');
- assert(get('label[for="game-select"]'), 'game dropdown has an accessible label');
+ const selectGame = mode => { if (!get('[data-pick-game]')) { pendingGame = mode; click('#browse-games'); } if (get(`[data-pick-game="${mode}"]`)) { click(`[data-pick-game="${mode}"]`); pendingGame = null; } };
+ assert(doc.querySelectorAll('[data-pick-game]').length === 12, 'game picker has a card for every shared-phone game');
+ assert(get('[data-pick-game="spy"] .shared-game-icon') && get('[data-pick-game="spy"] .shared-game-copy > span'), 'cards show an icon and description');
+ assert(doc.documentElement.scrollWidth <= frame.clientWidth, 'game picker fits phone width');
  if (doc.documentElement.lang !== 'en') switchLanguage();
  selectGame('spy');
  click('[data-key="spyMode"][data-value="blank"]');
@@ -96,13 +98,14 @@ try {
  await new Promise(resolve => frame.addEventListener('load', resolve, {once:true}));
  doc = frame.contentDocument;
  assert(doc.documentElement.lang === 'zh-Hans', 'interface preference persists after reload');
+ selectGame('spy');
  assert(get('#clueMode').value === 'word' && get('#clueTurns').value === '1', 'Spy clue settings persist after reload');
  assert(doc.documentElement.scrollWidth <= 375, 'Chinese setup fits phone width');
  switchLanguage();
  assert(doc.documentElement.scrollWidth <= 375, 'English setup fits phone width');
  selectGame('charades');
- assert(get('h1').textContent.includes('You guess'), 'Charades is selectable');
- assert(get('#game-select').value === 'charades', 'dropdown reflects selected game');
+ assert(get('.setup-title h1').textContent.includes('Charades') && get('.shared-rules'), 'Charades opens with rules and settings');
+ assert(get('[data-screen-game]').dataset.screenGame === 'charades', 'selected game is shown');
  assert(get('#app').textContent.includes('1514 prompts'), 'expanded prompt count is visible');
  click('[data-key="language"][data-value="both"]');
  click('#charades-start');
@@ -135,7 +138,8 @@ try {
  frame.contentWindow.location.reload();
  await new Promise(resolve => frame.addEventListener('load', resolve, {once:true}));
  doc = frame.contentDocument;
- assert(get('#charades-start'), 'selected game persists across reload');
+ assert(get('[data-pick-game="charades"]') && JSON.parse(frame.contentWindow.localStorage.getItem('wc-game')) === 'charades', 'selected game persists across reload');
+ selectGame('charades');
  selectGame('spy');
  assert(get('#settings'), 'Spy remains available');
  frame.contentWindow.Date.now = realNow;
@@ -268,7 +272,7 @@ try {
  assert(get('.word-en').textContent === sketchWord, 'answer is revealed only after final guess confirmation');
  click('#sketch-guess-wrong'); assert(get('h1').textContent === 'The informed artists win!', 'incorrect last guess awards artists the win');
  click('#sketch-again'); assert(get('#sketch-reveal'), 'Sketch replay deals new private roles');
- selectGame('charades'); click('#cancel'); assert(get('#game-select').value === 'sketch', 'cancelled game switch restores current dropdown value'); assert(get('#sketch-reveal'), 'cancelled game switch keeps Sketch round');
+ selectGame('charades'); click('#cancel'); assert(get('[data-screen-game]').dataset.screenGame === 'sketch', 'cancelled game switch keeps current game'); assert(get('#sketch-reveal'), 'cancelled game switch keeps Sketch round');
  selectGame('charades'); click('#confirm');
  selectGame('spy');
  if (doc.documentElement.lang !== 'en') switchLanguage();
@@ -344,7 +348,7 @@ try {
  assert(get('#forehead-timer').textContent === 'Ready in 3' && !get('.word-en') && !get('#forehead-correct'), 'orientation countdown hides the word and disables scoring');
  foreheadNow += 3100; switchLanguage(); switchLanguage();
  assert(get('#forehead-correct') && get('.word-zh') && get('.pinyin'), 'Forehead Clues starts bilingual play after countdown');
- assert(frame.contentWindow.getComputedStyle(get('.game-picker')).display === 'none', 'live Forehead Clues layout focuses on the word');
+ assert(frame.contentWindow.getComputedStyle(get('.browse-games')).display === 'none', 'live Forehead Clues layout focuses on the word');
  const foreheadWord = get('.word-en').textContent;
  const foreheadTime = get('#forehead-timer').textContent;
  switchLanguage(); switchLanguage();

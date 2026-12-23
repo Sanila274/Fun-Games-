@@ -1,7 +1,8 @@
 > Imported into Fun Games under `single-phone/`. Game rules below are preserved
 > from Word Circle. The interface now uses Fun Games branding and styling.
 > Serve from the repository root with `node tests/serve.mjs 8080` and open
-> `/single-phone/`; run tests from the root with `npm test`.
+> `/single-phone/`; run tests from the root with `npm test`. The picker shows all
+> 12 games as cards with icons and descriptions; choosing one opens rules and settings.
 > This folder has no separate package.json. The original npm start instructions
 > below apply to the standalone source repository.
 
@@ -20,7 +21,7 @@ To play on your phone, connect the phone and computer to the same Wi-Fi, find th
 
 For offline use on a phone, serve this folder on an HTTPS static host. Visit once online and wait for “Ready to play offline.” Then reopen the same address offline. Localhost supports offline caching for desktop testing, but a phone visiting a plain HTTP Wi-Fi address does not. No external fonts, APIs, or runtime dependencies are used. An in-progress game is deliberately not saved across reloads; settings and recent word selections are saved when browser storage is available.
 
-When updating deployed files, bump the cache name in `sw.js` so returning devices download the new assets. Deploy `index.html`, `style.css`, `app.js`, `i18n.js`, `game.js`, `charades.js`, `three-round.js`, `three-round-vocabulary.js`, `wink.js`, `mafia.js`, `sketch.js`, `sketch-vocabulary.js`, `detour.js`, `forehead.js`, `circle.js`, `blend.js`, `blend-prompts.js`, `circle-categories.js`, `detour-cards.js`, `vocabulary.js`, `vocabulary-expansion.js`, `vocabulary-expansion-2.js`, `sw.js`, `manifest.webmanifest`, and `icon.svg` together.
+When updating deployed files, bump the cache name in `sw.js` so returning devices download the new assets. Deploy `index.html`, `style.css`, `app.js`, `catalog.js`, `i18n.js`, `game.js`, `charades.js`, `three-round.js`, `three-round-vocabulary.js`, `wink.js`, `mafia.js`, `sketch.js`, `sketch-vocabulary.js`, `detour.js`, `forehead.js`, `circle.js`, `blend.js`, `blend-prompts.js`, `circle-categories.js`, `detour-cards.js`, `vocabulary.js`, `vocabulary-expansion.js`, `vocabulary-expansion-2.js`, `sw.js`, `manifest.webmanifest`, and `icon.svg` together.
 
 ## Rules and defaults
 

@@ -37,6 +37,30 @@ dialog { border: 2.5px solid var(--line); box-shadow: var(--shadow); }
 @media(max-width:380px) { .card { padding: 16px; } .header-actions { gap: 8px; } }
 
 .study-levels { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.picker-intro { margin: 10px 0 25px; }
+.picker-intro h1 { margin-bottom: 8px; }
+.picker-intro p { margin-top: 0; }
+.shared-game-list { display: grid; gap: 14px; }
+.shared-game-card { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px; text-align: left; color: var(--line); background: #fff; border: 2.5px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.shared-game-card:hover { background: #fffdf8; transform: translateY(-2px); box-shadow: 0 6px 0 var(--line); }
+.shared-game-icon { flex: none; width: 62px; height: 62px; display: grid; place-items: center; font-size: 30px; background: var(--game-accent); border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 3px 0 var(--line); }
+.shared-game-copy { min-width: 0; display: grid; gap: 4px; }
+.shared-game-copy strong { font-size: 18px; line-height: 1.25; }
+.shared-game-copy > span { color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.shared-game-copy small { color: #982650; font-size: 12px; font-weight: 800; }
+.shared-game-arrow { margin-left: auto; font-size: 24px; font-weight: 800; }
+.browse-games { min-height: 44px; margin: 0 0 20px; padding: 0; border: 0; background: none; color: #982650; font-weight: 800; text-align: left; }
+.forehead-playing .browse-games, .charades-playing .browse-games { display: none; }
+.setup-title { display: flex; align-items: center; gap: 16px; }
+.setup-title h1 { font-size: clamp(28px, 6vw, 38px); margin: 5px 0 0; }
+.setup-overview > p { margin: 14px 0 0; }
+.shared-rules { margin: 22px 0 26px; background: #fffdf8; }
+.shared-rules h2 { margin: 0 0 8px; font-size: 20px; }
+.shared-rules ol { margin: 0 0 8px; padding-left: 22px; }
+.shared-rules li { padding: 2px 0; }
+.shared-rules p { margin: 8px 0 0; }
+.settings-heading { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 18px; }
+@media(max-width:420px) { .shared-game-card { gap: 12px; padding: 13px; } .shared-game-icon { width: 54px; height: 54px; font-size: 26px; } .shared-game-copy strong { font-size: 16px; } .shared-game-arrow { font-size: 19px; } }
 .study-levels legend { margin-bottom: 12px; font-weight: 800; }
 .study-levels label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .study-levels input { width: 22px; height: 22px; margin: 0; }
