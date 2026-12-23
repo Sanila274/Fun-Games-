@@ -8,7 +8,7 @@ export const ui = {
   sharedPhoneIntro: b('11 games for passing the phone or playing together. No room needed. Play offline after your first visit.', '11款传手机或一起玩的游戏，无需房间。首次加载完成后可离线玩。'),
   sharedPhoneOpen: b('Browse shared-phone games', '浏览共用手机游戏'),
   ownPhones: b('Everyone has a phone', '每人一部手机'),
-  ownPhonesIntro: b('10 games with private cards on each phone. Internet connection required.', '10款游戏，每人用自己的手机查看卡牌。需要联网。'),
+  ownPhonesIntro: b('12 games with private cards on each phone. Internet connection required.', '12款游戏，每人用自己的手机查看卡牌。需要联网。'),
   haveCode: b('Got a room code?', '有房间码吗？'),
   join: b('Join', '加入'),
   pickGame: b('Pick a game', '选一个游戏'),
@@ -238,6 +238,35 @@ export const ui = {
 };
 
 export const games = {
+  guandan: {
+    name: b('Guandan / 掼蛋', '掼蛋 / Guandan'),
+    short: b('Four seats, two teams, and a full card match. Add AI to fill empty seats.', '四个座位、两支队伍，打一场完整的掼蛋。空位可添加电脑玩家。'),
+    rules: [
+      b('Sit in four seats. Seats 1 and 3 are partners; seats 2 and 4 are partners. Two decks deal 27 cards to each seat.', '四人就座。第1、3座是队友，第2、4座是队友。两副牌给每座发27张。'),
+      b('On your turn, play a legal combination that beats the table, or pass. You cannot pass when leading.', '轮到你时，出合法牌型压过桌上牌，或选择过牌。领出时不能过牌。'),
+      b('When everyone else passes, the last player leads again. If they have finished, their partner leads.', '其他人都过牌后，最后出牌的人重新领出；若已出完，则由队友接风。'),
+      b('Ordinary combinations are singles, pairs, triples, three consecutive pairs, two consecutive triples, triple plus pair, and five-card straights.', '普通牌型包括单张、对子、三同张、三连对、二连三、三带对和五张顺子。'),
+      b('Bombs beat ordinary combinations. A straight flush beats bombs of five cards or fewer; larger bombs beat a straight flush. Four jokers form the highest bomb.', '炸弹压普通牌型；同花顺压五张及以下炸弹，六张及以上炸弹压同花顺。四张王组成最大的王炸。'),
+      b('After a deal, tribute may move cards between the last and first finishers. Two big jokers cancel tribute.', '每副牌后可能由末游向上游进贡；抓到两张大王可以抗贡。'),
+    ],
+    win: b('Promote your team from level 2 through A. At A, finish first with your partner in second or third place.', '让队伍从打2升到打A。打A级时，先出完且队友名次为第二或第三，即赢得整局。'),
+    tips: [
+      b('Heart level cards are wild except that they cannot replace jokers. Level cards beat A in ordinary plays.', '红心级牌是逢人配，但不能代替王。普通牌型中，级牌比A大。'),
+      b('Ranking: four jokers > six-to-eight-card bombs > straight flush > five-card bomb > four-card bomb > ordinary plays. A may be low in a straight.', '牌型大小：王炸 ＞ 六至八张炸弹 ＞ 同花顺 ＞ 五张炸弹 ＞ 四张炸弹 ＞ 普通牌型。顺子里A可以当1。'),
+      b('The host can add or remove AI players in the lobby. All four seats must be filled before starting.', '房主可在大厅添加或移除电脑玩家。四个座位坐满才能开始。'),
+    ],
+  },
+  phacking: {
+    name: b('P-Hacking: The Game', 'P-Hacking：数据游戏'),
+    short: b('Two rival researchers bend a shared dataset to prove opposite theories.', '两位研究者修改同一组数据，争着证明相反的理论。'),
+    rules: [
+      b('Each researcher receives five cards from their own deck. The higher die roll plays red and goes first.', '每位研究者从自己的牌堆拿五张牌。掷骰较高者代表红色并先手。'),
+      b('On your turn, play one card and choose its target. Draw a replacement when your deck has cards.', '轮到你时打一张牌并选择目标；牌堆有牌时补一张。'),
+      b('Cards can change sample values, swap a column, copy a previous move, challenge it, or lower significance.', '卡牌可改变样本数值、交换一列、复制或挑战上一步，或降低显著性等级。'),
+    ],
+    win: b('Make the top N samples your color or the bottom N samples your rival’s color, with no tie at the boundary.', '让最高的 N 个样本都是你的颜色，或最低的 N 个样本都是对手颜色，边界不能并列。'),
+    tips: [b('Each phone shows its own hand. The board and recent moves appear on both phones.', '每部手机显示自己的手牌，双方都能看到棋盘和最近出牌。')],
+  },
   rescue: {
     name: b('One Word Rescue', '一词救援'),
     short: b('Team vs team. Guide your lost tourist home one word at a time, while the other team listens for banned words.', '两队对抗。一次只说一个词，把迷路的队友带回家。另一队会盯着你有没有说禁词。'),

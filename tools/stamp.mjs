@@ -24,6 +24,7 @@ const indexPath = join(root, 'index.html');
 let html = readFileSync(indexPath, 'utf8');
 html = html.replace(/\s*<script type="importmap">[\s\S]*?<\/script>/, '');
 html = html.replace(/href="assets\/style\.css(\?v=\w+)?"/, `href="assets/style.css?v=${hash('assets/style.css')}"`);
+html = html.replace(/href="guandan\/style\.css(\?v=\w+)?"/, `href="guandan/style.css?v=${hash('guandan/style.css')}"`);
 html = html.replace(/src="js\/vendor\/mqtt\.min\.js(\?v=\w+)?"/, `src="js/vendor/mqtt.min.js?v=${hash('js/vendor/mqtt.min.js')}"`);
 html = html.replace(/(\s*)<script type="module" src="js\/app\.js(\?v=\w+)?"><\/script>/, `$1${map}$1<script type="module" src="js/app.js?v=${hash('js/app.js')}"></script>`);
 writeFileSync(indexPath, html);

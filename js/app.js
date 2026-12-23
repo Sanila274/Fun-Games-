@@ -12,10 +12,12 @@ import witness from './games/witness.js';
 import agent from './games/agent.js';
 import sticker from './games/sticker.js';
 import friend from './games/friend.js';
+import phacking from './games/phacking.js';
+import guandan from './games/guandan.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend };
-const PICK_ORDER = ['friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend, phacking, guandan };
+const PICK_ORDER = ['friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector', 'phacking', 'guandan'];
 // Avatar pool: each player picks one, first come first served (no two players share one).
 const AVATARS = [
   '🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱',
@@ -174,6 +176,7 @@ function roomReduce(rs, a, now) {
       const used = new Set(P.filter((x) => x !== p).map((x) => x.av));
       const want = AVATARS.includes(d.av) && !used.has(d.av) ? d.av : null;
       if (p) { p.name = name; if (want && rs.phase === 'lobby') p.av = want; return true; }
+      if ((rs.game === 'phacking' && P.length >= 2) || (rs.game === 'guandan' && P.length >= 4)) return false;
       const av = want || AVATARS.find((x) => !used.has(x)) || pick(AVATARS);
       const color = COLORS[P.length % COLORS.length];
       p = { id: a.from, name, av, color, team: 0 };
@@ -202,6 +205,15 @@ function roomReduce(rs, a, now) {
       if (i >= 0 && d.id !== rs.hostId) P.splice(i, 1);
       return true;
     }
+    case 'addAi': {
+      if (!isHost || rs.phase !== 'lobby' || rs.game !== 'guandan' || P.length >= 4) return false;
+      const seat = P.length;
+      const used = new Set(P.filter((p) => p.ai).map((p) => p.name));
+      let number = 1;
+      while (used.has(`AI ${number}`)) number++;
+      P.push({ id: 'gd-ai-' + uid(10), name: `AI ${number}`, av: '🤖', color: COLORS[seat], team: 0, ai: true });
+      return true;
+    }
     case 'team': {
       const p = P.find((x) => x.id === a.from);
       if (!p || rs.phase !== 'lobby') return false;
@@ -222,6 +234,8 @@ function roomReduce(rs, a, now) {
     }
     case 'setgame': {
       if (!isHost || rs.phase !== 'lobby' || !GAMES[d.game]) return false;
+      if (P.some((p) => p.ai) && d.game !== 'guandan') return false;
+      if ((d.game === 'phacking' && P.length > 2) || (d.game === 'guandan' && P.length > 4)) return false;
       rs.game = d.game;
       rs.settings = GAMES[d.game].defaults();
       if (GAMES[d.game].meta.team) { const t = rs.settings.teams; P.forEach((p, i) => { p.team = i % t; }); }
@@ -230,6 +244,8 @@ function roomReduce(rs, a, now) {
     case 'start': {
       if (!isHost || rs.phase !== 'lobby') return false;
       if (P.length < game.meta.min) return false;
+      if (rs.game === 'phacking' && P.length !== 2) return false;
+      if (rs.game === 'guandan' && P.length !== 4) return false;
       rs.g = game.start(rs, { now });
       rs.phase = 'game';
       rs.gameNo = (rs.gameNo || 0) + 1;
@@ -394,13 +410,6 @@ function homeView() {
       ${sorts.map(([k, lab]) => `<button class="chip ${app.sort === k ? 'on' : ''}" data-ui="sort" data-v="${k}">${T(lab)}</button>`).join('')}
     </div>
     <div class="game-list">${sortedGames().map(gameCard).join('')}
-      <a class="game-card" href="guandan/" style="--c:#227755;--d:0ms;text-decoration:none;color:inherit">
-        <span class="gc-emoji">🃏</span><span class="gc-body">
-          <span class="gc-name">${L.lang === 'zh' ? '掼蛋' : 'Guandan / 掼蛋'}</span>
-          <span class="gc-desc">${L.lang === 'zh' ? '四人两队，各用自己的手机出牌。' : 'Four players, two teams, one phone each.'}</span>
-          <span class="gc-tags"><span class="tag">👥 4 ${T('players')}</span><span class="tag">🃏 ${L.lang === 'zh' ? '扑克牌' : 'Cards'}</span></span>
-        </span><span class="gc-go">›</span>
-      </a>
     </div>
   </section>
   </section>
@@ -490,6 +499,7 @@ function roomView() {
   if (!app.rs) return `<div class="center-msg"><div class="spinner"></div><p>${T('connecting')}</p></div>`;
   const rs = app.rs;
   const me = myPlayer();
+  if (!me && ((rs.game === 'phacking' && rs.players.length >= 2) || (rs.game === 'guandan' && rs.players.length >= 4))) return `<div class="center-msg"><p class="big-emoji">${GAMES[rs.game].meta.emoji}</p><p>${L.lang === 'zh' ? '这个房间已经满了。' : 'This room is full.'}</p><button class="btn" data-go="#/">‹ ${T('back')}</button></div>`;
   if (!me) return nameForm();
   if (rs.phase === 'lobby') return lobbyView();
   const game = GAMES[rs.game];
@@ -555,7 +565,7 @@ function lobbyView() {
   const host = rs.players.find((p) => p.id === rs.hostId);
   const target = game.meta.team ? rs.settings.teams * rs.settings.perTeam : rs.settings.players;
   const n = rs.players.length;
-  const canStart = n >= game.meta.min;
+  const canStart = n >= game.meta.min && (rs.game !== 'phacking' || n === 2) && (rs.game !== 'guandan' || n === 4);
   let playersHtml;
   if (game.meta.team) {
     const t = rs.settings.teams;
@@ -594,13 +604,13 @@ function lobbyView() {
     <div class="card">
       <h3>⚙️ ${T('settings')} ${isHost ? '' : '<small class="muted">(' + T('host') + ')</small>'}</h3>
       ${isHost ? settingsBlock(rs.game, rs.settings, 'room') : settingsSummary(rs)}
-      ${isHost ? `<details class="change-game"><summary>${T('changeGame')}</summary><div class="cg-list">${PICK_ORDER.filter((x) => x !== rs.game).map((x) => `<button class="btn small" data-a="setgame" data-v='{"game":"${x}"}'>${GAMES[x].meta.emoji} ${tx(DATA.games[x].name)}</button>`).join('')}</div></details>` : ''}
+      ${isHost ? `<details class="change-game"><summary>${T('changeGame')}</summary><div class="cg-list">${PICK_ORDER.filter((x) => x !== rs.game && (!rs.players.some((p) => p.ai) || x === 'guandan') && (x !== 'phacking' || rs.players.length <= 2) && (x !== 'guandan' || rs.players.length <= 4)).map((x) => `<button class="btn small" data-a="setgame" data-v='{"game":"${x}"}'>${GAMES[x].meta.emoji} ${tx(DATA.games[x].name)}</button>`).join('')}</div></details>` : ''}
     </div>
     <details class="card rules-mini"><summary>📖 ${T('rules')}</summary>${rulesBlock(rs.game)}</details>
     <div class="start-bar">
       ${isHost
-        ? `<button class="btn primary big" data-a="start" ${canStart ? '' : 'disabled'}>▶ ${T('startGame')}</button>
-           ${canStart ? '' : `<p class="hint">${T('needPlayers', { n: game.meta.min })}</p>`}`
+        ? `${rs.game === 'guandan' && n < 4 ? `<button class="btn" data-a="addAi">🤖 ${L.lang === 'zh' ? '添加电脑玩家' : 'Add AI player'}</button>` : ''}<button class="btn primary big" data-a="start" ${canStart ? '' : 'disabled'}>▶ ${T('startGame')}</button>
+           ${canStart ? '' : `<p class="hint">${rs.game === 'guandan' ? (L.lang === 'zh' ? '需要四个座位，可添加电脑玩家。' : 'Fill all four seats with people or AI.') : T('needPlayers', { n: game.meta.min })}</p>`}`
         : `<p class="waiting">⏳ ${T('waitHost', { name: host ? host.name : '' })}</p>`}
     </div>
   </section>`;
@@ -609,14 +619,16 @@ function lobbyView() {
 
 function playerLine(p, isHost) {
   const rs = app.rs;
-  const online = app.net ? app.net.isOnline(p.id) : true;
+  const online = p.ai || (app.net ? app.net.isOnline(p.id) : true);
   const tags = [];
   if (p.id === rs.hostId) tags.push(`<span class="ptag">👑 ${T('host')}</span>`);
   if (p.id === app.me) tags.push(`<span class="ptag you">${T('you')}</span>`);
-  if (!online) tags.push(`<span class="ptag away">💤 ${T('offlineDot')}</span>`);
+  if (p.ai) tags.push('<span class="ptag">🤖 AI</span>');
+  else if (!online) tags.push(`<span class="ptag away">💤 ${T('offlineDot')}</span>`);
   const kick = isHost && p.id !== app.me && rs.phase === 'lobby' && !GAMES[rs.game].meta.team
-    ? `<span class="kick" role="button" data-a="kick" data-v='{"id":"${p.id}"}' aria-label="${esc(plain('remove'))}">✕</span>` : '';
-  return `<span class="pline ${online ? '' : 'off'}">${playerChip(p)} ${tags.join(' ')} ${kick}</span>`;
+    ? `<span class="kick" role="button" data-a="kick" data-v='{"id":"${p.id}"}' aria-label="${esc(plain('remove'))}">✕${p.ai ? ` ${L.lang === 'zh' ? '移除电脑' : 'Remove AI'}` : ''}</span>` : '';
+  const seat = rs.game === 'guandan' ? `<b>${rs.players.indexOf(p) + 1}.</b> ` : '';
+  return `<span class="pline ${online ? '' : 'off'}">${seat}${playerChip(p)} ${tags.join(' ')} ${kick}</span>`;
 }
 
 function settingsSummary(rs) {
@@ -778,7 +790,7 @@ document.addEventListener('click', (e) => {
     if (type === 'avatar') { store.set('av', data.av); app.local.avOpen = false; }
     app.net.send(type, data);
     buzz(15);
-    if (actEl.dataset.clear) app.local = {};
+    if (actEl.dataset.clear) { app.local = {}; render(); }
     actEl.classList.add('pressed');
     return;
   }
