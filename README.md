@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-23 party games and card games in two collections: **Everyone has a phone** (12 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
+24 party games and card games in two collections: **Everyone has a phone** (13 room-based games) and **One shared phone** (11 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -8,6 +8,7 @@
 
 | Game | Players | Time | In one line |
 |---|---|---|---|
+| 🔐 Code Names | 4–20+ (Red vs Blue) | ~15 min | Your spymaster links several secret words with a one-word clue. Find all of your words first and avoid the assassin. |
 | 🫂 Know Your Friend | 2–20+ | ~15 min | One friend answers a question about themselves in secret, everyone guesses on their phone. How well do you know each other? |
 | 🏷️ Secret Sticker | 2–20+ | ~5 min a round | Everyone gets a secret word, number or famous person. Ask yes or no questions to find the secrets. |
 | 🕵️ Alibi | 3–10+ | ~5 min a round | Two suspects answer at the same time on "3, 2, 1". Is one of them lying? |
@@ -23,6 +24,20 @@
 
 The original party-game cards are shown in **English and Chinese, with pinyin** over the Chinese. P-Hacking keeps its source artwork and adds Chinese action labels.
 The menus switch between English and 中文 with the button at the top right.
+
+### Code Names / 行动代号
+
+Everyone sees the same 25 words. Each team's spymaster also sees the secret colours: 9 words for the team that starts,
+8 for the other, 7 bystanders and 1 assassin. The spymaster says one word and a number out loud, taps the number
+(typing the word is optional), and the team taps the words they think it means.
+
+- About 3,400 words in English and Chinese with pinyin, or about 2,800 with **Everyday words** only.
+- Every game draws random words and a random colour map. The last 1,000 words played are remembered in the room and on
+  the host's phone, so they do not come back for about 40 games. Words that share a part never land on the same board.
+- The spymaster job moves to the next person each game, and anyone can volunteer before the words are dealt.
+
+The pool merges the Secret Sticker words, the one-phone word lists and `tools/content/codenames-words.mjs`
+(also where words are left out). Add a line there and run `npm run build`; it stops if a word repeats or does not fit.
 
 ### Know Your Friend / 你懂我吗
 
