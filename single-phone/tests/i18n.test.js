@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { messages, translate } from '../i18n.js';
 import { defaults, validate } from '../game.js';
+import { sharedGames } from '../catalog.js';
+
+test('every shared-phone card has bilingual picker and rules copy', () => {
+ assert.equal(sharedGames.length, 12);
+ assert.equal(new Set(sharedGames.map(game => game.id)).size, sharedGames.length);
+ for (const game of sharedGames) {
+  for (const lang of ['en', 'zh']) {
+   assert.ok(messages[lang][game.id + 'Option'], `${game.id} title in ${lang}`);
+   assert.ok(game.short[lang] && game.win[lang], `${game.id} summary in ${lang}`);
+   assert.ok(game.rules.length && game.rules.every(rule => rule[lang]), `${game.id} rules in ${lang}`);
+  }
+ }
+});
 
 test('both interface languages cover the same messages and placeholders', () => {
  assert.deepEqual(Object.keys(messages.zh).sort(), Object.keys(messages.en).sort());

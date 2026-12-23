@@ -3,9 +3,11 @@ const frame = document.querySelector('#app'), report = document.querySelector('#
 const assert = (value, label) => { if (!value) throw Error(label); checks.push(label); };
 await new Promise(resolve => frame.addEventListener('load', resolve, {once:true}));
 try {
- const doc = frame.contentDocument, get = s => doc.querySelector(s), click = s => get(s).click();
+ const doc = frame.contentDocument, get = s => doc.querySelector(s);
+ let pendingGame = null;
+ const click = s => { get(s).click(); if (s === '#cancel') pendingGame = null; if (s === '#confirm' && pendingGame && get(`[data-pick-game="${pendingGame}"]`)) { get(`[data-pick-game="${pendingGame}"]`).click(); pendingGame = null; } };
  const set = (s,v) => { get(s).value=v; get(s).dispatchEvent(new frame.contentWindow.Event('input')); };
- const select = mode => { get('#game-select').value=mode; get('#game-select').dispatchEvent(new frame.contentWindow.Event('change')); };
+ const select = mode => { if (!get('[data-pick-game]')) { pendingGame = mode; click('#browse-games'); } if (get(`[data-pick-game="${mode}"]`)) { click(`[data-pick-game="${mode}"]`); pendingGame = null; } };
  select('relay'); assert(get('#relay-settings'), 'Clue Relay is selectable');
  set('#relay-players','7');set('#relay-rounds','1');set('#relay-attempts','2');set('#relay-difficulty','hard');set('#relay-language','both');
  click('#ui-language');assert(get('#relay-players').value==='7' && get('#relay-difficulty').value==='hard','draft settings survive language switch');
@@ -35,7 +37,7 @@ try {
  assert(doc.querySelectorAll('.result-word').length===2,'results review both words');
  click('#ui-language');assert(get('h1').textContent==='B队获胜！','results translate');click('#ui-language');
  click('#relay-again');assert(get('#relay-reveal') && get('[role=status]').textContent==='Team A: 0 · Team B: 0','replay clears scores');
- select('spy');click('#cancel');assert(get('#game-select').value==='relay' && get('#relay-reveal'),'cancelled game switch preserves round');
+ select('spy');click('#cancel');assert(get('[data-screen-game]').dataset.screenGame==='relay' && get('#relay-reveal'),'cancelled game switch preserves round');
  click('#all-games');assert(get('#confirm'),'leaving collection asks before ending match');click('#cancel');
  select('spy');click('#confirm');assert(get('#settings'),'confirmed game switch works');
  report.textContent=`PASS (${checks.length} checks)\n${checks.join('\n')}`;
