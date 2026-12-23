@@ -48,7 +48,10 @@ const b = (en, zh) => ({ en, zh });
 export const lines = {
   spyTitle: b('You are the spymaster', '你是间谍头目'),
   spyHelp: b('Only you can see the colours. Say ONE word and a number out loud.', '只有你能看到颜色。大声说一个词和一个数字。'),
-  opTitle: b('You are a field agent', '你是外勤特工'),
+  redAgent: b('Red agent', '红队特工'),
+  blueAgent: b('Blue agent', '蓝队特工'),
+  civilian: b('Civilian', '平民'),
+  assassin: b('Assassin', '刺客'),
 };
 
 export const ui = {
@@ -80,7 +83,7 @@ export const ui = {
   c_hideMap: b('Hide the colours', '隐藏颜色'),
   c_showMap: b('Show the colours', '显示颜色'),
   c_turnOf: b("{team}'s turn", '轮到{team}'),
-  c_neutral: b('Just a bystander. Turn over!', '只是路人。这一轮结束！'),
+  c_neutral: b('Just a civilian. Turn over!', '只是平民。这一轮结束！'),
   c_theirs: b("That was {team}'s word. Turn over!", '那是{team}的词。这一轮结束！'),
   c_timeUp: b("Time's up!", '时间到！'),
   c_boom: b('The assassin!', '是刺客！'),
@@ -103,9 +106,9 @@ export const game = {
   short: b('Red vs Blue. Your spymaster says one word to link several secret words on the board. Find all of yours first, and avoid the assassin!', '红队对蓝队。间谍头目用一个词联系起桌面上的几个秘密词。先找齐自己的词就赢，千万别碰到刺客！'),
   rules: [
     b('Split into Red and Blue. Each team picks one spymaster.', '分成红队和蓝队，每队选一名间谍头目。'),
-    b('Everyone sees the same 25 words. Only the two spymasters see which are red, blue, bystanders or the assassin.', '所有人看到同样的25个词。只有两名间谍头目知道哪些是红队、蓝队、路人或刺客。'),
+    b('Everyone sees the same 25 words. Only the two spymasters see which are red, blue, civilians or the assassin.', '所有人看到同样的25个词。只有两名间谍头目知道哪些是红队、蓝队、平民或刺客。'),
     b('On your turn, your spymaster says ONE word and a number. "Ocean, 3" means three of your words go with ocean.', '轮到你们时，间谍头目说一个词和一个数字。“海洋，3”表示你们有三个词和海洋有关。'),
-    b('The team talks it over and taps words one at a time. Right: keep going, up to the number plus one. Wrong: your turn ends.', '队员讨论后一次翻开一个词。猜对可以继续，最多猜“数字加一”次。猜错这一轮就结束。'),
+    b('The team talks it over and taps words one at a time. A red agent, blue agent, civilian or assassin card covers each guessed word. Right: keep going, up to the number plus one. Wrong: your turn ends.', '队员讨论后一次翻开一个词，词上会盖上红队特工、蓝队特工、平民或刺客卡。猜对可以继续，最多猜“数字加一”次。猜错这一轮就结束。'),
     b('A clue cannot be a word on the board, or part of one.', '提示不能是桌面上的词，也不能是其中的一部分。'),
   ],
   win: b('Find all your words first. If your team taps the assassin, you lose at once. The team that starts has 9 words to find, the other has 8.', '先找齐自己队的词就赢。如果翻到刺客，立刻输。先手队要找9个词，后手队要找8个。'),

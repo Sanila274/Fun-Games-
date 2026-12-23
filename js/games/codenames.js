@@ -15,6 +15,11 @@ const NO_LIMIT = -1; // the "∞" clue number
 const MARK = ['◆', '●', '', '☠'];
 const KEY_CLASS = ['red', 'blue', 'neutral', 'assassin'];
 
+// the people on the cards that get laid over guessed words
+const AGENTS = ['🕵️', '🕵️‍♀️', '💂', '👩‍✈️', '🧑‍🚀', '👨‍💼', '👩‍🔬', '🤵', '🧕'];
+const FACES = [AGENTS, AGENTS, ['👩‍🌾', '🧑‍🍳', '👵', '👷', '🧑‍🎨', '👴', '👩‍🏫'], ['💀']];
+const CARD_NAMES = [L.redAgent, L.blueAgent, L.civilian, L.assassin];
+
 const teamName = (i) => `${TEAM_EMOJI[i]} ${T(NAMES[i])}`;
 const teamPlain = (i) => `${TEAM_EMOJI[i]} ${plain(NAMES[i])}`;
 const teamOf = (g, p) => g.teams.findIndex((t) => t.pids.includes(p));
@@ -54,6 +59,14 @@ function recentWords(rs) {
   return [...new Set([...mine, ...(rs.cnUsed || [])])].filter((i) => Number.isInteger(i) && i >= 0 && i < WORDS.length);
 }
 
+/** The card laid over a guessed word: a red agent, a blue agent, a civilian or the assassin. The word shows through, faded. */
+function coverCard(g, i, cls = '') {
+  const { k, w } = g.board[i];
+  const faces = FACES[k];
+  return `<span class="cn-card ${KEY_CLASS[k]} ${cls}"><span class="cn-face">${faces[(i + g.round) % faces.length]}</span>
+    <span class="cn-role">${B(CARD_NAMES[k])}</span><span class="cn-under">${B(WORDS[w])}</span></span>`;
+}
+
 function deal(rs, now) {
   const g = rs.g;
   const recent = recentWords(rs);
@@ -90,7 +103,9 @@ function endTurn(rs, now, why) {
   g.turn = 1 - g.turn;
   g.turnNo += 1;
   toClue(rs, now);
-  flash(g, now, 'turn', { team: g.turn, from, why, big: true });
+  // show the card that ended the turn, big, before the next team starts
+  const card = ['neutral', 'theirs', 'done'].includes(why) ? g.last.i : null;
+  flash(g, now, 'turn', { team: g.turn, from, why, card, big: true });
 }
 
 function finish(g, now, winner, boom) {
@@ -228,9 +243,10 @@ export default {
     if (f.kind === 'time') return `<div class="fl-emoji">⏰</div><div class="fl-title">${T('c_timeUp')}</div>`;
     if (f.kind === 'turn') {
       const why = { neutral: T('c_neutral'), theirs: T('c_theirs', { team: teamPlain(f.team) }), time: T('c_timeUp') }[f.why];
-      return `<div class="fl-emoji">${TEAM_EMOJI[f.team]}</div>${why ? `<p>${why}</p>` : ''}<div class="fl-title">${T('c_turnOf', { team: teamPlain(f.team) })}</div>`;
+      const top = Number.isInteger(f.card) ? coverCard(g, f.card, 'big') : `<div class="fl-emoji">${TEAM_EMOJI[f.team]}</div>`;
+      return `${top}${why ? `<p>${why}</p>` : ''}<div class="fl-title">${T('c_turnOf', { team: teamPlain(f.team) })}</div>`;
     }
-    if (f.kind === 'over') return `<div class="fl-emoji">${g.boom ? '☠️' : '🏆'}</div>${g.boom ? `<p>${T('c_boom')}</p>` : ''}<div class="fl-title">${T('c_wins', { team: teamPlain(g.winner) })}</div>`;
+    if (f.kind === 'over') return `${coverCard(g, g.last.i, 'big')}${g.boom ? `<p>${T('c_boom')}</p>` : ''}<div class="fl-title">${T('c_wins', { team: teamPlain(g.winner) })}</div>`;
     return '';
   },
 
@@ -311,15 +327,17 @@ function boardHtml(v, my, isSpy) {
   const cells = g.board.map((c, i) => {
     const w = WORDS[c.w];
     const cls = ['cn-cell'];
-    if (c.open || showKey) cls.push(KEY_CLASS[c.k]);
+    if (showKey && !c.open) cls.push(KEY_CLASS[c.k]);
     if (c.open) cls.push('open');
     if (canTap && sel === i) cls.push('on');
-    if (c.open && g.last && g.last.i === i && v.now() - g.last.t < 1200) cls.push('just');
+    if (c.open && g.last && g.last.i === i && v.now() - g.last.t < 1500) cls.push('just');
     // English size depends on the longest part, Chinese on the number of characters
     const n = Math.max(5, ...w.en.split(/[ -]/).map((x) => x.length));
-    const mark = c.open || showKey ? MARK[c.k] : '';
-    const tap = canTap && !c.open ? `data-l="sel${g.turnNo}" data-toggle data-v="${i}"` : 'disabled';
-    return `<button class="${cls.join(' ')}" style="--n:${n};--z:${[...w.zh].length}" ${tap}>${mark ? `<i class="cn-mark">${mark}</i>` : ''}${c.open ? '<i class="cn-tick">✓</i>' : ''}${B(w)}</button>`;
+    const size = `--n:${n};--z:${[...w.zh].length}`;
+    if (c.open) return `<div class="${cls.join(' ')}" style="${size}">${coverCard(g, i)}</div>`;
+    const mark = showKey ? MARK[c.k] : '';
+    const tap = canTap ? `data-l="sel${g.turnNo}" data-toggle data-v="${i}"` : 'disabled';
+    return `<button class="${cls.join(' ')}" style="${size}" ${tap}>${mark ? `<i class="cn-mark">${mark}</i>` : ''}${B(w)}</button>`;
   }).join('');
   return `${isSpy && !over ? `<div class="cn-spybar"><span>⭐ ${Bs(L.spyTitle)}</span><button class="btn small" data-l="hideMap" data-toggle data-v="true">${local.hideMap ? '👁️ ' + T('c_showMap') : '🙈 ' + T('c_hideMap')}</button></div>` : ''}
     <div class="cn-board">${cells}</div>${showKey ? `<p class="muted small center">${T('c_legend')}</p>` : ''}`;
