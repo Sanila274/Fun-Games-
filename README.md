@@ -1,6 +1,6 @@
 # Fun Games 🎲
 
-25 party games and card games in two collections: **Everyone has a phone** (13 room-based games) and **One shared phone** (12 local games). Choose a collection on the home page.
+26 party games and card games in two collections: **Everyone has a phone** (14 room-based games) and **One shared phone** (12 local games). Choose a collection on the home page.
 
 **Play here:** https://sanila274.github.io/Fun-Games-/ (works once GitHub Pages is switched on, see below)
 
@@ -9,6 +9,7 @@
 | Game | Players | Time | In one line |
 |---|---|---|---|
 | 🔐 Code Names | 4–20+ (Red vs Blue) | ~15 min | Your spymaster links several secret words with a one-word clue. Find all of your words first and avoid the assassin. |
+| 🔢 Hack the PIN | 1–10 (computer players) | ~10 min a round | Hide a 4-digit PIN. Every guess is answered by everyone else: how many digits are in the right place? |
 | 🫂 Know Your Friend | 2–20+ | ~15 min | One friend answers a question about themselves in secret, everyone guesses on their phone. How well do you know each other? |
 | 🏷️ Secret Sticker | 2–20+ | ~5 min a round | Everyone gets a secret word, number or famous person. Ask yes or no questions to find the secrets. |
 | 🕵️ Alibi | 3–10+ | ~5 min a round | Two suspects answer at the same time on "3, 2, 1". Is one of them lying? |
@@ -39,6 +40,18 @@ The word stays visible through the card, faded. The spymaster says one word and 
 
 The pool merges the Secret Sticker words, the one-phone word lists and `tools/content/codenames-words.mjs`
 (also where words are left out). Add a line there and run `npm run build`; it stops if a word repeats or does not fit.
+
+### Hack the PIN / 破解密码
+
+Everyone hides a 4-digit PIN, with or without repeated digits (a setting). A guess is answered by every other player:
+how many digits are in the same place as in their own PIN. With 1234, the answer to 1111 is 1.
+
+- **Online:** type the guess and the phones answer at once. Digits in the right place turn red.
+- **Offline:** answer out loud. The person who asked, or the person answering, taps the answer in. Tap an answer in the
+  table to fix it. When the round ends, answers that were wrong are marked. The phones still share one table, so a connection is needed.
+- Every phone shows the same table: the guess, who asked, and a column of answers for each player.
+- **Play vs computer** starts a game against one computer player (easy or hard). The host can also add computer players in the lobby.
+- Hacking a PIN is 1 point. The round ends when one PIN is left, and its owner gets 1 point.
 
 ## How to play (everyone has a phone)
 
