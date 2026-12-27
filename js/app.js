@@ -13,12 +13,13 @@ import agent from './games/agent.js';
 import sticker from './games/sticker.js';
 import friend from './games/friend.js';
 import codenames from './games/codenames.js';
+import number from './games/number.js';
 import phacking from './games/phacking.js';
 import guandan from './games/guandan.js';
 import { shuffle, pick, TEAM_COLORS, TEAM_EMOJI, TEAM_LETTERS } from './common.js';
 
-const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend, codenames, phacking, guandan };
-const PICK_ORDER = ['codenames', 'friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector', 'phacking', 'guandan'];
+const GAMES = { rescue, alibi, collector, gremlin, mafia, werewolf, witness, agent, sticker, friend, codenames, number, phacking, guandan };
+const PICK_ORDER = ['codenames', 'number', 'friend', 'sticker', 'alibi', 'witness', 'rescue', 'agent', 'werewolf', 'mafia', 'gremlin', 'collector', 'phacking', 'guandan'];
 // Avatar pool: each player picks one, first come first served (no two players share one).
 const AVATARS = [
   '🦊', '🐼', '🐸', '🐙', '🦄', '🐯', '🐵', '🐧', '🦉', '🐨', '🐷', '🐰', '🦁', '🐻', '🐶', '🐱',
@@ -27,6 +28,8 @@ const AVATARS = [
   '🐊', '🦎', '🐍', '🐉', '🐲', '🦕', '🦖', '🐳', '🐬', '🦭', '🐠', '🐡', '🦈', '🦑', '🦀', '🦞',
   '🐌', '🦋', '🐝', '🐞', '🦗', '🕷️', '🦂', '🦠', '👻', '👽', '🤖', '👾', '🎃', '🐦', '🐏', '🦙',
 ];
+// Games where computer players can take a seat, and how many seats there are.
+const AI_SEATS = { guandan: 4, number: 10 };
 const COLORS = ['#ff6b6b', '#4dabf7', '#40c057', '#f59f00', '#9775fa', '#ff922b', '#12b886', '#f06595', '#5c7cfa', '#82c91e', '#15aabf', '#cc5de8'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 
@@ -126,6 +129,7 @@ function enterRoom(code) {
   app.net.connect();
   if (app.pendingCreate && app.pendingCreate.code === code) {
     app.net.create(app.pendingCreate.state);
+    if (app.pendingCreate.start) app.net.send('start');
     app.pendingCreate = null;
   } else if (name) {
     app.net.send('join', { name });
@@ -189,7 +193,7 @@ function roomReduce(rs, a, now) {
       const i = P.findIndex((x) => x.id === a.from);
       if (i < 0) return false;
       if (rs.phase === 'lobby' || !(rs.g && ((rs.g.pids && rs.g.pids.includes(a.from)) || rs.g.gm === a.from || rs.g.phase === 'pickHost'))) P.splice(i, 1);
-      if (rs.hostId === a.from && P.length) rs.hostId = P[0].id;
+      if (rs.hostId === a.from && P.length) rs.hostId = (P.find((p) => !p.ai) || P[0]).id;
       return true;
     }
     case 'avatar': {
@@ -207,12 +211,8 @@ function roomReduce(rs, a, now) {
       return true;
     }
     case 'addAi': {
-      if (!isHost || rs.phase !== 'lobby' || rs.game !== 'guandan' || P.length >= 4) return false;
-      const seat = P.length;
-      const used = new Set(P.filter((p) => p.ai).map((p) => p.name));
-      let number = 1;
-      while (used.has(`AI ${number}`)) number++;
-      P.push({ id: 'gd-ai-' + uid(10), name: `AI ${number}`, av: '🤖', color: COLORS[seat], team: 0, ai: true });
+      if (!isHost || rs.phase !== 'lobby' || !AI_SEATS[rs.game] || P.length >= AI_SEATS[rs.game]) return false;
+      P.push(aiPlayer(P));
       return true;
     }
     case 'team': {
@@ -235,7 +235,7 @@ function roomReduce(rs, a, now) {
     }
     case 'setgame': {
       if (!isHost || rs.phase !== 'lobby' || !GAMES[d.game]) return false;
-      if (P.some((p) => p.ai) && d.game !== 'guandan') return false;
+      if (P.some((p) => p.ai) && !AI_SEATS[d.game]) return false;
       if ((d.game === 'phacking' && P.length > 2) || (d.game === 'guandan' && P.length > 4)) return false;
       rs.game = d.game;
       rs.settings = GAMES[d.game].defaults();
@@ -270,6 +270,13 @@ function roomReduce(rs, a, now) {
       }
       return false;
   }
+}
+
+function aiPlayer(P) {
+  const used = new Set(P.filter((p) => p.ai).map((p) => p.name));
+  let n = 1;
+  while (used.has(`AI ${n}`)) n++;
+  return { id: 'gd-ai-' + uid(10), name: `AI ${n}`, av: '🤖', color: COLORS[P.length % COLORS.length], team: 0, ai: true };
 }
 
 function smallestTeam(rs, except) {
@@ -488,6 +495,7 @@ function gameView() {
       <input id="name-in" name="name" maxlength="16" value="${esc(name)}" placeholder="${esc(plain('namePh'))}" autocomplete="nickname" required data-keep="name">
       ${avatarPicker(chosenAv(new Set()), new Set(), 'pick')}
       <button class="btn primary big" type="submit">✨ ${T('createRoom')}</button>
+      ${id === 'number' ? `<button class="btn big" type="submit" name="vs" value="ai">🤖 ${T('n_vsAi')}</button>` : ''}
     </form>
   </section>`;
 }
@@ -605,12 +613,12 @@ function lobbyView() {
     <div class="card">
       <h3>⚙️ ${T('settings')} ${isHost ? '' : '<small class="muted">(' + T('host') + ')</small>'}</h3>
       ${isHost ? settingsBlock(rs.game, rs.settings, 'room') : settingsSummary(rs)}
-      ${isHost ? `<details class="change-game"><summary>${T('changeGame')}</summary><div class="cg-list">${PICK_ORDER.filter((x) => x !== rs.game && (!rs.players.some((p) => p.ai) || x === 'guandan') && (x !== 'phacking' || rs.players.length <= 2) && (x !== 'guandan' || rs.players.length <= 4)).map((x) => `<button class="btn small" data-a="setgame" data-v='{"game":"${x}"}'>${GAMES[x].meta.emoji} ${tx(DATA.games[x].name)}</button>`).join('')}</div></details>` : ''}
+      ${isHost ? `<details class="change-game"><summary>${T('changeGame')}</summary><div class="cg-list">${PICK_ORDER.filter((x) => x !== rs.game && (!rs.players.some((p) => p.ai) || AI_SEATS[x]) && (x !== 'phacking' || rs.players.length <= 2) && (x !== 'guandan' || rs.players.length <= 4)).map((x) => `<button class="btn small" data-a="setgame" data-v='{"game":"${x}"}'>${GAMES[x].meta.emoji} ${tx(DATA.games[x].name)}</button>`).join('')}</div></details>` : ''}
     </div>
     <details class="card rules-mini"><summary>📖 ${T('rules')}</summary>${rulesBlock(rs.game)}</details>
     <div class="start-bar">
       ${isHost
-        ? `${rs.game === 'guandan' && n < 4 ? `<button class="btn" data-a="addAi">🤖 ${L.lang === 'zh' ? '添加电脑玩家' : 'Add AI player'}</button>` : ''}<button class="btn primary big" data-a="start" ${canStart ? '' : 'disabled'}>▶ ${T('startGame')}</button>
+        ? `${n < (AI_SEATS[rs.game] || 0) ? `<button class="btn" data-a="addAi">🤖 ${L.lang === 'zh' ? '添加电脑玩家' : 'Add AI player'}</button>` : ''}<button class="btn primary big" data-a="start" ${canStart ? '' : 'disabled'}>▶ ${T('startGame')}</button>
            ${canStart ? '' : `<p class="hint">${rs.game === 'guandan' ? (L.lang === 'zh' ? '需要四个座位，可添加电脑玩家。' : 'Fill all four seats with people or AI.') : T('needPlayers', { n: game.meta.min })}</p>`}`
         : `<p class="waiting">⏳ ${T('waitHost', { name: host ? host.name : '' })}</p>`}
     </div>
@@ -844,6 +852,17 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// on-screen number keys also work from a real keyboard
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !/^(\d|Backspace|Enter)$/.test(e.key)) return;
+  if (e.target.closest('input, textarea') || $('.sheet-wrap')) return;
+  if (e.key === 'Enter' && e.target.closest('button, a, summary')) return; // let Enter press what has the focus
+  const el = $(`[data-key="${e.key}"]`);
+  if (!el) return;
+  e.preventDefault();
+  el.click();
+});
+
 document.addEventListener('change', (e) => {
   if (e.target.matches('[data-ui="pyui"]')) {
     L.pyUI = e.target.checked;
@@ -891,9 +910,11 @@ document.addEventListener('submit', (e) => {
     const code = newCode();
     const game = GAMES[app.gameId];
     const p = { id: app.me, name, av: chosenAv(new Set()), color: COLORS[0], team: 0 };
+    const vsAi = e.submitter && e.submitter.name === 'vs'; // play against the computer straight away
     app.pendingCreate = {
       code,
-      state: { code, game: app.gameId, settings: { ...app.draft }, players: [p], phase: 'lobby', g: null, seqs: {}, created: Date.now() },
+      start: vsAi,
+      state: { code, game: app.gameId, settings: { ...app.draft }, players: vsAi ? [p, aiPlayer([p])] : [p], phase: 'lobby', g: null, seqs: {}, created: Date.now() },
     };
     void game;
     go('#/r/' + code);
